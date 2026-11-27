@@ -794,6 +794,7 @@ const UI_EN={
 '🩹 На лице синяки. Пройдут сами со временем или сразу в травмпункте («{d}» → «{d}»).':'🩹 Bruises on your face. They will heal over time or right away at first aid («{d}» → «{d}»).',
 '📺 1 зуб бесплатно за рекламу':'📺 1 free tooth for an ad','📺 Забрать ×2 за рекламу ({n}🪙)':'📺 Claim ×2 for an ad ({n}🪙)','📺 Ещё шанс: переиграть бой за рекламу':'📺 Another chance: replay the fight for an ad',
 // итоги боя
+'Покупки за голоса ВКонтакте. Всё купленное сразу сохраняется в облаке ВК.':'Purchases for VK votes. Everything you buy is saved to the VK cloud right away.','{n} голос':'{n} vote','{n} голоса':'{n} votes','{n} голосов':'{n} votes',
 'Покупки за валюту Яндекс Игр. Всё купленное сразу сохраняется на сервере.':'Purchases for Yandex Games currency. Everything you buy is saved on the server right away.','✅ Реклама отключена. Спасибо!':'✅ Ads are disabled. Thank you!','✅ Куплено':'✅ Purchased','Спасибо за покупку!':'Thank you for your purchase!','Покупка не прошла или отменена':'Purchase failed or was cancelled',
 '📺 Реклама: ×2 монеты (+{n} 🪙)':'📺 Watch an ad: ×2 coins (+{n} 🪙)','Награда получена: +{n} 🪙':'Reward received: +{n} 🪙','Реклама недоступна, попробуй позже':'Ad unavailable, try later','Награда даётся только за полный просмотр':'The reward is only given for watching the full ad',
 'ПОБЕДА!':'VICTORY!','ПОРАЖЕНИЕ':'DEFEAT','Опыт:':'XP:','Монеты:':'Coins:','Опыт':'XP','Монеты':'Coins','Выбито в бою':'Knocked out in the fight','Потерял после поражения':'Lost after the defeat','Дальше':'Next',
@@ -853,7 +854,7 @@ async function vkInit(){
  const b=window.vkBridge;if(!b||!window.__VK_BUILD)return;
  try{if(typeof b.isEmbedded==='function'&&!b.isEmbedded())return;}catch(e){} // открыли не внутри ВК — играем как обычно
  try{await vkSend('VKWebAppInit',{});}catch(e){}
- VKP.on=true;
+ VKP.on=true;vkShopInit();
  // язык из параметров запуска ВК, если игрок сам его не выбирал
  try{const l=(new URLSearchParams(location.search).get('vk_language')||'').slice(0,2);if(l&&!state.settings.langManual)state.settings.lang=['ru','uk','be','kk'].includes(l)?'ru':'en';}catch(e){}
  // пауза и тишина, когда приложение свёрнуто
@@ -920,7 +921,40 @@ async function yaBuy(id){
  try{const p=await YA.sdk.payments.purchase({id});yaPause(false);await yaGrant(p,true);if(SCREEN==='city')scrCity();}
  catch(e){yaPause(false);toast('Покупка не прошла или отменена');}
 }
-function shopAvailable(){return !!(YA.catalog&&YA.catalog.length);}
+// ---------- Покупки за голоса ВКонтакте ----------
+// ЦЕНЫ в голосах — должны совпадать с vk-payments-worker.js (сервер платежей).
+const VK_PRICES={coins_s:3,coins_m:7,coins_l:20,teeth_full:3,no_ads:15};
+const VK_SHOP_TXT={
+ coins_s:['Мешок монет','2000 монет на оружие, шмот и мебель.'],
+ coins_m:['Сундук монет','7000 монет на оружие, шмот и мебель.'],
+ coins_l:['Чемодан монет','25000 монет на оружие, шмот и мебель.'],
+ teeth_full:['Полный набор зубов','Вставляет все 32 зуба сразу, без стоматолога.'],
+ no_ads:['Отключение рекламы','Навсегда убирает рекламу между боями. Реклама за бонусы остаётся по желанию.'],
+};
+function vkShopInit(){
+ // На iPhone/iPad ВК не разрешает покупки в мини-приложениях — магазин там не показываем
+ let plat='';try{plat=new URLSearchParams(location.search).get('vk_platform')||'';}catch(e){}
+ if(/iphone|ipad/i.test(plat)){VKP.catalog=[];return;}
+ VKP.catalog=Object.keys(VK_PRICES).map(id=>({id,title:VK_SHOP_TXT[id][0],description:VK_SHOP_TXT[id][1],price:`${VK_PRICES[id]} ${plural(VK_PRICES[id],'голос','голоса','голосов')}`,imageURI:'products/'+id+'.png'}));
+}
+function grantProduct(id,announce){
+ const P=PRODUCTS[id];if(!P)return;
+ if(P.coins)state.coins+=P.coins;
+ if(P.teeth)state.teeth=32;
+ if(P.noAds)state.noAds=true;
+ save();yaCloudSave(true);vkCloudSave(true);
+ if(announce){sfx('level');toast('Спасибо за покупку!');}
+ if(state.created&&!F)refresh();
+}
+function vkBuy(id){
+ if(!VKP.on)return;yaPause(true);
+ try{window.vkBridge.send('VKWebAppShowOrderBox',{type:'item',item:id})
+  .then(d=>{yaPause(false);if(d&&d.success){grantProduct(id,true);if(SCREEN==='city')scrCity();}else toast('Покупка не прошла или отменена');})
+  .catch(()=>{yaPause(false);toast('Покупка не прошла или отменена');});}
+ catch(e){yaPause(false);toast('Покупка не прошла или отменена');}
+}
+function shopCatalog(){return (YA.catalog&&YA.catalog.length)?YA.catalog:(VKP.catalog||[]);}
+function shopAvailable(){return shopCatalog().length>0;}
 function yaInterstitial(){
  if(!YA.sdk||state.noAds)return;
  try{YA.sdk.adv.showFullscreenAdv({callbacks:{onOpen:()=>yaPause(true),onClose:()=>yaPause(false),onError:()=>yaPause(false)}});}catch(e){yaPause(false);}
@@ -1812,9 +1846,9 @@ function scrCity(){
  }
  if(CITY_TAB==='shop'){
   if(!shopAvailable()){CITY_TAB='weapons';return scrCity();}
-  body=`<p class="muted">Покупки за валюту Яндекс Игр. Всё купленное сразу сохраняется на сервере.</p>${state.noAds?'<p class="note">✅ Реклама отключена. Спасибо!</p>':''}
-  <div class="grid3">${YA.catalog.map(p=>{const P=PRODUCTS[p.id];const owned=P.keep&&state.noAds;let icon='';try{icon=p.getPriceCurrencyImage('small');}catch(e){}
-   return `<div class="item ${owned?'eq':''}">${p.imageURI?`<img src="${esc(p.imageURI)}" alt="" style="width:96px;height:96px;object-fit:contain;align-self:center;image-rendering:pixelated">`:''}<span class="iname">${esc(p.title)}</span><small class="muted">${esc(p.description||'')}</small>
+  body=`<p class="muted">${VKP.on&&!(YA.catalog&&YA.catalog.length)?'Покупки за голоса ВКонтакте. Всё купленное сразу сохраняется в облаке ВК.':'Покупки за валюту Яндекс Игр. Всё купленное сразу сохраняется на сервере.'}</p>${state.noAds?'<p class="note">✅ Реклама отключена. Спасибо!</p>':''}
+  <div class="grid3">${shopCatalog().map(p=>{const P=PRODUCTS[p.id];const owned=P.keep&&state.noAds;let icon='';try{icon=p.getPriceCurrencyImage('small');}catch(e){}
+   return `<div class="item ${owned?'eq':''}">${p.imageURI?`<img src="${esc(p.imageURI)}" alt="" onerror="this.remove()" style="width:96px;height:96px;object-fit:contain;align-self:center;image-rendering:pixelated">`:''}<span class="iname">${esc(p.title)}</span><small class="muted">${esc(p.description||'')}</small>
    ${owned?'<span class="tag">✅ Куплено</span>':`<button data-act="yaBuy" data-arg="${esc(p.id)}">${esc(p.price)} ${icon?`<img src="${esc(icon)}" alt="" style="width:16px;height:16px;vertical-align:middle">`:''}</button>`}</div>`;}).join('')}</div>`;
  }
  main.innerHTML=`<div class="card"><h2 class="pix">Город</h2><div class="tabs">${CITY_TABS.concat(shopAvailable()?[['shop','💎 Покупки']]:[]).map(([k,n])=>`<button class="${CITY_TAB===k?'on':''}" data-act="cityTab" data-arg="${k}">${n}</button>`).join('')}</div>${body}</div>`;
@@ -2307,7 +2341,7 @@ const ACTS={
  ldApply:t=>{const cost=t==='barber'?20:surgCost();if(!cost||state.coins<cost)return;state.coins-=cost;if(t==='barber'){state.look.hair=lookDraft.hair;state.look.hairColor=lookDraft.hairColor;}else{state.look.gender=lookDraft.gender;state.look.race=lookDraft.race;state.look.skin=lookDraft.skin;}save();sfx('coin');refresh();lookDraft=null;scrCity();toast(t==='barber'?'Красавчик!':'Операция прошла успешно. Почти.');},
  dent:a=>{const p=toothPrice();let n=a==='all'?32-state.teeth:1;n=Math.min(n,32-state.teeth,Math.floor(state.coins/p));if(n<=0)return;state.teeth+=n;state.coins-=n*p;qEvent('dent');(state.cnt||(state.cnt={})).dent=(state.cnt.dent||0)+1;sfx('tooth');save();refresh();scrCity();toast(`Вставлено зубов: ${n}`);},
  preStart:()=>{if(PRE)startFight(PRE.opp,PRE.opts);},
- yaBuy:id=>{if(PRODUCTS[id])yaBuy(id);},
+ yaBuy:id=>{if(!PRODUCTS[id])return;if(VKP.on&&!(YA.catalog&&YA.catalog.length))vkBuy(id);else yaBuy(id);},
  arenaFight:i=>arenaFight(i),arenaReroll:()=>{genArena();scrArena();},
  distFight:a=>distFight(a),
  tourJoin:()=>tourJoin(),tourFight:()=>tourFight(),
