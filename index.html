@@ -712,7 +712,7 @@ const DATA_EN={
 'Двоечка':'One-Two','Удар головой':'Headbutt','Вертушка':'Spinning Kick','Бетонный кулак':'Concrete Fist','Апперкот с разбега':'Running Uppercut','Град ударов':'Hail of Blows','Прыжок с гаража':'Garage Roof Leap','Удар всем районом':'Whole-Hood Strike','Бетонный каток':'Concrete Roller',
 'Грузчик на рынке':'Market porter','Таскать мешки с картошкой. Зубы не нужны.':'Hauling potato sacks. Teeth not required.','Охранник ларька':'Kiosk guard','Стоять с суровым лицом. С дырявой улыбкой не возьмут.':'Stand there looking tough. No gap-toothed smiles.','Вышибала в клубе «Бетон»':'Bouncer at club «Concrete»','Фейс-контроль. Свой фейс должен быть в порядке.':'Face control. Your own face must be in order.','Тренер в качалке':'Gym coach','Учить молодёжь. Беззубый тренер — плохая реклама.':'Teach the youth. A toothless coach is bad advertising.','Тамада на свадьбах':'Wedding host','Нужна голливудская улыбка и громкий голос.':'Needs a Hollywood smile and a loud voice.','Таксист на «копейке»':'Taxi driver in an old Lada','Возить пассажиров и рассказывать им, как надо жить.':'Drive passengers and tell them how to live.','Мастер цеха на Машмете':'Shop foreman at Mashmet','Следить за станками и за рабочими. Беззубым не доверяют.':'Watch the machines and the workers. The toothless are not trusted.','Прораб на стройке':'Construction foreman','Кричать на строителей. Нужен уверенный голос и все передние зубы.':'Yell at builders. Needs a confident voice and all front teeth.','Директор рынка':'Market director','Решать вопросы с арендаторами. Улыбка должна внушать доверие.':'Deal with tenants. Your smile must inspire trust.','Депутат районного совета':'District council deputy','Только идеальная улыбка для предвыборных плакатов.':'Only a perfect smile for campaign posters.',
 'Покупки':'Purchases','Мешок монет':'Bag of coins','Сундук монет':'Chest of coins','Чемодан монет':'Suitcase of coins','Полный набор зубов':'Full set of teeth','Отключение рекламы':'No ads',
-'2000 монет на оружие, шмот и мебель.':'2000 coins for weapons, clothes and furniture.','7000 монет на оружие, шмот и мебель.':'7000 coins for weapons, clothes and furniture.','25000 монет на оружие, шмот и мебель.':'25000 coins for weapons, clothes and furniture.','Вставляет все 32 зуба сразу, без стоматолога.':'Restores all 32 teeth at once, no dentist needed.','Навсегда убирает рекламу между боями. Реклама за бонусы остаётся по желанию.':'Removes ads between fights forever. Optional reward ads stay available.',
+'500 монет на оружие, шмот и мебель.':'500 coins for weapons, clothes and furniture.','1200 монет на оружие, шмот и мебель.':'1200 coins for weapons, clothes and furniture.','4500 монет на оружие, шмот и мебель.':'4500 coins for weapons, clothes and furniture.','Вставляет все 32 зуба сразу, без стоматолога.':'Restores all 32 teeth at once, no dentist needed.','Навсегда убирает рекламу между боями. Реклама за бонусы остаётся по желанию.':'Removes ads between fights forever. Optional reward ads stay available.',
 // районы и противники
 'Студент Петя':'Petya the Student','Сосед Валера':'Neighbor Valera','Дворник Кузьмич':'Kuzmich the Janitor','Комендант общаги Тамара':'Tamara the Dorm Warden','Хозяин Центра':'The Boss of Downtown','Председатель ТСЖ':'Housing co-op chairman','Только идеальная улыбка для собраний жильцов.':"Only a perfect smile for residents' meetings.",
 'Двор':'The Yard','Родной двор: лавочки, бельё на верёвках и местные авторитеты.':'Your home yard: benches, laundry lines and local tough guys.','Школьник Петя':'Schoolboy Petya','Я маме расскажу!':"I'm telling Mom!",'Алкаш Валера':'Drunk Valera','Дай десятку, а?':'Spare a tenner?','Бабка с авоськой':'Granny with a string bag','Опять на лавочке шумите?!':'Making noise on the bench again?!','Гопник Сёма':'Syoma the Gopnik','Э, слышь, есть чё?':'Hey, you got anything?','Дядя Толя':'Uncle Tolya','В моём дворе не шумят.':'No noise in my yard.',
@@ -893,9 +893,9 @@ function adPreloadRewarded(){if(VKP.on){try{window.vkBridge.send('VKWebAppCheckN
 // ---------- Покупки через Яндекс ----------
 // ID товаров должны в точности совпадать с ID на вкладке «Внутриигровые покупки» в консоли разработчика.
 const PRODUCTS={
- coins_s:{coins:2000},          // Мешок монет
- coins_m:{coins:7000},          // Сундук монет
- coins_l:{coins:25000},         // Чемодан монет
+ coins_s:{coins:500},           // Мешок монет
+ coins_m:{coins:1200},          // Сундук монет
+ coins_l:{coins:4500},          // Чемодан монет
  teeth_full:{teeth:true},       // Полный набор зубов
  no_ads:{noAds:true,keep:true}, // Отключение рекламы навсегда (не погашается)
 };
@@ -925,9 +925,9 @@ async function yaBuy(id){
 // ЦЕНЫ в голосах — должны совпадать с vk-payments-worker.js (сервер платежей).
 const VK_PRICES={coins_s:3,coins_m:7,coins_l:20,teeth_full:3,no_ads:15};
 const VK_SHOP_TXT={
- coins_s:['Мешок монет','2000 монет на оружие, шмот и мебель.'],
- coins_m:['Сундук монет','7000 монет на оружие, шмот и мебель.'],
- coins_l:['Чемодан монет','25000 монет на оружие, шмот и мебель.'],
+ coins_s:['Мешок монет','500 монет на оружие, шмот и мебель.'],
+ coins_m:['Сундук монет','1200 монет на оружие, шмот и мебель.'],
+ coins_l:['Чемодан монет','4500 монет на оружие, шмот и мебель.'],
  teeth_full:['Полный набор зубов','Вставляет все 32 зуба сразу, без стоматолога.'],
  no_ads:['Отключение рекламы','Навсегда убирает рекламу между боями. Реклама за бонусы остаётся по желанию.'],
 };
