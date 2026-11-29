@@ -41,6 +41,8 @@ input[type=text]:focus{outline:none;border-color:var(--accent)}
 .xpbar span{position:relative;font-size:10px;padding-left:6px;color:#fff;font-weight:700;text-shadow:1px 1px 0 #000,-1px 0 0 #000}
 .hstat{background:var(--panel2);padding:6px 10px;border-radius:4px;font-weight:700;white-space:nowrap}
 .hstat.bad{color:#ff6b5b}.hstat.warn{color:#ffb84a}
+.hstat.en{position:relative;cursor:pointer;overflow:hidden;min-width:74px}.hstat.en small{font-weight:400;opacity:.7;margin-left:5px;font-size:11px}
+.hstat.en i{position:absolute;left:0;bottom:0;height:3px;background:#ffd23a;box-shadow:0 0 6px #ffd23a}
 .hbtn{background:var(--panel2);box-shadow:none;padding:6px 9px;font-size:16px}
 .hbtn.off{opacity:.4}
 #top{flex-shrink:0}
@@ -297,7 +299,10 @@ const CLOTH_SLOTS=['head','torso','gloves','pants','shoes'];
 const SLOT_NAMES={head:'Голова',torso:'Торс',gloves:'Руки',pants:'Ноги',shoes:'Обувь',weapon:'Оружие'};
 const MAX_LVL=50;
 // XP_TABLE[L] — сколько всего опыта нужно, чтобы с уровня L перейти на L+1
-const XP_TABLE=[0];for(let L=1;L<MAX_LVL;L++)XP_TABLE.push(XP_TABLE[L-1]+Math.round(20*Math.pow(L,1.6)+20));
+// 30.11.2026: после 10 ур. каждый уровень дороже на 5% (к 50 ур. ×3) — чтобы 50 ур. брался за 2–4 недели, а не за 5 дней
+function xpMul(L){return L>=10?1+(L-10)*.05:1;}
+const XP_OLD=[0];for(let L=1;L<MAX_LVL;L++)XP_OLD.push(XP_OLD[L-1]+Math.round(20*Math.pow(L,1.6)+20));
+const XP_TABLE=[0];for(let L=1;L<MAX_LVL;L++)XP_TABLE.push(XP_TABLE[L-1]+Math.round((20*Math.pow(L,1.6)+20)*xpMul(L)));
 const GROUND=372;
 
 const RACES={
@@ -921,7 +926,7 @@ const UI_EN={
 // ================= СОХРАНЕНИЕ =================
 const SAVE_KEY='bk_save_v1';
 let state=null;
-function defState(){return {v:1,created:false,name:'',look:{gender:'m',race:'human',skin:0,hair:'short',hairColor:HAIR_COLORS[0]},lvl:1,xp:0,points:0,statsV:3,critV:1,stats:STATS0(),coins:80,teeth:32,inv:[],equip:{head:null,torso:null,gloves:null,pants:null,shoes:null,weapon:null},furniture:[],phrases:Object.assign({},DEF_PHRASES),dist:{},job:null,tour:null,wins:0,losses:0,tut:0,daily:null,login:{last:null,streak:0,claimedDate:null},bruises:0,bruiseT:0,cnt:{},ach:{},settings:{sound:true,music:true,fspeed:1,blood:true,lang:defLang()}};}
+function defState(){return {v:1,created:false,name:'',look:{gender:'m',race:'human',skin:0,hair:'short',hairColor:HAIR_COLORS[0]},lvl:1,xp:0,points:0,statsV:3,critV:1,xpV:1,stats:STATS0(),coins:80,teeth:32,inv:[],equip:{head:null,torso:null,gloves:null,pants:null,shoes:null,weapon:null},furniture:[],phrases:Object.assign({},DEF_PHRASES),dist:{},job:null,tour:null,wins:0,losses:0,tut:0,daily:null,login:{last:null,streak:0,claimedDate:null},bruises:0,bruiseT:0,cnt:{},ach:{},settings:{sound:true,music:true,fspeed:1,blood:true,lang:defLang()}};}
 function defLang(){try{const l=(navigator.language||'ru').slice(0,2).toLowerCase();return ['ru','uk','be','kk'].includes(l)?'ru':'en';}catch(e){return 'ru';}}
 function fromSave(s){const st=Object.assign(defState(),s);st.settings=Object.assign(defState().settings,s.settings||{});if(st.stats&&st.stats.acc==null)st.stats.acc=3;
  // 29.11.2026: новая система очков (всё по 1, +2 за уровень) — старым бойцам бесплатный сброс
@@ -930,6 +935,9 @@ function fromSave(s){const st=Object.assign(defState(),s);st.settings=Object.ass
  // 29.11: крит/уворот быстрее выходят на максимум — тем, кто уже раздал очки, один бесплатный сброс
  if(s.created&&!st.critV){st.critV=1;st.freeReset=true;if(!st.statsNote)st.statsNote='free';}
  if(s.tut===undefined&&s.created)st.tut=99; // у старых сохранений обучение не показываем
+ // 30.11: новая шкала опыта — уровень сохраняем, прогресс внутри уровня переносим пропорционально
+ if(s.created&&!s.xpV){const L=st.lvl;if(L<MAX_LVL){const ob=XP_OLD[L-1],on=XP_OLD[L];const p=clamp((st.xp-ob)/(on-ob),0,.999);st.xp=Math.round(XP_TABLE[L-1]+p*(XP_TABLE[L]-XP_TABLE[L-1]));}else st.xp=Math.max(st.xp,XP_TABLE[MAX_LVL-1]);}
+ st.xpV=1;
  return st;}
 function load(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw){state=fromSave(JSON.parse(raw));return;}}catch(e){}state=defState();}
 function save(){state.savedAt=Date.now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}yaCloudSave(false);if(typeof vkCloudSave==='function')vkCloudSave(false);}
@@ -1019,6 +1027,8 @@ const PRODUCTS={
  coins_l:{coins:4500},          // Чемодан монет
  teeth_full:{teeth:true},       // Полный набор зубов
  stat_reset:{reset:true},       // Бесплатный сброс характеристик (жетон: тратится, когда игрок сам нажмёт сброс)
+ energy_full:{energy:true},     // +100 ⚡
+ energy_max:{enBig:true,keep:true}, // Запас энергии ×2: максимум 200 навсегда (не погашается)
  no_ads:{noAds:true,keep:true}, // Отключение рекламы навсегда (не погашается)
 };
 async function yaInitPayments(){
@@ -1034,6 +1044,8 @@ async function yaGrant(purchase,announce){
  if(P.teeth)state.teeth=32;
  if(P.reset)state.resetTokens=(state.resetTokens||0)+1;
  if(P.noAds)state.noAds=true;
+ if(P.enBig&&!state.enBig){state.enBig=true;enAdd(EN_MAX);closeModal();} // Яндекс выдаёт «вечные» покупки при каждом запуске — бонус только один раз
+ if(P.energy){enAdd(EN_MAX);closeModal();} // +100 (даже с запасом ×2 — не до полной)
  save();yaCloudSave(true);             // сначала сохраняем выданное на сервере Яндекса…
  if(!P.keep){try{await YA.sdk.payments.consumePurchase(purchase.purchaseToken);}catch(e){}} // …потом гасим покупку
  if(announce){sfx('level');toast('Спасибо за покупку!');}
@@ -1046,8 +1058,10 @@ async function yaBuy(id){
 }
 // ---------- Покупки за голоса ВКонтакте ----------
 // ЦЕНЫ в голосах — должны совпадать с vk-payments-worker.js (сервер платежей).
-const VK_PRICES={coins_s:3,coins_m:7,coins_l:20,teeth_full:7,stat_reset:10,no_ads:20};
+const VK_PRICES={energy_full:5,energy_max:10,coins_s:3,coins_m:7,coins_l:20,teeth_full:7,stat_reset:10,no_ads:20};
 const VK_SHOP_TXT={
+ energy_full:['+100 энергии','Сразу +100 ⚡ — это 20 боёв. Сама энергия восстанавливается за 7,5 часа.'],
+ energy_max:['Запас энергии ×2','Навсегда: максимум энергии 200 вместо 100 — до 40 боёв подряд.'],
  coins_s:['Мешок монет','500 монет на оружие, шмот и мебель.'],
  coins_m:['Сундук монет','1200 монет на оружие, шмот и мебель.'],
  coins_l:['Чемодан монет','4500 монет на оружие, шмот и мебель.'],
@@ -1067,6 +1081,8 @@ function grantProduct(id,announce){
  if(P.teeth)state.teeth=32;
  if(P.reset)state.resetTokens=(state.resetTokens||0)+1;
  if(P.noAds)state.noAds=true;
+ if(P.enBig&&!state.enBig){state.enBig=true;enAdd(EN_MAX);closeModal();} // Яндекс выдаёт «вечные» покупки при каждом запуске — бонус только один раз
+ if(P.energy){enAdd(EN_MAX);closeModal();} // +100 (даже с запасом ×2 — не до полной)
  save();yaCloudSave(true);vkCloudSave(true);
  if(announce){sfx('level');toast('Спасибо за покупку!');}
  if(state.created&&!F)refresh();
@@ -1080,6 +1096,47 @@ function vkBuy(id){
 }
 function shopCatalog(){return (YA.catalog&&YA.catalog.length)?YA.catalog:(VKP.catalog||[]);}
 function shopAvailable(){return shopCatalog().length>0;}
+// ---------- Энергия (пока только ВКонтакте; для проверки вне ВК — #energy=1 в адресе) ----------
+// бой −5, работа −1…15 (по длине смены), +1 каждые 4,5 мин (0→100 за 7,5 ч), новый уровень +50, реклама +25 (3 раза в день)
+const EN_MAX=100,EN_REGEN_MS=270000,EN_FIGHT=5,EN_LVL=50,EN_AD=25,EN_AD_DAY=3;
+function enLvlBonus(L){return L>10?EN_LVL:10;} // до 10 ур. +10 ⚡ (иначе за первый вечер — 13+ ур.), дальше +50
+function enMax(){return state&&state.enBig?EN_MAX*2:EN_MAX;}  // покупка «Запас энергии ×2» — навсегда 200
+function energyOn(){return !!window.__VK_BUILD||/(^|[#&])energy=1/.test(location.hash);}
+function jobEnergy(j){return clamp(Math.round(j.min/4),1,15);}
+function enFree(){return !energyOn()||(typeof state.tut==='number'&&state.tut<99);} // обучение энергию не тратит
+function enSync(){
+ if(!state)return;const now=Date.now();if(typeof state.energy!=='number')state.energy=EN_MAX;
+ if(state.energy>=enMax()||!state.enT||state.enT>now){state.enT=now;return;}
+ const n=Math.floor((now-state.enT)/EN_REGEN_MS);
+ if(n>0){state.energy=Math.min(enMax(),state.energy+n);state.enT=state.energy>=enMax()?now:state.enT+n*EN_REGEN_MS;}
+}
+function enLeftMs(){return state.energy>=enMax()?0:Math.max(0,state.enT+EN_REGEN_MS-Date.now());}
+function enFullMs(){return state.energy>=enMax()?0:enLeftMs()+(enMax()-state.energy-1)*EN_REGEN_MS;}
+function fmtMs(ms){const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),c=s%60;return h?`${h} ч ${String(m).padStart(2,'0')} мин`:`${m}:${String(c).padStart(2,'0')}`;}
+function enDay(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();}
+function enAdLeft(){return state.enAdD!==enDay()?EN_AD_DAY:Math.max(0,EN_AD_DAY-(state.enAdN||0));}
+function enAdd(n){enSync();state.energy=Math.min(enMax(),state.energy+n);if(state.energy>=enMax())state.enT=Date.now();}
+function enSpend(n){
+ if(enFree())return true;enSync();
+ if(state.energy<n){energyModal(n);return false;}
+ state.energy-=n;save();renderTop();return true;
+}
+function energyModal(need){
+ enSync();const ads=adsAvailable()&&enAdLeft()>0;const prod=shopCatalog().find(p=>p.id==='energy_full');
+ modal(`<h2 class="pix">⚡ ${need?'Боец выдохся':'Энергия'}</h2>
+ <p>${need?`Нужно <b>${need} ⚡</b>, а у тебя <b>${state.energy}</b>.`:`Сейчас <b>${state.energy} / ${enMax()} ⚡</b>.`}
+ ${state.energy<enMax()?`<br>+1 ⚡ через <b id="enMl">${fmtMs(enLeftMs())}</b>, полностью восстановится через ${fmtMs(enFullMs())}.`:''}</p>
+ <p class="muted">Бой — ${EN_FIGHT} ⚡, работа — от 1 до 15 ⚡ (чем длиннее смена, тем больше). Новый уровень даёт +${enLvlBonus(state.lvl+1)} ⚡${state.lvl<10?` (с 11 ур. — +${EN_LVL})`:''}.</p>
+ <div class="row">${ads?`<button data-act="enAd">📺 +${EN_AD} ⚡ за рекламу (сегодня ещё ${enAdLeft()})</button>`:''}
+ ${prod?`<button data-act="yaBuy" data-arg="energy_full">⚡ +100 энергии · ${esc(prod.price)}</button>`:''}
+ <button class="ghost" data-act="close">${need?'Подождать':'Закрыть'}</button></div>`);
+}
+function enTickUI(){
+ if(!state||!state.created||!energyOn())return;const was=state.energy;enSync();
+ if(state.energy!==was){save();renderTop();return;}
+ const t=$('#enT');if(t)t.textContent=state.energy<enMax()?fmtMs(enLeftMs()):'';
+ const ml=$('#enMl');if(ml)ml.textContent=fmtMs(enLeftMs());
+}
 function yaInterstitial(){
  if(!YA.sdk||state.noAds)return;
  try{YA.sdk.adv.showFullscreenAdv({callbacks:{onOpen:()=>yaPause(true),onClose:()=>yaPause(false),onError:()=>yaPause(false)}});}catch(e){yaPause(false);}
@@ -1813,6 +1870,7 @@ function renderTop(){
  <div class="hinfo"><b>${esc(state.name)}</b> · ${state.lvl} ур. ${RACES[state.look.race].name.toLowerCase()}
  <div class="xpbar"><i style="width:${pct}%"></i><span>${next?`${Math.max(0,state.xp-base)} / ${next-base} опыта`:'максимальный уровень'}</span></div></div>
  <div class="hstat">🪙 ${state.coins}</div><div class="hstat ${tcls}" title="Зубы">🦷 ${state.teeth}/32</div>
+ ${energyOn()?(enSync(),`<div class="hstat en ${state.energy<EN_FIGHT?'bad':state.energy<25?'warn':''}" data-act="enInfo" title="Энергия: бой ${EN_FIGHT}, работа 1–15. +1 каждые 4,5 минуты">⚡ ${state.energy}/${enMax()}<small id="enT">${state.energy<enMax()?fmtMs(enLeftMs()):''}</small><i style="width:${state.energy/enMax()*100}%"></i></div>`):''}
  <button class="hbtn" data-act="opts" title="Настройки">⚙️</button>`;
 }
 // тема оформления: classic (старая) / beton / neon; картинки из ART.ui (рендеры Blender)
@@ -2208,7 +2266,7 @@ function scrCity(){
  if(CITY_TAB==='shop'){
   if(!shopAvailable()){CITY_TAB='weapons';return scrCity();}
   body=`<p class="muted">${VKP.on&&!(YA.catalog&&YA.catalog.length)?'Покупки за голоса ВКонтакте. Всё купленное сразу сохраняется в облаке ВК.':'Покупки за валюту Яндекс Игр. Всё купленное сразу сохраняется на сервере.'}</p>${state.noAds?'<p class="note">✅ Реклама отключена. Спасибо!</p>':''}
-  <div class="grid3">${shopCatalog().map(p=>{const P=PRODUCTS[p.id];const owned=P.keep&&state.noAds;let icon='';try{icon=p.getPriceCurrencyImage('small');}catch(e){}
+  <div class="grid3">${shopCatalog().map(p=>{const P=PRODUCTS[p.id];const owned=P.keep&&(P.enBig?state.enBig:state.noAds);let icon='';try{icon=p.getPriceCurrencyImage('small');}catch(e){}
    return `<div class="item ${owned?'eq':''}">${p.imageURI?`<img src="${esc(p.imageURI)}" alt="" onerror="this.remove()" style="width:96px;height:96px;object-fit:contain;align-self:center;image-rendering:pixelated">`:''}<span class="iname">${esc(p.title)}</span><small class="muted">${esc(p.description||'')}</small>
    ${owned?'<span class="tag">✅ Куплено</span>':`<button data-act="yaBuy" data-arg="${esc(p.id)}">${esc(p.price)} ${icon?`<img src="${esc(icon)}" alt="" style="width:16px;height:16px;vertical-align:middle">`:''}</button>`}</div>`;}).join('')}</div>`;
  }
@@ -2242,7 +2300,7 @@ function scrWork(){
   <div class="row">${p>=1?`<button data-act="jobCollect">Забрать ${J.pay}🪙</button>${adsAvailable()?`<button class="ghost" data-act="jobCollectAd">📺 Забрать ×2 за рекламу (${J.pay*2}🪙)</button>`:''}`:`<button class="ghost" data-act="jobQuit">Уйти со смены (без оплаты)</button>`}</div></div>`;}
  main.innerHTML=`${top}<div class="card"><h2 class="pix">Биржа труда</h2><p class="muted">Пока боец на смене, драться он не может. Чем выше должность, тем длиннее смена и больше зарплата.</p>
  ${JOBS.map(j=>{const why=[];if(state.lvl<j.lvl)why.push(`нужен ${j.lvl} ур.`);if(state.teeth<j.teeth)why.push(`нужно ${j.teeth}+ зубов`);
-  return `<div class="foe ${why.length?'locked':''}" style="opacity:${why.length?.6:1}"><div class="fi"><b>${j.name}</b> <small class="muted">· ${j.min} мин · ${jobPay(j)} 🪙</small><br><small>${j.d}</small>${j.teeth?`<br><small class="muted">🦷 зубов: от ${j.teeth}</small>`:''}${why.length?`<br><small style="color:#ff8a7a">${why.join(', ')}</small>`:''}</div>
+  return `<div class="foe ${why.length?'locked':''}" style="opacity:${why.length?.6:1}"><div class="fi"><b>${j.name}</b> <small class="muted">· ${j.min} мин · ${jobPay(j)} 🪙${energyOn()&&!enFree()?` · ${jobEnergy(j)} ⚡`:''}</small><br><small>${j.d}</small>${j.teeth?`<br><small class="muted">🦷 зубов: от ${j.teeth}</small>`:''}${why.length?`<br><small style="color:#ff8a7a">${why.join(', ')}</small>`:''}</div>
   <button data-act="jobStart" data-arg="${j.id}" ${why.length||J?'disabled':''}>Работать</button></div>`;}).join('')}</div>`;
 }
 function tickJob(){
@@ -2273,7 +2331,7 @@ function preFight(opp,back,opts){
   <div class="pf-stats">${S.map((r,i)=>{const cmp=r[2]>O[i][2]+1e-9?'better':r[2]<O[i][2]-1e-9?'worse':'';return `<div class="pfr ${cmp}"><span>${r[0]}</span><b>${r[1]}</b></div>`;}).join('')}</div></div>`;
  main.innerHTML=`<div class="ftitle pix">${esc(opts.title||'Бой')}</div><div class="pf">${col(pc,A,B,'pfA')}
   <div class="pf-mid"><div class="pix vs">VS</div><div style="text-align:center">${chanceHtml(ch)}</div>
-  <button data-act="preStart" class="pix" style="font-size:12px;padding:14px 16px">НАЧАТЬ БОЙ</button><button class="ghost" data-act="go" data-arg="${back}">Назад</button>
+  <button data-act="preStart" class="pix" style="font-size:12px;padding:14px 16px">НАЧАТЬ БОЙ${energyOn()&&!enFree()?`<small style="display:block;font-size:10px;opacity:.85;margin-top:6px;font-family:inherit">−${EN_FIGHT} ⚡</small>`:''}</button><button class="ghost" data-act="go" data-arg="${back}">Назад</button>
   <small class="muted" style="text-align:center">Зелёным: где ты сильнее. Уворот и крит посчитаны против этого соперника.</small></div>
   ${col(opp,B,A,'pfB')}</div>`;
  const bg=getBg(opts.bg||'arena');const ga=$('#pfA').getContext('2d'),gb=$('#pfB').getContext('2d');ga.imageSmoothingEnabled=gb.imageSmoothingEnabled=false;
@@ -2462,10 +2520,12 @@ async function playAttack(ev){
 function endFight(){if(F){F.alive=false;F=null;}$('#nav').classList.remove('locked');}
 
 // ================= НАГРАДЫ =================
-function addXp(x){const ups=[];state.xp+=x;while(state.lvl<MAX_LVL&&state.xp>=XP_TABLE[state.lvl]){state.lvl++;state.points+=ptsFor(state.lvl)-ptsFor(state.lvl-1);ups.push(state.lvl);}return ups;}
+function addXp(x){const ups=[];state.xp+=x;while(state.lvl<MAX_LVL&&state.xp>=XP_TABLE[state.lvl]){state.lvl++;state.points+=ptsFor(state.lvl)-ptsFor(state.lvl-1);ups.push(state.lvl);}
+ if(ups.length&&energyOn())enAdd(ups.reduce((a,L)=>a+enLvlBonus(L),0)); // новый уровень: +50 ⚡ (не до полной — иначе за раз проходится полигры)
+ return ups;}
 function fightRewards(bot,won){
  const L=state.lvl;const diff=clamp(1+(bot.lvl-L)*.25,.4,1.8);
- let xp=Math.round((10+bot.lvl*8)*diff*(bot.isBoss?1.5:1));let coins=Math.round((8+bot.lvl*6)*diff*rnd(.9,1.1)*(bot.isBoss?2:1));
+ let xp=Math.round((10+bot.lvl*8)*diff*(bot.isBoss?1.5:1));let coins=Math.round((8+bot.lvl*6)*diff*rnd(.9,1.1)*(bot.isBoss?2:1)/xpMul(L));
  if(!won){xp=Math.round(xp*.3);coins=0;}
  const m=RACES[state.look.race].xpMul||1;return {xp:Math.round(xp*m),coins:Math.round(coins*m)};
 }
@@ -2497,7 +2557,7 @@ function showResult(r,extra,back){
  const qd=dailyClaimable();if(qd>0)extra=(extra||'')+`<p class="note">📋 Задание выполнено! Забери награду в разделе «Задания».</p>`;
  let warn='';const T=state.teeth;
  if(r.inFight||r.extra){if(T<16)warn=`<p class="note bad">Зубов осталось ${T}. Боец шепелявит, нормальная работа и турниры закрыты. Пора к стоматологу!</p>`;else if(T<20)warn=`<p class="note bad">Зубов ${T}: на турнир не пустят, охранником не возьмут.</p>`;else if(T<26)warn=`<p class="note">Зубов ${T}: вышибалой уже не возьмут.</p>`;}
- let lv='';if(r.ups&&r.ups.length){sfx('level');lv=r.ups.map(L=>{const s=SUPERS.find(x=>x.lvl===L);return `<p class="note">⬆️ <b>${L} уровень!</b> +3 очка характеристик.${s?` Открыт супер-удар «${s.name}».`:''}${L===MAX_LVL?' Это максимальный уровень. Ты легенда района!':''}</p>`;}).join('');}
+ let lv='';if(r.ups&&r.ups.length){sfx('level');lv=r.ups.map(L=>{const s=SUPERS.find(x=>x.lvl===L);return `<p class="note">⬆️ <b>${L} уровень!</b> +${ptsFor(L)-ptsFor(L-1)} очков характеристик.${energyOn()?` +${enLvlBonus(L)} ⚡.`:''}${s?` Открыт супер-удар «${s.name}».`:''}${L===MAX_LVL?' Это максимальный уровень. Ты легенда района!':''}</p>`;}).join('');}
  else if(r.won)sfx('coin');
  if(r.won&&r.coins>0)adPreloadRewarded();
  modal(`<h2 class="pix ${r.won?'win':'lose'}">${r.won?'ПОБЕДА!':'ПОРАЖЕНИЕ'}</h2><ul>${lines.join('')}</ul>${lv}${extra||''}${warn}<div class="row">${adsAvailable()&&r.won&&r.coins>0?`<button class="ghost" id="adDouble" data-act="adDouble" data-arg="${r.coins}">📺 Реклама: ×2 монеты (+${r.coins} 🪙)</button>`:''}<button data-act="resultOk" data-arg="${back}">Дальше</button></div>`);
@@ -2709,12 +2769,14 @@ const ACTS={
  ldReset:()=>{lookDraft=null;scrCity();},
  ldApply:t=>{const cost=t==='barber'?20:surgCost();if(!cost||state.coins<cost)return;state.coins-=cost;if(t==='barber'){state.look.hair=lookDraft.hair;state.look.hairColor=lookDraft.hairColor;}else{state.look.gender=lookDraft.gender;state.look.race=lookDraft.race;state.look.skin=lookDraft.skin;}save();sfx('coin');refresh();lookDraft=null;scrCity();toast(t==='barber'?'Красавчик!':'Операция прошла успешно. Почти.');},
  dent:a=>{const p=toothPrice();let n=a==='all'?32-state.teeth:1;n=Math.min(n,32-state.teeth,Math.floor(state.coins/p));if(n<=0)return;state.teeth+=n;state.coins-=n*p;qEvent('dent');(state.cnt||(state.cnt={})).dent=(state.cnt.dent||0)+1;sfx('tooth');save();refresh();scrCity();toast(`Вставлено зубов: ${n}`);},
- preStart:()=>{if(PRE)startFight(PRE.opp,PRE.opts);},
+ preStart:()=>{if(PRE&&enSpend(EN_FIGHT))startFight(PRE.opp,PRE.opts);},
+ enInfo:()=>energyModal(0),
+ enAd:()=>{if(enAdLeft()<=0)return;adRewarded(()=>{if(state.enAdD!==enDay()){state.enAdD=enDay();state.enAdN=0;}state.enAdN++;enAdd(EN_AD);save();closeModal();renderTop();sfx('level');toast(`+${EN_AD} ⚡`);});},
  yaBuy:id=>{if(!PRODUCTS[id])return;if(VKP.on&&!(YA.catalog&&YA.catalog.length))vkBuy(id);else yaBuy(id);},
  arenaFight:i=>arenaFight(i),arenaReroll:()=>{genArena();scrArena();},
  distFight:a=>distFight(a),
  tourJoin:()=>tourJoin(),tourFight:()=>tourFight(),
- jobStart:id=>{const j=JOBS.find(x=>x.id===id);if(state.job||state.lvl<j.lvl||state.teeth<j.teeth)return;const now=Date.now();state.job={id,start:now,end:now+j.min*60000,pay:jobPay(j)};save();refresh();scrWork();toast('Смена началась');},
+ jobStart:id=>{const j=JOBS.find(x=>x.id===id);if(state.job||state.lvl<j.lvl||state.teeth<j.teeth)return;if(!enSpend(jobEnergy(j)))return;const now=Date.now();state.job={id,start:now,end:now+j.min*60000,pay:jobPay(j)};save();refresh();scrWork();toast('Смена началась');},
  jobCollect:()=>{const J=state.job;if(!J||Date.now()<J.end)return;state.coins+=J.pay;state.job=null;qEvent('shift');(state.cnt||(state.cnt={})).shifts=(state.cnt.shifts||0)+1;sfx('coin');save();refresh();scrWork();},
  jobQuit:()=>{state.job=null;save();refresh();scrWork();},
  fspeed:v=>{if(!F)return;F.speed=+v;state.settings.fspeed=+v;save();document.querySelectorAll('.fctrl .sp').forEach(b=>b.classList.toggle('on',b.dataset.arg===v));},
@@ -2731,6 +2793,7 @@ document.addEventListener('click',e=>{
  const fn=ACTS[el.dataset.act];if(fn){if(!['fspeed','fskip'].includes(el.dataset.act))sfx('click');fn(el.dataset.arg,el);}
 });
 setInterval(tickJob,1000);
+setInterval(enTickUI,1000);
 
 // ================= СТАРТ =================
 load();
