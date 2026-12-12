@@ -2509,7 +2509,7 @@ function resetPrice(){if(state.freeReset||resetFreeFirst()||state.resetTokens>0)
 function applyMenuMode(){const b=document.body;const side=!!(state&&state.created&&state.settings&&state.settings.menu==='side');b.classList.toggle('menu-side',side);if(!side)b.classList.remove('nav-open');}
 // ================= ОНЛАЙН-ТОП (Cloudflare Worker + D1, top-worker.js) =================
 // Видно: кличка, уровень, победы, внешний вид, надетые вещи, комната. Характеристики НЕ отправляются (чтобы не копировали сборки).
-const TOP_URL='https://beton-top.alekx202020.workers.dev';   // адрес Worker'а beton-top, напр. https://beton-top.xxx.workers.dev (пусто — топ выключен)
+const TOP_URL='https://functions.yandexcloud.net/d4ei4h6utpl0thddaii9';   // Yandex Cloud Function beton-top (top-yandex/index.py); действие в ?a= (пусто — топ выключен)
 let TOP_LAST=0,TOP_CACHE=null,TOP_BY='wins';
 // вкладки топа: [ключ, значок, название, подпись значения]. Сервер уже принимает: wins, lvl, streak, teeth, dist, tours, ach
 const TOP_TABS=[['wins','🥊','По победам',v=>`${v} ${plural(v,'победа','победы','побед')}`],['lvl','⭐','По уровню',v=>`${v} ур.`],
@@ -2535,14 +2535,14 @@ function topSubmit(force){
  if(!topOn())return;const now=Date.now();if(!force&&now-TOP_LAST<60000)return;const first=!TOP_LAST;TOP_LAST=now;if(first)setTimeout(topReward,3000);
  const ids=topIds();save();
  const body={...ids,name:state.name,lvl:state.lvl,wins:state.wins||0,look:state.look,equip:state.equip,furniture:activeFurn(state.furniture),plat:topPlat(),sc:topSc()};
- try{fetch(TOP_URL+'/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:true}).catch(()=>{});}catch(e){}
+ try{fetch(TOP_URL+'?a=submit',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(body),keepalive:true}).catch(()=>{});}catch(e){}
 }
 // «Начать заново»: старый боец удаляется из всех топов (один боец на игрока, без «мёртвых» строк)
-function topDelete(){if(!TOP_URL||!state.uid||!state.utok)return;try{fetch(TOP_URL+'/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:state.uid,token:state.utok}),keepalive:true}).catch(()=>{});}catch(e){}}
+function topDelete(){if(!TOP_URL||!state.uid||!state.utok)return;try{fetch(TOP_URL+'?a=delete',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({id:state.uid,token:state.utok}),keepalive:true}).catch(()=>{});}catch(e){}}
 // награда за топ недели: сервер отдаёт её один раз; начисляем и показываем окно
 let TOP_RW=false;
 function topReward(){if(!topOn()||TOP_RW)return;TOP_RW=true;
- fetch(TOP_URL+'/reward',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(topIds())}).then(r=>r.json()).then(d=>{
+ fetch(TOP_URL+'?a=reward',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(topIds())}).then(r=>r.json()).then(d=>{
   if(!d.ok||!d.place||d.place>3)return;const lg=Math.max(0,Math.min(4,d.league|0));const coins=topPrizeCoins(d.place);
   state.coins+=coins;const en=energyOn()?topPrizeEnergy(d.place,lg):0;if(en){enSync();state.energy+=en;}save();refresh();sfx('level');
   modal(`<h2 class="pix">Топ недели!</h2><p style="font-size:42px;text-align:center;margin:6px 0">${['🥇','🥈','🥉'][d.place-1]}</p>
@@ -2564,7 +2564,7 @@ function scrTop(){
  if(!TOP_URL)return;
  topSubmit(true);
  const ids=topIds();
- const by=TOP_BY;fetch(`${TOP_URL}/top?by=${by}&limit=100&me=${ids.id}${by==='week'&&TOP_LEAGUE!==null?'&league='+TOP_LEAGUE:''}`).then(r=>r.json()).then(d=>{if(SCREEN!=='top'||TOP_BY!==by)return;TOP_CACHE=d;topRender(d);})
+ const by=TOP_BY;fetch(`${TOP_URL}?a=top&by=${by}&limit=100&me=${ids.id}${by==='week'&&TOP_LEAGUE!==null?'&league='+TOP_LEAGUE:''}`).then(r=>r.json()).then(d=>{if(SCREEN!=='top'||TOP_BY!==by)return;TOP_CACHE=d;topRender(d);})
   .catch(()=>{const el=$('#toplist');if(el)el.innerHTML='<p class="muted">Не удалось загрузить топ. Проверь интернет и зайди ещё раз.</p>';});
 }
 function topRender(d){const el=$('#toplist');if(!el)return;const me=state.uid;const tab=TOP_TABS.find(t=>t[0]===TOP_BY)||TOP_TABS[0];
@@ -2585,7 +2585,7 @@ function topWeekInfo(d){const lg=d.league|0;const PL=d.myLeague===lg?state.lvl:[
 function topProfile(id){
  if(!TOP_URL)return;
  modal(`<h2 class="pix">Игрок</h2><p class="muted">Загружаю…</p><div style="margin-top:14px"><button data-act="close">Закрыть</button></div>`);
- fetch(`${TOP_URL}/player?id=${encodeURIComponent(id)}`).then(r=>r.json()).then(d=>{
+ fetch(`${TOP_URL}?a=player&id=${encodeURIComponent(id)}`).then(r=>r.json()).then(d=>{
   if(!d.ok){modal(`<h2 class="pix">Игрок</h2><p class="muted">Игрок скрыт или не найден.</p><div style="margin-top:14px"><button data-act="close">Закрыть</button></div>`);return;}
   const ch=topChar(d.p);const SL=['head','torso','gloves','pants','shoes','weapon'];const SLN={head:'Голова',torso:'Тело',gloves:'Руки',pants:'Ноги',shoes:'Обувь',weapon:'Оружие'};
   modal(`<h2 class="pix">${esc(ch.name)}</h2><p>${RACES[ch.look.race].name}, ${ch.lvl} уровень · побед: <b>${d.p.wins}</b></p>
