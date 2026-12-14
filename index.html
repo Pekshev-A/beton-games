@@ -131,16 +131,17 @@ small{font-size:12px}
 .lock{color:var(--muted);font-size:13px}
 .ar-head{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--panel2);border-radius:6px;padding:10px 12px;margin:8px 0}
 .ar-badge{font-size:13px;color:var(--accent2);min-width:120px}
-.ahub{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.ahub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .atile{position:relative;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid var(--panel2);background:#0c0c10;min-height:320px;transition:transform .12s,border-color .12s}
 .atile:hover{border-color:var(--accent);transform:translateY(-3px)}
 .atile canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 .atile .at-txt{position:absolute;left:0;right:0;bottom:0;padding:14px 12px 12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.92) 38%)}
-.atile .at-txt h3{margin:0 0 4px;font-size:13px;color:var(--accent2)}
+.atile .at-ic{font-style:normal}.atile .at-txt h3{margin:0 0 4px;font-size:13px;color:var(--accent2)}
 .atile .at-txt p{margin:0 0 6px;font-size:13px;opacity:.85}
 .atile .at-foot{font-size:12px;font-weight:700}
 .atile.locked{cursor:default}.atile.locked:hover{transform:none;border-color:var(--panel2)}
 .atile .at-lock{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.75);border:1px solid #666;border-radius:4px;padding:4px 8px;font-size:12px;font-weight:700}
+@media (max-width:600px){.ahub{grid-template-columns:1fr}.atile{min-height:240px}}
 .opp{background:var(--panel2);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:6px;align-items:stretch}
 .opp canvas{image-rendering:pixelated;background:#16161a;border-radius:4px;align-self:center}
 .chance{font-weight:800}
@@ -2894,7 +2895,7 @@ function chanceHtml(p){const pc=Math.round(p*100);const cls=p>=.7?'c-easy':p>=.4
 let ARENA_MODE=null;
 function arenaHub(){
  const tile=(mode,ic,name,txt,foot,locked)=>`<div class="atile${locked?' locked':''}" data-act="arenaMode" data-arg="${mode}"><canvas width="240" height="320" data-at="${mode}"></canvas>
-  ${locked?'<span class="at-lock">🔒 <span>Скоро</span></span>':''}<div class="at-txt"><h3 class="pix">${ic} <span>${name}</span></h3><p>${txt}</p><div class="at-foot">${foot}</div></div></div>`;
+  ${locked?'<span class="at-lock">🔒 <span>Скоро</span></span>':''}<div class="at-txt"><h3 class="pix"><i class="at-ic">${ic} </i><span>${name}</span></h3><p>${txt}</p><div class="at-foot">${foot}</div></div></div>`;
  main.innerHTML=`${gearLagNote()}<div class="card"><h2 class="pix">Арена</h2><p class="muted">Подвал под качалкой. Выбирай, где драться.</p>
  <div class="ahub">${tile('classic','⚔️','Классическая','Три соперника около твоего уровня. Обновляй список, пока не найдёшь своего.',`🏆 <span>Побед:</span> ${state.wins||0}`)}
  ${tile('shadows','👥','Арена теней','Рейтинговая: копии настоящих игроков, очки и лиги от бронзы до платины. Награды каждую неделю.',topOn()?`${arLabel(state.arPts|0,SHADOWS&&SHADOWS.rank)} · ${state.arPts|0} <span>очк.</span>`:'<span>Нужен интернет</span>')}
