@@ -124,6 +124,14 @@ small{font-size:12px}
 .item{background:var(--panel2);border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}
 .item.eq{border-color:var(--green)}
 .item .iname{font-weight:800}
+.item[data-act]{cursor:pointer}
+#iinfoBox .item{display:flex;flex-direction:column;gap:6px;background:none;padding:0;border:0}
+#iinfoBox .item>canvas{width:auto!important;height:auto!important;min-width:150px;align-self:center}
+#iinfoBox .item>small.muted{display:block}
+#iinfoBox .iinfo{display:none!important}
+#iinfoBox .item .iname{font-size:18px}
+#iinfoBox .item button{font-size:14px;padding:8px 14px}
+.iinfo{display:none;font-style:normal;color:#ffd58a;font-size:.85em}
 .item canvas{image-rendering:pixelated;background:#16161a;border-radius:4px;align-self:center}
 .item .eff{font-size:12px;color:#c9c4b8}
 .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:3px;background:#3a3a46;color:#ddd;margin-right:4px}
@@ -365,6 +373,30 @@ body #nav button.nfight .badge{top:2px;right:6px}
  .ctabs>button{padding:6px 10px;font-size:13px}
  .note{padding:6px 10px;font-size:12px}
  body:not(.oncamp) #main{zoom:.78}
+ /* плотнее: меньше листать на низком экране */
+ #main{position:relative}
+ .backbar{position:absolute;right:10px;top:6px;z-index:3;margin:0!important}
+ .backbar button{padding:3px 8px;font-size:11px}
+ .card>h2+p.muted,.card>h2+.tabs+p.muted{display:none}
+ .cfrow>button{padding:3px 8px;font-size:11px}
+ .grid3{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+ .item{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:8px;row-gap:2px;padding:6px 8px;align-items:start}
+ .item>canvas{grid-row:1/span 8;width:58px!important;height:auto!important;align-self:start}
+ .item>*:not(canvas){grid-column:2}
+ .item>small.muted{display:none}
+ .iinfo{display:inline}
+ .mbox:has(#iinfoBox){max-width:720px}
+ #iinfoBox .item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:start}
+ #iinfoBox .item>canvas{grid-row:1/span 9;min-width:0;max-height:62vh;width:auto!important;height:62vh!important}
+ #iinfoBox .item>*:not(canvas){grid-column:2}
+ #iinfoBox .item .iname{font-size:16px}
+ #iinfoBox .item .eff{font-size:12px}
+ #iinfoBox .item>small.muted{display:block;font-size:12px}
+ #iinfoBox .item button{justify-self:start}
+ .item .iname{font-size:13px;line-height:1.2}
+ .item .eff{font-size:11px;line-height:1.25}
+ .item .tag{font-size:10px;padding:0 5px}
+ .item button,.item .lock{padding:4px 8px;font-size:11px;justify-self:start}
  #lprev,#fprev,#roomc{max-height:60vh;width:auto!important;max-width:100%;display:block;margin:0 auto}
  .modal .mbox{zoom:.85}
  .modal{padding:6px}
@@ -407,6 +439,28 @@ body.oncamp #nav,body.oncamp.th-beton #nav,body.oncamp.th-neon #nav{position:abs
  .chero{display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:6px;align-items:center;text-align:left;width:auto;max-width:max(96px,calc(50% - 226px));bottom:4px;left:6px;padding:3px 6px 3px 3px;z-index:7}
  .chero canvas{grid-row:1/4;width:46px}.chero b{font-size:11px;margin:0}.chero small{font-size:9.5px;overflow:hidden;text-overflow:ellipsis}.chero .lv{width:20px;height:20px;font-size:10px;top:-6px;left:-6px}
 }
+/* ===== совсем низкий экран (браузер внутри приложения, телефон боком): меню без подписей, шапка тоньше ===== */
+@media (max-height:320px){
+ body #nav,body.th-beton #nav,body.th-neon #nav{padding:0 8px env(safe-area-inset-bottom)}
+ body #nav button,body.th-beton #nav button,body.th-neon #nav button{flex-basis:54px;padding:4px 2px}
+ body #nav button .nl{display:none}
+ body #nav button.nfight,body.th-beton #nav button.nfight,body.th-neon #nav button.nfight{flex:0 0 50px;height:50px;margin:-14px 0 0 10px}
+ body #nav button.nfight .nl{display:block;font-size:9px}
+ body #nav button.nfight .nic,body.th-neon #nav button.nfight .nic{font-size:18px;line-height:20px;height:20px}
+ #top,body.th-neon #top,body.th-beton #top{padding:2px 8px}
+ .hstat{padding:1px 6px;font-size:11px}.hbtn{padding:1px 6px;font-size:12px}
+ #top .xpbar{height:12px}
+ #top .xpbar span{font-size:8px;line-height:12px}
+ .chero{bottom:2px}
+}
+/* списки (достижения, работы, районы) в две колонки на низком экране */
+@media (max-height:500px){
+ .card:has(>.foe){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px;align-items:stretch}
+ .card:has(>.foe)>:not(.foe){grid-column:1/-1}
+ .card:has(>.foe)>.foe{margin-bottom:6px;padding:6px 8px}
+ .foe small{font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -1365,6 +1419,9 @@ function tr(s){
  if(s==null||LANG()!=='en')return s;s=String(s);if(!CYR.test(s))return s;
  const m=s.match(/^([\s•]*)([\s\S]*?)(\s*)$/);const full=trFull(m[2]);
  if(full!=null)return m[1]+full+m[3];
+ // строка с эмодзи впереди («🎁 Забрать трофей») — пробуем без эмодзи
+ const em=m[2].match(/^((?:\p{Extended_Pictographic}|️|‍|\s)+)([\s\S]+)$/u);
+ if(em){const t=trFull(em[2]);if(t!=null)return m[1]+em[1]+t+m[3];}
  // не нашли целиком — переводим по кусочкам между знаками препинания
  const parts=m[2].split(/([:·—()«»,;!?]|\.(?!\d))/);let ok=true;
  const out=parts.map(p=>{const mm=p.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!CYR.test(mm[2]))return p;const t=trFull(mm[2]);if(t==null){ok=false;return p;}return mm[1]+t+mm[3];});
@@ -1486,7 +1543,7 @@ const UI_EN={
 // боец
 'Свободных очков':'Free points','Жми «+»':'Press «+»','база {n}':'base {n}','{d} и крит считаются против среднего бойца твоего уровня.':'{d} and crit are computed against an average fighter of your level.','Экипировка':'Equipment','пусто':'empty','Снять':'Remove','Комплекты':'Sets','Бонус даёт только полный комплект: все {n} вещей одного набора.':'Only a full set gives its bonus: all {n} items of one set.','Рюкзак':'Backpack','Надеть':'Equip','Продать {n}🪙':'Sell {n}🪙','Пусто.':'Empty.',
 'Супер-удары':'Super moves','{n} ур.':'Lv {n}','{n} удара':'{n} hits','не увернуться':'undodgeable','может оглушить':'may stun','выбивает зубы':'knocks out teeth','Срабатывает сам, когда мана заполнится. Используется сильнейший открытый. От супер-удара можно увернуться, тогда мана сгорает впустую.':'Triggers automatically when mana is full. The strongest unlocked one is used. Super moves can be dodged; then the mana is wasted.',
-'Фразы':'Taunts','Тени из топа':'Shadows from the top','Квартал':'Block','Выйти из полноэкранного режима':'Exit full screen','Нажми — игра на весь экран':'Tap — play in full screen','На весь экран':'Full screen','⬜ Старые вещи':'⬜ Old items','✅ Старые вещи':'✅ Old items','✅ Только доступные мне':'✅ Only available to me','Начальник вокзала':'Station master','Поезда ходят по твоему расписанию. Опоздавших — в депо.':'Trains run on your schedule. Latecomers go to the depot.','Застройщик микрорайона':'Neighborhood developer','Строить дома и обещать сдать их в срок.':'Build houses and promise to finish them on time.','Хозяин авторынка':'Car market owner','Все машины района проходят через тебя.':'Every car in the district goes through you.','Директор ТЭЦ':'Power plant director','Тепло и свет на районе — от тебя. Без улыбки не пустят на совещание.':'Heat and light in the district come from you. No smile — no entry to the meeting.','Глава района':'District head','Самая уважаемая должность. Решаешь всё — и за всех.':'The most respected job. You decide everything — for everyone.','. Жми «+», потом «Сохранить».':'. Press «+», then «Save».','(шанс и сила крита, крит пробивает броню)':'(crit chance and power, crits pierce armor)','(режет уворот врага, немного урона)':'(cuts enemy dodge, a bit of damage)','Сбросить характеристики · бесплатно':'Reset stats · free','🧩 Комплекты':'🧩 Sets','🎒 Открыть рюкзак · {n} вещ.':'🎒 Open backpack · {n} items','Арена':'Arena','Классическая, Арена теней и Онлайн-арена — выбирай, где драться.':'Classic, Shadow arena and Online arena — choose where to fight.','Подвал под качалкой. Выбирай, где драться.':'The basement under the gym. Choose where to fight.','Поверни телефон':'Rotate your phone','Игра работает только в горизонтальном положении — так видно весь квартал и бой.':'The game works in landscape only — that way you see the whole block and the fight.','Дом':'Home','Поликлиника':'Clinic','Парикмахерская':'Barbershop','Вещевой рынок':'Clothing market','Качалка':'Gym','Оружейка':'Armory','Мебельный':'Furniture store','Ларёк':'Kiosk','Биржа труда':'Job center','Бои':'Fights','Все бои':'All fights','В квартал':'To the block','Куда идём драться?':'Where are we fighting?','Главы районов, их комплекты и трофеи. Сюжет и первые бои.':'District bosses, their sets and trophies. Story and first fights.','Трофеи:':'Trophies:','Районы:':'Districts:','Турнир':'Tournament','Сетка на выбывание: несколько боёв подряд, большой приз победителю.':'Knockout bracket: several fights in a row, a big prize for the winner.','Идёт турнир — заходи!':'A tournament is running — come in!','С':'From','уровня':'level','Можно записаться':'Sign-ups open','Арена теней':'Shadow arena','Рейтинговая: копии настоящих игроков, очки и лиги от бронзы до платины. Награды каждую неделю.':'Ranked: copies of real players, points and leagues from bronze to platinum. Weekly rewards.','очк.':'pts','Бронза':'Bronze','Серебро':'Silver','Золото':'Gold','Платина':'Platinum','очков арены':'arena points','место':'rank','До следующей ступени:':'To the next tier:','Высшая лига':'Top league','Неделя закончится через':'Week ends in','Награды лиг':'League rewards','Топ арены':'Arena top','Защита':'Defense','Кто нападал на твою тень, пока тебя не было.':'Who attacked your shadow while you were away.','Сейчас нет соперников. Загляни позже.':'No opponents right now. Check back later.','Очки:':'Points:','Копии настоящих игроков близкого рейтинга — их вещи, прокачка и суперудар. Характеристики не видны, только мощь. Побеждай — набирай очки и поднимайся в лигах.':'Copies of real players with a similar rating — their gear, build and super. Stats are hidden, only power is shown. Win to earn points and climb the leagues.','Очки арены не засчитаны: слишком быстро':'Arena points not counted: too fast','Этот соперник уже был в последний час — очки не начислены':'You fought this opponent in the last hour — no points','Арена теней: итоги недели':'Shadow arena: weekly results','Твоя лига прошлой недели:':'Your league last week:','очков':'points','Награда:':'Reward:','и':'and','В новой неделе очки делятся пополам — догоняй!':'Points are halved in the new week — catch up!','Забрать':'Claim','Раз в неделю (понедельник 00:00 МСК) — за лигу, в которой закончил неделю. Потом очки делятся пополам.':'Once a week (Monday 00:00 Moscow time) — for the league you finished the week in. Then points are halved.','первые':'top','(и место в первых':'(and a place in the top','из':'of','Бонус за место:':'Place bonus:','Энергия по местам':'Energy by place','Лига':'League','обычн. · 10% · 4–10 · 2–3 · 1':'regular · 10% · 4–10 · 2–3 · 1','Бонус за место в топе недели':'Weekly top place bonus','Лучшие 10% игравших':'Best 10% of players','Бонус умножает монеты лиги (энергия — по таблице выше). Мест в Платине — 100 или 2% от игравших за неделю, если игроков много.':'The bonus multiplies league coins (energy follows the table above). Platinum has 100 places, or 2% of the week’s players if there are many.','Ступени III → II → I внутри лиги показывают, сколько осталось до следующей. Если твою тень побеждают — ты теряешь немного очков, если она отбивается — получаешь.':'Tiers III → II → I inside a league show how far the next one is. If your shadow is beaten you lose a few points, if it holds — you gain.','Скоро':'Soon','Подвал под качалкой. Выбирай, где драться.':'The basement under the gym. Choose where to fight.','Классическая':'Classic','Классическая арена':'Classic arena','Три соперника около твоего уровня. Обновляй список, пока не найдёшь своего.':'Three opponents near your level. Refresh the list until you find yours.','Копии настоящих игроков: их вещи, прокачка и суперудар. Видна только мощь.':'Copies of real players: their gear, build and super. Only power is shown.','Онлайн-арена':'Online arena','Бои с живыми игроками, рейтинг и сезонные награды.':'Fights with live players, rating and season rewards.','Появится в одном из ближайших обновлений':'Coming in one of the next updates','Онлайн-арена появится в одном из ближайших обновлений':'The online arena is coming in one of the next updates','Нужен интернет':'Internet required','Побед:':'Wins:','Все арены':'All arenas','Мощь':'Power','Твоя мощь:':'Your power:','Другие тени':'Other shadows','Ищу бойцов…':'Looking for fighters…','Сейчас нет бойцов твоего уровня. Загляни позже.':'No fighters of your level right now. Check back later.','Копии настоящих игроков твоего уровня — их вещи, прокачка и суперудар. Характеристики не видны, только мощь.':'Copies of real players of your level — their gear, build and super. Stats are hidden, only power is shown.','Характеристики тени скрыты — видна только мощь.':'The shadow’s stats are hidden — only power is shown.','Трофеи боссов:':'Boss trophies:','Трофеи':'Trophies','Трофеи глав районов':'District boss trophies','ещё не взят':'not taken yet','Трофей ждёт':'Trophy is waiting','забери в':'take it in','Твои вещи отстают от уровня примерно на {n} уровень':'Your gear lags behind your level by about {n} level','Твои вещи отстают от уровня примерно на {n} уровня':'Your gear lags behind your level by about {n} levels','Твои вещи отстают от уровня примерно на {n} уровней':'Your gear lags behind your level by about {n} levels','соперники твоего уровня одеты лучше':'opponents of your level are better equipped','Обновись в':'Upgrade in','Квартале':'the Block','Оружейка, Вещевой рынок':'Armory, Clothing market','или забери трофей у главы района':'or take a trophy from a district boss','Всё оружие':'All weapons','Дробящее':'Blunt','Клинки':'Blades','Кастеты':'Knuckles','Гибкое':'Flexible','Тяжёлое':'Heavy','Стрелковое':'Ranged','Приколы':'Jokes','Боец':'Fighter','Рюкзак':'Backpack','Суперудары':'Supers','Комплекты':'Sets','только с босса':'boss only','есть {n}':'owned {n}','Закрыть':'Close','Без зубов фразы звучат шепеляво.':'Without teeth your taunts sound lispy.','Начать заново':'Start over','Фраза сохранена':'Taunt saved',
+'Фразы':'Taunts','Тени из топа':'Shadows from the top','Квартал':'Block','Бонус комплекта:':'Set bonus:','Выйти из полноэкранного режима':'Exit full screen','Нажми — игра на весь экран':'Tap — play in full screen','На весь экран':'Full screen','⬜ Старые вещи':'⬜ Old items','✅ Старые вещи':'✅ Old items','✅ Только доступные мне':'✅ Only available to me','Начальник вокзала':'Station master','Поезда ходят по твоему расписанию. Опоздавших — в депо.':'Trains run on your schedule. Latecomers go to the depot.','Застройщик микрорайона':'Neighborhood developer','Строить дома и обещать сдать их в срок.':'Build houses and promise to finish them on time.','Хозяин авторынка':'Car market owner','Все машины района проходят через тебя.':'Every car in the district goes through you.','Директор ТЭЦ':'Power plant director','Тепло и свет на районе — от тебя. Без улыбки не пустят на совещание.':'Heat and light in the district come from you. No smile — no entry to the meeting.','Глава района':'District head','Самая уважаемая должность. Решаешь всё — и за всех.':'The most respected job. You decide everything — for everyone.','. Жми «+», потом «Сохранить».':'. Press «+», then «Save».','(шанс и сила крита, крит пробивает броню)':'(crit chance and power, crits pierce armor)','(режет уворот врага, немного урона)':'(cuts enemy dodge, a bit of damage)','Сбросить характеристики · бесплатно':'Reset stats · free','🧩 Комплекты':'🧩 Sets','🎒 Открыть рюкзак · {n} вещ.':'🎒 Open backpack · {n} items','Арена':'Arena','Классическая, Арена теней и Онлайн-арена — выбирай, где драться.':'Classic, Shadow arena and Online arena — choose where to fight.','Подвал под качалкой. Выбирай, где драться.':'The basement under the gym. Choose where to fight.','Поверни телефон':'Rotate your phone','Игра работает только в горизонтальном положении — так видно весь квартал и бой.':'The game works in landscape only — that way you see the whole block and the fight.','Дом':'Home','Поликлиника':'Clinic','Парикмахерская':'Barbershop','Вещевой рынок':'Clothing market','Качалка':'Gym','Оружейка':'Armory','Мебельный':'Furniture store','Ларёк':'Kiosk','Биржа труда':'Job center','Бои':'Fights','Все бои':'All fights','В квартал':'To the block','Куда идём драться?':'Where are we fighting?','Главы районов, их комплекты и трофеи. Сюжет и первые бои.':'District bosses, their sets and trophies. Story and first fights.','Трофеи:':'Trophies:','Районы:':'Districts:','Турнир':'Tournament','Сетка на выбывание: несколько боёв подряд, большой приз победителю.':'Knockout bracket: several fights in a row, a big prize for the winner.','Идёт турнир — заходи!':'A tournament is running — come in!','С':'From','уровня':'level','Можно записаться':'Sign-ups open','Арена теней':'Shadow arena','Рейтинговая: копии настоящих игроков, очки и лиги от бронзы до платины. Награды каждую неделю.':'Ranked: copies of real players, points and leagues from bronze to platinum. Weekly rewards.','очк.':'pts','Бронза':'Bronze','Серебро':'Silver','Золото':'Gold','Платина':'Platinum','очков арены':'arena points','место':'rank','До следующей ступени:':'To the next tier:','Высшая лига':'Top league','Неделя закончится через':'Week ends in','Награды лиг':'League rewards','Топ арены':'Arena top','Защита':'Defense','Кто нападал на твою тень, пока тебя не было.':'Who attacked your shadow while you were away.','Сейчас нет соперников. Загляни позже.':'No opponents right now. Check back later.','Очки:':'Points:','Копии настоящих игроков близкого рейтинга — их вещи, прокачка и суперудар. Характеристики не видны, только мощь. Побеждай — набирай очки и поднимайся в лигах.':'Copies of real players with a similar rating — their gear, build and super. Stats are hidden, only power is shown. Win to earn points and climb the leagues.','Очки арены не засчитаны: слишком быстро':'Arena points not counted: too fast','Этот соперник уже был в последний час — очки не начислены':'You fought this opponent in the last hour — no points','Арена теней: итоги недели':'Shadow arena: weekly results','Твоя лига прошлой недели:':'Your league last week:','очков':'points','Награда:':'Reward:','и':'and','В новой неделе очки делятся пополам — догоняй!':'Points are halved in the new week — catch up!','Забрать':'Claim','Раз в неделю (понедельник 00:00 МСК) — за лигу, в которой закончил неделю. Потом очки делятся пополам.':'Once a week (Monday 00:00 Moscow time) — for the league you finished the week in. Then points are halved.','первые':'top','(и место в первых':'(and a place in the top','из':'of','Бонус за место:':'Place bonus:','Энергия по местам':'Energy by place','Лига':'League','обычн. · 10% · 4–10 · 2–3 · 1':'regular · 10% · 4–10 · 2–3 · 1','Бонус за место в топе недели':'Weekly top place bonus','Лучшие 10% игравших':'Best 10% of players','Бонус умножает монеты лиги (энергия — по таблице выше). Мест в Платине — 100 или 2% от игравших за неделю, если игроков много.':'The bonus multiplies league coins (energy follows the table above). Platinum has 100 places, or 2% of the week’s players if there are many.','Ступени III → II → I внутри лиги показывают, сколько осталось до следующей. Если твою тень побеждают — ты теряешь немного очков, если она отбивается — получаешь.':'Tiers III → II → I inside a league show how far the next one is. If your shadow is beaten you lose a few points, if it holds — you gain.','Скоро':'Soon','Подвал под качалкой. Выбирай, где драться.':'The basement under the gym. Choose where to fight.','Классическая':'Classic','Классическая арена':'Classic arena','Три соперника около твоего уровня. Обновляй список, пока не найдёшь своего.':'Three opponents near your level. Refresh the list until you find yours.','Копии настоящих игроков: их вещи, прокачка и суперудар. Видна только мощь.':'Copies of real players: their gear, build and super. Only power is shown.','Онлайн-арена':'Online arena','Бои с живыми игроками, рейтинг и сезонные награды.':'Fights with live players, rating and season rewards.','Появится в одном из ближайших обновлений':'Coming in one of the next updates','Онлайн-арена появится в одном из ближайших обновлений':'The online arena is coming in one of the next updates','Нужен интернет':'Internet required','Побед:':'Wins:','Все арены':'All arenas','Мощь':'Power','Твоя мощь:':'Your power:','Другие тени':'Other shadows','Ищу бойцов…':'Looking for fighters…','Сейчас нет бойцов твоего уровня. Загляни позже.':'No fighters of your level right now. Check back later.','Копии настоящих игроков твоего уровня — их вещи, прокачка и суперудар. Характеристики не видны, только мощь.':'Copies of real players of your level — their gear, build and super. Stats are hidden, only power is shown.','Характеристики тени скрыты — видна только мощь.':'The shadow’s stats are hidden — only power is shown.','Трофеи боссов:':'Boss trophies:','Трофеи':'Trophies','Трофеи глав районов':'District boss trophies','ещё не взят':'not taken yet','Трофей ждёт':'Trophy is waiting','забери в':'take it in','Твои вещи отстают от уровня примерно на {n} уровень':'Your gear lags behind your level by about {n} level','Твои вещи отстают от уровня примерно на {n} уровня':'Your gear lags behind your level by about {n} levels','Твои вещи отстают от уровня примерно на {n} уровней':'Your gear lags behind your level by about {n} levels','соперники твоего уровня одеты лучше':'opponents of your level are better equipped','Обновись в':'Upgrade in','Квартале':'the Block','Оружейка, Вещевой рынок':'Armory, Clothing market','или забери трофей у главы района':'or take a trophy from a district boss','Всё оружие':'All weapons','Дробящее':'Blunt','Клинки':'Blades','Кастеты':'Knuckles','Гибкое':'Flexible','Тяжёлое':'Heavy','Стрелковое':'Ranged','Приколы':'Jokes','Боец':'Fighter','Рюкзак':'Backpack','Суперудары':'Supers','Комплекты':'Sets','только с босса':'boss only','есть {n}':'owned {n}','Закрыть':'Close','Без зубов фразы звучат шепеляво.':'Without teeth your taunts sound lispy.','Начать заново':'Start over','Фраза сохранена':'Taunt saved',
 'Сбросить характеристики · {n}🪙':'Reset stats · {n}🪙','Сброс характеристик':'Stat reset','Все очки вернутся, и ты распределишь их заново. Стоимость: {n} 🪙. Цена растёт с уровнем, так что думай заранее.':'All points are returned and you redistribute them. Cost: {n} 🪙. The price grows with level, so think ahead.','Сбросить за {n} 🪙':'Reset for {n} 🪙','Отмена':'Cancel','Характеристики сброшены':'Stats reset','Не хватает монет':'Not enough coins',
 'Начать заново?':'Start over?','Весь прогресс будет удалён.':'All progress will be deleted.','Да, стереть':'Yes, erase',
 // арена
@@ -1659,19 +1716,23 @@ const PRODUCTS={
  energy_max:{enBig:true,keep:true}, // Запас энергии ×2: максимум 200 навсегда (не погашается)
  no_ads:{noAds:true,keep:true}, // Отключение рекламы навсегда (не погашается)
 };
+// «Отключение рекламы» убирает и стики-баннер платформы (он включён в консоли по умолчанию)
+function yaBannerOff(){try{if(YA.sdk&&state.noAds)YA.sdk.adv.hideBannerAdv();}catch(e){}}
 async function yaInitPayments(){
  if(!YA.sdk)return;
+ yaBannerOff();
  try{const cat=await YA.sdk.payments.getCatalog();YA.catalog=(cat||[]).filter(p=>PRODUCTS[p.id]);}catch(e){YA.catalog=[];}
  if(!YA.catalog.length)return;
  // обязательная проверка необработанных покупок при запуске
  try{const list=await YA.sdk.payments.getPurchases();for(const p of list)await yaGrant(p,false);}catch(e){}
+ yaBannerOff();
 }
 async function yaGrant(purchase,announce){
  const P=PRODUCTS[purchase.productID];if(!P)return;
  if(P.coins)state.coins+=packCoins(purchase.productID);
  if(P.teeth)state.teeth=32;
  if(P.reset)state.resetTokens=(state.resetTokens||0)+1;
- if(P.noAds)state.noAds=true;
+ if(P.noAds){state.noAds=true;yaBannerOff();}
  if(P.enBig&&!state.enBig){state.enBig=true;enAdd(EN_MAX);closeModal();} // Яндекс выдаёт «вечные» покупки при каждом запуске — бонус только один раз
  if(P.energy){enAdd(EN_MAX);closeModal();} // +100 (даже с запасом ×2 — не до полной)
  save();yaCloudSave(true);             // сначала сохраняем выданное на сервере Яндекса…
@@ -1708,7 +1769,7 @@ function grantProduct(id,announce){
  if(P.coins)state.coins+=packCoins(id);
  if(P.teeth)state.teeth=32;
  if(P.reset)state.resetTokens=(state.resetTokens||0)+1;
- if(P.noAds)state.noAds=true;
+ if(P.noAds){state.noAds=true;yaBannerOff();}
  if(P.enBig&&!state.enBig){state.enBig=true;enAdd(EN_MAX);closeModal();} // Яндекс выдаёт «вечные» покупки при каждом запуске — бонус только один раз
  if(P.energy){enAdd(EN_MAX);closeModal();} // +100 (даже с запасом ×2 — не до полной)
  save();yaCloudSave(true);vkCloudSave(true);
@@ -1725,12 +1786,12 @@ function vkBuy(id){
 let SHOP_FOCUS='';   // «+» в шапке: какие покупки показать первыми и подсветить (префикс id)
 function shopCatalog(){return (YA.catalog&&YA.catalog.length)?YA.catalog:(VKP.catalog||[]);}
 function shopAvailable(){return shopCatalog().length>0;}
-// ---------- Энергия (пока только ВКонтакте; для проверки вне ВК — #energy=1 в адресе) ----------
+// ---------- Энергия (ВКонтакте и Яндекс; для проверки вне ВК — #energy=1 в адресе) ----------
 // бой −5, работа −1…15 (по длине смены), +1 каждые 4,5 мин (0→100 за 7,5 ч), новый уровень +50, реклама +25 (3 раза в день)
 const EN_MAX=100,EN_REGEN_MS=270000,EN_FIGHT=5,EN_LVL=50,EN_AD=25,EN_AD_DAY=3;
 function enLvlBonus(L){return L>10?EN_LVL:10;} // до 10 ур. +10 ⚡ (иначе за первый вечер — 13+ ур.), дальше +50
 function enMax(){return state&&state.enBig?EN_MAX*2:EN_MAX;}  // покупка «Запас энергии ×2» — навсегда 200
-function energyOn(){return !!window.__VK_BUILD||/(^|[#&])energy=1/.test(location.hash);}
+function energyOn(){return !!window.__VK_BUILD||!!window.__YA_BUILD||/(^|[#&])energy=1/.test(location.hash);}
 function jobEnergy(j){return clamp(Math.round(j.min/4),1,15);}
 function enFree(){return !energyOn()||vkFriend()||(typeof state.tut==='number'&&state.tut<99);} // обучение энергию не тратит
 function enSync(){
@@ -3432,6 +3493,13 @@ function scrCity(){
   setLoop(t=>{g.drawImage(getRoomBg(),340,90,300,300,0,0,300,300);const ch=playerChar();if(CITY_TAB!=='dentist')ch.look=lookDraft;g.fillStyle='rgba(0,0,0,.3)';g.fillRect(112,286,72,8);drawFighter(g,ch,140,292,1,'idle',{t});});}
 }
 function surgCost(){const d=lookDraft,l=state.look;let c=0;if(d.gender!==l.gender||d.skin!==l.skin)c+=60;if(d.race!==l.race)c+=250;return c;}
+// описание вещи во всплывающем окне (на телефоне в карточке его не видно)
+function itemInfo(id){const it=ITEMS[id];if(!it)return;
+ const st=it.set&&SETS[it.set]?`<p class="muted"><small><span>Бонус комплекта:</span> ${bonusText(SETS[it.set].bonus)}</small></p>`:'';
+ modal(`<div id="iinfoBox">${itemCard(it).replace(' data-act="itemInfo"','')}${st}<button class="ghost" data-act="close" style="margin-top:8px">Закрыть</button></div>`);
+ document.querySelectorAll('#modal canvas[data-icon]').forEach(drawIcon);
+ // после «Купить»/«Надеть» обновляем окно (если покупка не открыла своё)
+ $('#mbox').onclick=e=>{if(e.target.closest('[data-act="buy"],[data-act="equip"]'))setTimeout(()=>{if($('#iinfoBox'))itemInfo(id);},60);};}
 function itemCard(it){
  const owned=state.inv.includes(it.id);const eq=state.equip[it.slot]===it.id;const lock=it.lvl>state.lvl;
  let info='';
@@ -3439,7 +3507,7 @@ function itemCard(it){
  else{const q=itemReq(it),ok=reqMet(it,playerChar()),wd=wtDodge(it);
   info=`<span class="eff">Броня +${it.armor}${it.wt?` <small class="muted">(${WT_NAME[it.wt]})</small>`:''}${it.bonus?', '+bonusText(it.bonus):''}</span>${wd?`<span class="eff">• уворот ${wd>0?'+':'−'}${String(Math.abs(wd*100)).replace('.',',')}%</span>`:''}${q?`<span class="eff ${ok?'':'req-bad'}">• нужно: ${reqText(q)}${ok?' ✔':` (у тебя ${Math.max(...q.keys.map(k=>baseStats(playerChar())[k]))}) — броня вполовину`}</span>`:''}`;}
  const btn=eq?'<span class="tag">✅ Надето</span>':owned?`<button class="mini" data-act="equip" data-arg="${it.id}">Надеть</button>`:lock?`<span class="lock">🔒 с ${it.lvl} уровня</span>`:`<button data-act="buy" data-arg="${it.id}" ${state.coins<it.price?'disabled':''}>Купить · ${it.price}🪙</button>`;
- return `<div class="item ${eq?'eq':''}"><canvas data-icon="${it.id}" width="${it.w?120:90}" height="${it.w?60:110}"></canvas><span class="iname">${esc(it.name)}</span><div>${it.set?`<span class="tag set" title="Бонус комплекта: ${bonusText(SETS[it.set].bonus)}">${SETS[it.set].name}</span>`:(it.slot!=='weapon'?'<span class="tag solo">Отдельная</span>':'')}<span class="tag">${SLOT_NAMES[it.slot]}</span><span class="tag">${it.lvl} ур.</span></div>${info}${it.d?`<small class="muted">${esc(it.d)}</small>`:''}${btn}</div>`;
+ return `<div class="item ${eq?'eq':''}" data-act="itemInfo" data-arg="${it.id}"><canvas data-icon="${it.id}" width="${it.w?120:90}" height="${it.w?60:110}"></canvas><span class="iname">${esc(it.name)}${it.d?' <i class="iinfo">ⓘ</i>':''}</span><div>${it.set?`<span class="tag set" title="Бонус комплекта: ${bonusText(SETS[it.set].bonus)}">${SETS[it.set].name}</span>`:(it.slot!=='weapon'?'<span class="tag solo">Отдельная</span>':'')}<span class="tag">${SLOT_NAMES[it.slot]}</span><span class="tag">${it.lvl} ур.</span></div>${info}${it.d?`<small class="muted">${esc(it.d)}</small>`:''}${btn}</div>`;
 }
 function drawIcon(cv){
  const it=ITEMS[cv.dataset.icon];const g=cv.getContext('2d');g.imageSmoothingEnabled=false;
@@ -4258,7 +4326,7 @@ const ACTS={
  coinsPlus:()=>{if(!shopAvailable())return;SHOP_FOCUS='coins_';CITY_TAB='shop';go('city');},
  enAd:()=>{if(enAdLeft()<=0)return;adRewarded(()=>{if(state.enAdD!==enDay()){state.enAdD=enDay();state.enAdN=0;}state.enAdN++;enAdd(EN_AD);save();closeModal();renderTop();sfx('level');toast(`+${EN_AD} ⚡`);});},
  yaBuy:id=>{if(!PRODUCTS[id])return;if(VKP.on&&!(YA.catalog&&YA.catalog.length))vkBuy(id);else yaBuy(id);},
- arenaFight:i=>arenaFight(i),shadowFight:i=>shadowFight(i),fightsGo:m=>fightsGo(m),bld:k=>campFly(k),fsGo:()=>fsGo(),shadowReroll:()=>shadowsLoad(true),arPrizes:()=>arPrizesModal(),arTop:()=>{TOP_BY='arena';go('top');},arenaReroll:()=>{genArena();scrArena();},
+ arenaFight:i=>arenaFight(i),shadowFight:i=>shadowFight(i),fightsGo:m=>fightsGo(m),bld:k=>campFly(k),itemInfo:id=>itemInfo(id),fsGo:()=>fsGo(),shadowReroll:()=>shadowsLoad(true),arPrizes:()=>arPrizesModal(),arTop:()=>{TOP_BY='arena';go('top');},arenaReroll:()=>{genArena();scrArena();},
  distFight:a=>distFight(a),
  bossLootOpen:a=>bossLootOpen(+a),
  bossLoot:a=>{const [di,id]=a.split(':');const d=DISTRICTS[+di];if(!d||!(state.lootPend||[]).includes(d.id)||!bossLootItems(+di).includes(id)||state.inv.includes(id))return;
