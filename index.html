@@ -221,6 +221,14 @@ body:not(.oncamp) #main{zoom:var(--fz,1)}
 .mbox>div:last-child:has(>button):not(#iinfoBox){position:sticky;bottom:calc(-1*var(--mp));z-index:3;margin:10px calc(-1*var(--mx)) calc(-1*var(--mp))!important;padding:10px var(--mx) 14px!important;background:linear-gradient(transparent,var(--mb) 10px)}
 body.th-neon .modal .mbox{--mb:#131626;background:#131626;backdrop-filter:none;-webkit-backdrop-filter:none}
 body.th-beton .modal .mbox{--mb:#211f1c}
+.syncWarn{box-shadow:inset 0 0 0 2px #ff954a!important}
+#iinfoBox .tip{display:block;position:static;min-width:0;box-shadow:none;margin:6px 0;pointer-events:auto}
+#iinfoBox .tip .up,.fightWon{color:#76e7a0}
+#iinfoBox .tip .dn,.fightLost{color:#ff9387}
+.fightEntry{display:grid;grid-template-columns:1fr auto;gap:3px 12px;text-align:left;border-bottom:1px solid var(--line);padding:9px 0;overflow-wrap:anywhere}
+.srow .audioRange{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:13px;font-variant-numeric:tabular-nums}
+.audioRange input{width:clamp(75px,22vw,150px);accent-color:#ff7a3c}
+.audioRange output{min-width:40px;text-align:right}
 .fzrow input{width:150px;accent-color:#ff7a3c}
 /* ================= ТЕМЫ ОФОРМЛЕНИЯ (Настройки → Оформление). Картинки: art/ui (Blender), переменные --tex/--logo/--bgimg ставит applyTheme() ================= */
 body.th-beton .logo,body.th-neon .logo{font-size:0!important;color:transparent;text-shadow:none;width:150px;height:70px;flex-shrink:0;background:var(--logo) center/contain no-repeat}
@@ -1849,6 +1857,7 @@ const DATA_EN={
 };
 
 const UI_EN={
+ 'Ошибка записи на устройстве':'Device save failed','На устройстве':'On device','Нужен выбор':'Choose a save','Загрузка…':'Loading…','Облако недоступно':'Cloud unavailable','Синхронизация…':'Syncing…','В облаке':'In the cloud','Боец удалён':'Fighter deleted','Сохранение':'Save status','Экономия батареи':'Battery saver','До 30 кадров в секунду':'Up to 30 frames per second','История боёв':'Fight history','Здесь появятся результаты новых боёв':'New fight results will appear here','Последние бои':'Recent fights','Победа':'Victory','Поражение':'Defeat',
 '({n}–{n} ур.)':'(Lv {n}–{n})','{n} д. {n} ч.':'{n} d {n} h','{n} ч. {n} мин.':'{n} h {n} min','{d}, {n} уровень · побед:':'{d}, level {n} · wins:','{n} ур. · {n} мин. назад':'Lv {n} · {n} min ago','{n} ур. · {n} ч. назад':'Lv {n} · {n} h ago','{n} ур. · {n} д. назад':'Lv {n} · {n} d ago','нужно: {d} или {d} {n} ✔':'requires: {d} or {d} {n} ✔','нужно: {d} {n} ✔':'requires: {d} {n} ✔','За первую победу над главой района можно забрать одну вещь из его комплекта. В магазине таких нет.':'Beat a district boss for the first time and take one item from their set. The shops do not sell these.','(размечено {n})':'({n} assigned)','Сохранить ({n})':'Save ({n})','Отменить':'Undo','Сравнить':'Compare','Пока не сохранено — в бою не учитывается. После сохранения убрать очки можно только сбросом.':'Not saved yet, so it does not count in fights. Once saved, points can only be taken back with a reset.','Энергия':'Energy','+{n} ⚡ через':'+{n} ⚡ in',', полностью восстановится через {n} ч {n} мин.':', fully restored in {n} h {n} min.','{n} ч {n} мин':'{n} h {n} min',', полностью восстановится через {n} ч. {n} мин.':', fully restored in {n} h {n} min.','Бой — {n} ⚡, работа — от {n} до {n} ⚡ (чем длиннее смена, тем больше). Новый уровень даёт +{n} ⚡.':'A fight costs {n} ⚡, a job costs {n} to {n} ⚡ (longer shifts cost more). A new level gives +{n} ⚡.',
 'Бетонные кулаки':'Concrete Fists','БЕТОННЫЕ':'CONCRETE','КУЛАКИ':'FISTS','Зубы':'Teeth','· {n} ур. {d}':'· Lv {n} {d}','{n} / {n} опыта':'{n} / {n} XP','максимальный уровень':'max level',
 // общее
@@ -1945,7 +1954,24 @@ function fromSave(s){if((s.wipeV||0)<WIPE_V)return wipeSave(s);const st=Object.a
  st.xpV=1;
  return st;}
 function load(){try{const raw=localStorage.getItem(SAVE_KEY);if(raw){state=fromSave(JSON.parse(raw));if(state.created)markVeteran();return;}}catch(e){}state=defState();}
-function save(){state.savedAt=Date.now();try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}yaCloudSave(false);if(typeof vkCloudSave==='function')vkCloudSave(false);}
+let localOK=true, syncState='', syncSeq=0;
+function syncLabel(){
+ if(!localOK&&syncState!=='done')return 'Ошибка записи на устройстве';
+ if(CLOUD.st==='off')return 'На устройстве';
+ if(CLOUD.st==='ask')return 'Нужен выбор';
+ if(CLOUD.st==='wait')return 'Загрузка…';
+ if(!cloudOk()||syncState==='error')return 'Облако недоступно';
+ return syncState==='pending'?'Синхронизация…':syncState==='done'?'В облаке':'На устройстве';
+}
+function syncPaint(){
+ const el=$('#syncLabel');if(el)el.textContent=tr(syncLabel());
+ document.querySelectorAll('#top [data-act=opts]').forEach(b=>{
+  b.classList.toggle('syncWarn',!localOK||syncState==='error'||['fail','bad','ask'].includes(CLOUD.st));
+  b.title=tr('Настройки')+' · '+tr(syncLabel());
+ });
+}
+function syncEnd(seq,ok){if(seq===syncSeq){syncState=ok?'done':'error';syncPaint();}}
+function save(){state.savedAt=Date.now();syncSeq++;syncState=cloudOk()?'pending':'';try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));localOK=true;}catch(e){localOK=false;}syncPaint();yaCloudSave(false);if(typeof vkCloudSave==='function')vkCloudSave(false);}
 
 // ================= ОБЛАКО: общие правила для ВК и Яндекса =================
 // Главное правило: пока сохранение не прочитано, в облако ничего не пишем. «Не смог прочитать» — это не «новый игрок».
@@ -1962,17 +1988,17 @@ async function cloudFetch(){
  if((a&&!A)||(b&&!B))throw 'bad';
  return null;
 }
-function cloudApply(d){CLOUD.applied=true;const keep=state.settings;state=fromSave(d);if(!keep.langManual)state.settings.lang=keep.lang;try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));}catch(e){}}
+function cloudApply(d){syncSeq++;syncState='done';CLOUD.applied=true;const keep=state.settings;state=fromSave(d);if(!keep.langManual)state.settings.lang=keep.lang;try{localStorage.setItem(SAVE_KEY,JSON.stringify(state));localOK=true;}catch(e){localOK=false;}}
 async function cloudTry(){
  if(CLOUD.busy)return cloudOk();CLOUD.busy=true;clearTimeout(CLOUD.t);
  try{
-  const d=await cloudFetch();const newer=d&&d.created&&(d.savedAt||0)>CLOUD.boot;
+  const d=await cloudFetch();const newer=d&&(d.savedAt||0)>CLOUD.boot;
   if(newer&&state.created&&CLOUD.tries>0){CLOUD.found=d;CLOUD.st='ask';cloudAsk();} // уже играет на этом устройстве — решает сам
-  else{if(d&&d.created&&!state.wiped&&(!state.created||newer))cloudApply(d);
-   else if(newer&&state.wiped&&!CLOUD.tries&&(d.savedAt||0)>(state.savedAt||0))cloudApply(d);
+  else{if(d&&((!state.created&&!state.wiped)||(newer&&(d.savedAt||0)>=(state.savedAt||0))))cloudApply(d);
+   else if(d&&d.savedAt===state.savedAt)syncState='done';
    CLOUD.st='ok';}
  }catch(e){CLOUD.st=e==='bad'?'bad':'fail';CLOUD.tries++;CLOUD.t=setTimeout(cloudLate,20000);}
- CLOUD.busy=false;return cloudOk();
+ CLOUD.busy=false;syncPaint();return cloudOk();
 }
 async function cloudStart(read){
  CLOUD.read=read;CLOUD.st='wait';CLOUD.boot=state.savedAt||0;CLOUD.ms=state.created?3000:8000;
@@ -1995,12 +2021,12 @@ function scrCloudFail(){
 function cloudAsk(){
  if(CLOUD.st!=='ask')return;
  if(!F&&$('#modal').classList.contains('hidden')){const d=CLOUD.found;
-  modal(`<h2 class="pix">Какого бойца оставить?</h2><p>В облаке нашлось другое сохранение. Второй боец будет стёрт.</p><p><b>В облаке:</b> <span>${esc(d.name||'')}</span>, <span>ур. ${+d.lvl||1}</span><br><b>На этом устройстве:</b> <span>${esc(state.name)}</span>, <span>ур. ${state.lvl}</span></p><div class="row"><button data-act="cloudPick" data-arg="cloud">Из облака</button><button data-act="cloudPick" data-arg="here">С этого устройства</button></div>`);}
+  modal(`<h2 class="pix">Какого бойца оставить?</h2><p>В облаке нашлось другое сохранение. Второй боец будет стёрт.</p><p><b>В облаке:</b> <span>${d.wiped?tr('Боец удалён'):esc(d.name||'')+'</span>, <span>'+tr('ур.')+' '+(+d.lvl||1)}</span><br><b>На этом устройстве:</b> <span>${esc(state.name)}</span>, <span>ур. ${state.lvl}</span></p><div class="row"><button data-act="cloudPick" data-arg="cloud">Из облака</button><button data-act="cloudPick" data-arg="here">С этого устройства</button></div>`);}
  clearTimeout(CLOUD.t);CLOUD.t=setTimeout(cloudAsk,2000);
 }
 function cloudPick(which){
  if(CLOUD.st!=='ask')return;clearTimeout(CLOUD.t);if(which==='cloud')cloudApply(CLOUD.found);
- CLOUD.found=null;CLOUD.st='ok';closeModal();yaPending();save();go('camp');
+ CLOUD.found=null;CLOUD.st='ok';closeModal();yaPending();save();if(state.created)go('camp');else{draft=null;boot();}
 }
 
 // ================= ЯНДЕКС ИГРЫ (работает, только если игра открыта на платформе с SDK) =================
@@ -2023,7 +2049,7 @@ async function yaInit(){
 function yaCloudSave(now){
  if(!YA.player||!cloudOk())return;clearTimeout(YA.saveT);
  // bak — боец, каким он был в начале этого запуска: запасная копия
- const go=()=>{if(!cloudOk()||!cloudHas())return;if(state.wiped)YA.bak=null;try{YA.player.setData(YA.bak?{save:state,bak:YA.bak}:{save:state},true).catch(()=>{});}catch(e){}};
+ const go=()=>{if(!cloudOk()||!cloudHas())return;if(state.wiped)YA.bak=null;const seq=syncSeq;try{YA.player.setData({save:state,bak:YA.bak||null},true).then(()=>syncEnd(seq,true),()=>syncEnd(seq,false));}catch(e){syncEnd(seq,false);}};
  if(now)go();else YA.saveT=setTimeout(go,4000); // не чаще раза в 4 секунды (лимит 100 запросов за 5 минут)
 }
 function yaPause(p){YA.paused=p;try{if(AU.ctx){if(p)AU.ctx.suspend();else if(!document.hidden)AU.ctx.resume();}}catch(e){}gp(!p);}
@@ -2066,9 +2092,20 @@ async function vkRead(pfx){
  const get=async keys=>{const r=await vkSend('VKWebAppStorageGet',{keys},CLOUD.ms);if(!r||!Array.isArray(r.keys))throw new Error('storage');const m={};r.keys.forEach(x=>m[x.key]=x.value);return m;};
  const cnt=+(await get([pfx+'n']))[pfx+'n']||0;let s='';
  for(let i=0;i<cnt;i+=10){const keys=[];for(let k=i;k<Math.min(cnt,i+10);k++)keys.push(pfx+k);const m=await get(keys);for(const k of keys){if(!m[k])return '?';s+=m[k];}} // пропал любой кусок — это повреждение ('?' не читается как JSON), а не новый игрок
+ // В первом фрагменте лежит контрольная сумма всей записи. Старые записи читаются без неё.
+ if(s.startsWith('{"_check":')){
+  const i=s.indexOf(','),raw='{'+s.slice(i+1);
+  return i>0&&s.slice(10,i)===vkCheck(raw)?raw:'?';
+ }
  return s;
 }
+function vkCheck(s){
+ let h=2166136261;
+ for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);
+ return String(h>>>0);
+}
 async function vkWrite(pfx,s){
+ s='{"_check":'+vkCheck(s)+','+s.slice(1);
  const put=(key,value)=>vkSend('VKWebAppStorageSet',{key,value},8000);let n=0;
  for(let i=0;i<s.length;i+=VK_CHUNK)await put(pfx+(n++),s.slice(i,i+VK_CHUNK));
  await put(pfx+'n',String(n));
@@ -2078,10 +2115,11 @@ function vkCloudSave(now){
  // одна из двух копий всегда целая: пока пишется основная, запасная не тронута, и наоборот
  const go=async()=>{
   if(!cloudOk()||!cloudHas())return;if(VKP.busy){VKP.again=true;return;}VKP.busy=true;
-  try{do{VKP.again=false;const s=JSON.stringify(state);if(s===VKP.good&&VKP.bakOk)break;
+  let seq;
+  try{do{seq=syncSeq;VKP.again=false;const s=JSON.stringify(state);if(s===VKP.good&&VKP.bakOk){syncEnd(seq,true);break;}
    if(!VKP.bakOk&&VKP.good){await vkWrite('bb_',VKP.good);VKP.bakOk=true;}
    if(s!==VKP.good){await vkWrite('bk_',s);VKP.good=s;VKP.bakOk=false;await vkWrite('bb_',s);VKP.bakOk=true;}
-   VKP.lastSave=Date.now();}while(VKP.again);}catch(e){}
+   VKP.lastSave=Date.now();syncEnd(seq,true);}while(VKP.again);}catch(e){syncEnd(seq,false);}
   VKP.busy=false;};
  // лимит ВК — 1000 записей в час, поэтому сохраняемся не чаще раза в 2 минуты (и сразу — при сворачивании)
  if(now)go();else VKP.saveT=setTimeout(go,Math.max(3000,120000-(Date.now()-VKP.lastSave)));
@@ -3053,8 +3091,8 @@ function audioInit(){
  if(AU.ctx){if(AU.ctx.state==='suspended')AU.ctx.resume();return;}
  try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();AU.ctx=ctx;
   const master=ctx.createGain();master.gain.value=.8;master.connect(ctx.destination);
-  AU.sfx=ctx.createGain();AU.sfx.gain.value=.9;AU.sfx.connect(master);
-  AU.mus=ctx.createGain();AU.mus.gain.value=state.settings.music?.32:0;AU.mus.connect(master);
+  AU.sfx=ctx.createGain();AU.sfx.gain.value=.9*volume('sound');AU.sfx.connect(master);
+  AU.mus=ctx.createGain();AU.mus.gain.value=.32*volume('music');AU.mus.connect(master);
   const bl=ctx.createBiquadFilter();bl.type='lowpass';bl.frequency.value=700;bl.connect(AU.mus);AU.bassBus=bl;
   const ll=ctx.createBiquadFilter();ll.type='lowpass';ll.frequency.value=2600;ll.connect(AU.mus);AU.leadBus=ll;
   const buf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;AU.noise=buf;
@@ -3118,7 +3156,12 @@ function setMusic(name,force){
 
 // ================= UI: ОБЩЕЕ =================
 const main=$('#main');let SCREEN='room';let LOOP=null;
-function setLoop(fn){stopLoops();const L={alive:true};LOOP=L;const tick=now=>{if(!L.alive)return;fn(now/1000);requestAnimationFrame(tick);};requestAnimationFrame(tick);}
+function renderDue(obj,now){
+ if(!state.settings.eco)return true;
+ if(obj.nextDraw&&now<obj.nextDraw-1)return false;
+ obj.nextDraw=Math.max(now,(obj.nextDraw||0))+1000/30;return true;
+}
+function setLoop(fn){stopLoops();const L={alive:true};LOOP=L;const tick=now=>{if(!L.alive)return;if(renderDue(L,now))fn(now/1000);requestAnimationFrame(tick);};requestAnimationFrame(tick);}
 function stopLoops(){if(LOOP)LOOP.alive=false;LOOP=null;}
 let toastT=null;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
 function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.remove('hidden');}
@@ -3163,7 +3206,7 @@ function renderTop(){
  <div class="xpbar"><i style="width:${pct}%"></i><span>${next?`${Math.max(0,state.xp-base)} / ${next-base} опыта`:'максимальный уровень'}</span></div></div>
  <div class="hstat ${shopAvailable()?'buy':''}" ${shopAvailable()?'data-act="coinsPlus" title="Купить монеты"':''}>🪙 ${state.coins}${shopAvailable()?'<b class="plus">+</b>':''}</div>${offl()?`<div class="hstat bad" title="Нет интернета">📡 <span>Офлайн</span></div>`:''}<div class="hstat ${tcls}" title="Зубы">🦷 ${state.teeth}/32</div>
  ${energyOn()&&vkFriend()?'<div class="hstat en" title="Безлимитная энергия">⚡ ∞</div>':energyOn()?(enSync(),`<div class="hstat en ${state.energy<EN_FIGHT?'bad':state.energy<25?'warn':''}" data-act="enInfo" title="Энергия: бой ${EN_FIGHT}, работа 1–15. +1 каждые 4,5 минуты">⚡ ${state.energy}/${enMax()}<small id="enT">${state.energy<enMax()?fmtMs(enLeftMs()):''}</small>${state.energy<EN_FIGHT?'<b class="plus refill">Пополнить</b>':'<b class="plus">+</b>'}<i style="width:${state.energy/enMax()*100}%"></i></div>`):''}
- ${fsSup()?(fsOn()?'<button class="hbtn fson" data-act="fsGo" title="Выйти из полноэкранного режима">🗗</button>':'<button class="hbtn" data-act="fsGo" title="На весь экран">⛶</button>'):''}<button class="hbtn" data-act="opts" title="Настройки">⚙️</button>`;
+ ${fsSup()?(fsOn()?'<button class="hbtn fson" data-act="fsGo" title="Выйти из полноэкранного режима">🗗</button>':'<button class="hbtn" data-act="fsGo" title="На весь экран">⛶</button>'):''}<button class="hbtn" data-act="opts" title="Настройки">⚙️</button>`;syncPaint();
 }
 // тема оформления: classic (старая) / beton / neon; картинки из ART.ui (рендеры Blender)
 const THEMES=[['classic','Классика'],['beton','Бетон'],['neon','Ночной двор']];
@@ -3281,9 +3324,15 @@ function topProfile(id){
   if(LANG()==='en')trNode($('#mbox'));
  }).catch(()=>modal(`<h2 class="pix">Игрок</h2><p class="muted">Не удалось загрузить. Проверь интернет.</p><div style="margin-top:14px"><button data-act="close">Закрыть</button></div>`));
 }
+function volume(k){const s=state.settings;return s[k]?(s[k+'Vol']??100)/100:0;}
+function applyVolume(){
+ if(AU.sfx)AU.sfx.gain.value=.9*volume('sound');
+ if(AU.mus)AU.mus.gain.value=.32*volume('music');
+}
 function showOptions(){const S=state.settings;
+ const audio=(k,name)=>{const v=S[k+'Vol']??100;return `<div class="srow"><b>${name}</b><label class="audioRange"><input type="range" aria-label="${tr(name)}" min="0" max="100" value="${v}" oninput="state.settings['${k}Vol']=+this.value;this.nextElementSibling.textContent=this.value+'%';applyVolume()" onchange="save()"><output>${v}%</output></label><button class="mini ${S[k]?'':'ghost'}" data-act="setopt" data-arg="${k}">${S[k]?'Вкл':'Выкл'}</button></div>`};
  const tg=(k,on,label,desc)=>`<div class="srow"><span><b>${label}</b><br><small class="muted">${desc}</small></span><button class="mini ${on?'':'ghost'}" data-act="setopt" data-arg="${k}">${on?'Вкл':'Выкл'}</button></div>`;
- modal(`<h2 class="pix">Настройки</h2>${tg('sound',S.sound,'Звуки','Звуки ударов и интерфейса')}${tg('music',S.music,'Музыка','Фоновая музыка')}${tg('blood',S.blood,'Кровь','Показывать кровь и брызги в бою')}
+ modal(`<h2 class="pix">Настройки</h2><div class="srow"><b>Сохранение</b><span style="text-align:right" id="syncLabel">${tr(syncLabel())}</span></div>${audio('sound','Звуки')}${audio('music','Музыка')}${tg('eco',S.eco,'Экономия батареи','До 30 кадров в секунду')}${tg('blood',S.blood,'Кровь','Показывать кровь и брызги в бою')}
  <div class="srow fzrow"><span><b>Размер текста</b><br><small class="muted">Если буквы мелкие или крупные</small></span><span><input type="range" min="80" max="130" step="5" value="${S.fz||100}" oninput="applyFz(this.value,1);this.nextElementSibling.textContent=this.value+'%'" onchange="state.settings.fz=+this.value;applyFz(this.value);save()"> <b>${S.fz||100}%</b></span></div>
  <div class="srow"><span><b>Оформление</b></span>${THEMES.map(([k,n])=>`<button class="mini ${(S.theme||'neon')===k?'':'ghost'}" data-act="setopt" data-arg="theme:${k}">${n}</button>`).join('')}</div>
  ${storyAvailable()?`<div class="srow"><span><b>История</b><br><small class="muted">Пролог: кем был твой отец</small></span><button class="mini ghost" data-act="storyReplay">Посмотреть</button></div>`:''}
@@ -3905,7 +3954,7 @@ function eqCompare(id){
 }
 function cmpChip(r){return `<span class="${r.dv>0?'up':'dn'}">${r.l} ${r.dv>0?'+':''}${r.dv}${r.u}</span>`;}
 function cmpTip(id,cmp){
- const cur=cmp.cur?`вместо «${esc(ITEMS[cmp.cur].name)}»`:'в пустой слот';
+ const cur=ITEMS[cmp.cur]?`вместо «${esc(ITEMS[cmp.cur].name)}»`:'в пустой слот';
  return `<div class="tip"><b>Если надеть</b> <small class="muted">${cur}</small>
   ${cmp.rows.length?cmp.rows.map(r=>`<div class="trow"><span>${r.l}</span><span>${r.a}${r.u} → <b>${r.b}${r.u}</b> ${cmpChip(Object.assign({},r,{l:''}))}</span></div>`).join(''):'<div class="muted">Показатели не изменятся</div>'}
   ${cmp.sets.map(s=>`<div class="trow">${s}</div>`).join('')}
@@ -4123,12 +4172,21 @@ const fightsBackBtn=()=>`<button class="ghost mini" data-act="go" data-arg="figh
 const campBackBtn=()=>`<button class="ghost mini" data-act="go" data-arg="camp">← <span>В квартал</span></button>`;
 function fTile(mode,ic,name,txt,foot,o={}){return `<div class="atile${o.locked?' locked':''}" data-act="fightsGo" data-arg="${mode}"><canvas width="240" height="320" data-ft="${mode}"></canvas>
   ${o.locked?'<span class="at-lock">🔒 <span>Скоро</span></span>':''}${o.badge?`<span class="at-bdg">${o.badge}</span>`:''}<div class="at-txt"><h3 class="pix">${ic} <span>${name}</span></h3><p>${txt}</p><div class="at-foot">${foot}</div></div></div>`;}
+function fightLog(){
+ const names={arena:'Арена',shadow:'Арена теней',district:'Районы',tour:'Турнир'};
+ const rows=(state.fightsLog||[]).map(([t,mode,name,win])=>{
+  const d=new Date(t).toLocaleString(LANG()==='en'?'en-GB':'ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  return `<div class="fightEntry"><b>${esc(name)}</b><b class="${win?'fightWon':'fightLost'}">${win?'Победа':'Поражение'}</b><small class="muted">${names[mode]}</small><small class="muted">${d}</small></div>`;
+ }).join('');
+ modal(`<h2 class="pix">История боёв</h2>${rows||'<p class="muted">Здесь появятся результаты новых боёв</p>'}<div><button data-act="close">Закрыть</button></div>`);
+ $('#mbox').scrollTop=0;
+}
 function scrFights(){
  if(state.job){main.innerHTML=workingBlock();return;}
  const open=DISTRICTS.filter(d=>!d.locked),beaten=open.filter(d=>(state.dist[d.id]||0)>=5).length,loot=(state.lootPend||[]).length,tro=Object.keys(state.trophies||{}).length;
  const cur=open.find(d=>distOpen(d)&&(state.dist[d.id]||0)<5)||open[0];
  const T=state.tour;const tourFoot=T?'<span>Идёт турнир — заходи!</span>':state.lvl<TOUR_LVL?`<span>С</span> ${TOUR_LVL} <span>уровня</span>`:'<span>Можно записаться</span>';
- main.innerHTML=`${gearLagNote()}<div class="card"><h2 class="pix">⚔️ <span>Бои</span></h2><p class="muted fsub">Куда идём драться?</p>
+ main.innerHTML=`${gearLagNote()}<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><h2 style="margin:0" class="pix">⚔️ <span>Бои</span></h2><button class="mini ghost" data-act="fightLog">История боёв</button></div><p class="muted fsub">Куда идём драться?</p>
  <div class="ahub fhub">${fTile('districts','🏚️','Районы','Главы районов, их комплекты и трофеи. Сюжет и первые бои.',`🏆 <span>Трофеи:</span> ${tro}/16 · <span>Районы:</span> ${beaten}/${open.length}`,{badge:loot?'🎁 '+loot:''})}
  ${fTile('arenas','⚔️','Арена','Классическая, Арена теней и Онлайн-арена — выбирай, где драться.',topOn()?`🥊 <span>Побед:</span> ${state.wins||0} · ${arLabel(state.arPts|0,SHADOWS&&SHADOWS.rank)}`:`🥊 <span>Побед:</span> ${state.wins||0}`)}
  ${fTile('tour','🏆','Турнир','Сетка на выбывание: несколько боёв подряд, большой приз победителю.',tourFoot,{badge:T?'!':''})}
@@ -4246,7 +4304,7 @@ function shadowsHtml(){const S=SHADOWS;let body;const me=S&&S.ar!=null?S.ar:(sta
  <div style="margin-top:12px"><button class="ghost" data-act="shadowReroll">🔄 <span>Другие тени</span></button></div>${arLogHtml()}`;}
 function shadowsRender(){const el=$('#shadows');if(!el)return;el.innerHTML=shadowsHtml();el.querySelectorAll('canvas[data-si]').forEach(cv=>portrait(cv,SHADOWS.list[+cv.dataset.si],3));if(LANG()==='en')trNode(el);}
 function shadowFight(i){const b=SHADOWS&&SHADOWS.list[+i];if(!b)return;
- preFight(b,'arena',{bg:'arena',hideStats:1,title:`${state.name} — ${b.name}`,onEnd:B=>{const r=finishFightCommon(B,b,{ctx:'arena'});state.tutArena=1;
+ preFight(b,'arena',{bg:'arena',hideStats:1,title:`${state.name} — ${b.name}`,onEnd:B=>{const r=finishFightCommon(B,b,{ctx:'arena',shadow:true});state.tutArena=1;
   if(SHADOWS){const k=SHADOWS.list.indexOf(b);if(k>=0)SHADOWS.list.splice(k,1);}
   arReport(b,B.winner===0);showResult(r,'','arena');}});}
 function arReport(b,won){if(!topOn()||!b.uid)return;
@@ -4403,7 +4461,7 @@ function scrCity(){
   const fb=(k,v,n)=>`<button class="mini ${CF[k]===v?'':'ghost'}" data-act="cf" data-arg="${k}:${v}">${n}</button>`;
   const filt=`<div class="row cfrow" style="margin-bottom:8px;flex-wrap:wrap">${cl?fb('slot','all','Все слоты')+CLOTH_SLOTS.map(s=>fb('slot',s,SLOT_NAMES[s])).join(''):fb('wc','all','Всё оружие')+[['blunt','🔨','Дробящее'],['blade','🔪','Клинки'],['fist','👊','Кастеты'],['flex','⛓️','Гибкое'],['heavy','🪓','Тяжёлое'],['ranged','🔫','Стрелковое'],['joke','🐟','Приколы']].map(([k,ic,n])=>fb('wc',k,ic+' <span>'+n+'</span>')).join('')}</div>
    <div class="row cfrow cftog" style="margin-bottom:12px">${cl?fb('kind','all','Все')+fb('kind','set','Комплектные')+fb('kind','solo','Отдельные'):''}<button class="mini ${CF.avail?'':'ghost'}" data-act="cf" data-arg="avail:x">${CF.avail?'✅':'⬜'} Только доступные мне</button>${state.lvl>10?`<button class="mini ${CF.old?'':'ghost'}" data-act="cf" data-arg="old:x">${CF.old?'✅':'⬜'} Старые вещи</button>`:''}</div>`;
-  body=`<p class="muted">${cl?'Вещевой рынок. <b>Комплектные</b> вещи слабее поодиночке, но полный комплект даёт большой бонус. <b>Отдельные</b> вещи сильнее поодиночке и позволяют собрать характеристики под себя.':'Лавка «Всё острое и тяжёлое». Продавец не задаёт вопросов.'}</p>${filt}<div class="grid3 shopgrid">${list.map(itemCard).join('')||'<p class="muted">Ничего не найдено.</p>'}</div>`;
+  body=`<p class="muted">${cl?'Вещевой рынок. <b>Комплектные</b> вещи слабее поодиночке, но полный комплект даёт большой бонус. <b>Отдельные</b> вещи сильнее поодиночке и позволяют собрать характеристики под себя.':'Лавка «Всё острое и тяжёлое». Продавец не задаёт вопросов.'}</p>${filt}<div class="grid3 shopgrid">${list.map(it=>itemCard(it)).join('')||'<p class="muted">Ничего не найдено.</p>'}</div>`;
  } else if(CITY_TAB==='furniture'){
   const act=activeFurn(state.furniture);
   if(!FURN_CATS[FCAT])FCAT=Object.keys(FURN_CATS)[0];
@@ -4462,17 +4520,17 @@ function surgCost(){const d=lookDraft,l=state.look;let c=0;if(d.gender!==l.gende
 // описание вещи во всплывающем окне (на телефоне в карточке его не видно)
 function itemInfo(id){const it=ITEMS[id];if(!it)return;
  const st=it.set&&SETS[it.set]?`<p class="muted"><small><span>Бонус комплекта:</span> ${bonusText(SETS[it.set].bonus)}</small></p>`:'';
- modal(`<div id="iinfoBox">${itemCard(it).replace(' data-act="itemInfo"','')}${st}<button class="ghost mx" data-act="close" aria-label="Закрыть">✕</button></div>`);
+ modal(`<div id="iinfoBox">${itemCard(it,true).replace(' data-act="itemInfo"','')}${st}<button class="ghost mx" data-act="close" aria-label="Закрыть">✕</button></div>`);
  // после «Купить»/«Надеть» обновляем окно (если покупка не открыла своё)
  $('#mbox').onclick=e=>{if(e.target.closest('[data-act="buy"],[data-act="equip"]'))setTimeout(()=>{if($('#iinfoBox'))itemInfo(id);},60);};}
-function itemCard(it){
+function itemCard(it,details=false){
  const owned=state.inv.includes(it.id);const eq=state.equip[it.slot]===it.id;const lock=it.lvl>state.lvl;
  let info='';
  if(it.w)info=`<span class="eff">${it.wcls?`<b>${WCLS[it.wcls].name[0].toUpperCase()+WCLS[it.wcls].name.slice(1)}</b> · ранг: ${WRANK(it.lvl)} · `:''}Урон +${it.w.dmg} · ${speedLabel(it.w.speed)}</span>${weaponEffects(it.w).map(e=>`<span class="eff">• ${e}</span>`).join('')}`;
  else{const q=itemReq(it),ok=reqMet(it,playerChar()),wd=wtDodge(it);
   info=`<span class="eff">Броня +${it.armor}${it.wt?` <small class="muted">(${WT_NAME[it.wt]})</small>`:''}${it.bonus?', '+bonusText(it.bonus):''}</span>${wd?`<span class="eff">• уворот ${wd>0?'+':'−'}${String(Math.abs(wd*100)).replace('.',',')}%</span>`:''}${q?`<span class="eff ${ok?'':'req-bad'}">• нужно: ${reqText(q)}${ok?' ✔':` (у тебя ${Math.max(...q.keys.map(k=>baseStats(playerChar())[k]))}) — броня вполовину`}</span>`:''}`;}
  const btn=eq?'<span class="tag">✅ Надето</span>':owned?`<button class="mini" data-act="equip" data-arg="${it.id}">Надеть</button>`:lock?`<span class="lock">🔒 с ${it.lvl} уровня</span>`:`<button data-act="buy" data-arg="${it.id}" ${state.coins<it.price?'disabled':''}>Купить · ${it.price}🪙</button>`;
- return `<div class="item ${eq?'eq':''}" data-act="itemInfo" data-arg="${it.id}"><canvas data-icon="${it.id}" width="96" height="96"></canvas><span class="iname">${esc(it.name)}${it.d?' <i class="iinfo">ⓘ</i>':''}</span><div>${it.set?`<span class="tag set" title="Бонус комплекта: ${bonusText(SETS[it.set].bonus)}">${SETS[it.set].name}</span>`:(it.slot!=='weapon'?'<span class="tag solo">Отдельная</span>':'')}<span class="tag">${SLOT_NAMES[it.slot]}</span><span class="tag">${it.lvl} ур.</span></div>${info}${it.d?`<small class="muted">${esc(it.d)}</small>`:''}${btn}</div>`;
+ return `<div class="item ${eq?'eq':''}" data-act="itemInfo" data-arg="${it.id}"><canvas data-icon="${it.id}" width="96" height="96"></canvas><span class="iname">${esc(it.name)}${it.d?' <i class="iinfo">ⓘ</i>':''}</span><div>${it.set?`<span class="tag set" title="Бонус комплекта: ${bonusText(SETS[it.set].bonus)}">${SETS[it.set].name}</span>`:(it.slot!=='weapon'?'<span class="tag solo">Отдельная</span>':'')}<span class="tag">${SLOT_NAMES[it.slot]}</span><span class="tag">${it.lvl} ур.</span></div>${info}${it.d?`<small class="muted">${esc(it.d)}</small>`:''}${details&&!eq?cmpTip(it.id,eqCompare(it.id)):''}${btn}</div>`;
 }
 
 // ================= ЭКРАН: РАБОТА =================
@@ -4567,7 +4625,7 @@ function fightFrame(now){
  for(let i=F.parts.length-1;i>=0;i--){const p=F.parts[i];p.vy+=900*gdt;p.x+=p.vx*gdt;p.y+=p.vy*gdt;if(p.y>=p.gy){F.parts.splice(i,1);F.decals.push({x:p.x,y:p.gy,c:p.c,sz:p.sz});if(F.decals.length>160)F.decals.shift();}}
  for(let i=F.texts.length-1;i>=0;i--){const t=F.texts[i];t.life-=gdt;t.y-=40*gdt;if(t.life<=0)F.texts.splice(i,1);}
  if(F.banner){F.banner.life-=gdt;if(F.banner.life<=0)F.banner=null;}
- drawFight();
+ if(renderDue(F,now))drawFight();
  requestAnimationFrame(fightFrame);
 }
 function drawFight(){
@@ -4753,6 +4811,7 @@ function finishFightCommon(B,bot,o={}){
  xp=Math.round(xp*(o.xpMul||1));coins=o.noCoins?0:Math.round(coins*(o.coinMul||1));
  const inFight=Math.min(pf.teethLost,state.teeth);let extra=0;if(!won)extra=Math.min(ri(1,2),state.teeth-inFight);
  state.teeth-=inFight+extra;state.coins+=coins;const ups=addXp(xp);if(won)state.wins++;else state.losses++;
+ state.fightsLog=[[Date.now(),o.shadow?'shadow':o.ctx,String(bot.name||'').slice(0,40),+won],...(state.fightsLog||[]).slice(0,9)];
  // бонус за самую первую победу
  let firstWin=0;if(won&&state.wins===1){firstWin=100;state.coins+=firstWin;}
  // синяки: поражение — сильно, тяжёлая победа — чуть-чуть
@@ -4907,7 +4966,7 @@ function storyPlay(id,done){
  addEventListener('resize',fit);
  el.addEventListener('click',storyClick);
  storyNext();
- const loop=ts=>{if(!ST)return;storyDraw(ts);ST.raf=requestAnimationFrame(loop);};ST.raf=requestAnimationFrame(loop);
+ const loop=ts=>{if(!ST)return;if(renderDue(ST,ts))storyDraw(ts);ST.raf=requestAnimationFrame(loop);};ST.raf=requestAnimationFrame(loop);
  storySound('start');
 }
 function storyClick(e){if(e.target.closest('.st-skip'))return;storyAdvance();}
@@ -5239,8 +5298,9 @@ const ACTS={
  go:a=>go(a),close:()=>closeModal(),
  opts:()=>showOptions(),
  topBy:k=>{TOP_BY=k;scrTop();},topLg:i=>{TOP_LEAGUE=+i;scrTop();},topP:id=>topProfile(id),
+ fightLog,
  setopt:a=>{const S=state.settings;
-  if(a==='sound')S.sound=!S.sound;else if(a==='music'){S.music=!S.music;if(AU.mus)AU.mus.gain.value=S.music?.32:0;}else if(a==='blood')S.blood=!S.blood;
+  if(a==='sound'||a==='music'){S[a]=!S[a];applyVolume();}else if(a==='eco')S.eco=!S.eco;else if(a==='blood')S.blood=!S.blood;
   else if(a.startsWith('theme:')){S.theme=a.slice(6);refresh();}
   else if(a.startsWith('menu:')){S.menu=a.slice(5);applyMenuMode();}
   else if(a.startsWith('lang:')){const l=a.slice(5);S.langManual=true;if(l!==S.lang){S.lang=l;save();applyLang();}}
