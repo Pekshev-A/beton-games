@@ -118,7 +118,7 @@ small{font-size:12px}
 @media (hover:none){.cmpbtn{display:inline-block}}
 .invc.open .tip{display:block;position:static;min-width:0;margin-top:6px;box-shadow:none}
 .invc.open .eqw{display:block;width:100%}
-@media (max-width:820px){.invgrid{grid-template-columns:1fr}.invgrid>div:first-child{order:2}.invgrid #fprev{max-width:220px;margin:0 auto}}
+@media (max-width:820px){.invgrid{grid-template-columns:minmax(0,1fr)}.invgrid>div:first-child{order:2}.invgrid #fprev{max-width:220px;margin:0 auto}}
 .slot{display:flex;align-items:center;gap:8px;padding:6px 8px;background:var(--panel2);border-radius:4px;margin-bottom:5px}
 .slot .sn{width:70px;color:var(--muted);font-size:13px}
 .slot span:nth-child(2){flex:1}
@@ -216,7 +216,11 @@ small{font-size:12px}
 }
 /* размер текста (Настройки → ползунок): --fz для экранов, --fzm для окон; квартал не масштабируется */
 body:not(.oncamp) #main{zoom:var(--fz,1)}
-.modal .mbox{zoom:var(--fzm,1)}
+.modal .mbox{zoom:var(--fzm,1);--mp:20px;--mx:20px;--mb:var(--panel)}
+.modal>*{max-height:calc((100vh - 32px)/var(--fzm,1));max-height:calc((100dvh - 32px)/var(--fzm,1));overflow-y:auto}
+.mbox>div:last-child:has(>button):not(#iinfoBox){position:sticky;bottom:calc(-1*var(--mp));z-index:3;margin:10px calc(-1*var(--mx)) calc(-1*var(--mp))!important;padding:10px var(--mx) 14px!important;background:linear-gradient(transparent,var(--mb) 10px)}
+body.th-neon .modal .mbox{--mb:#131626;background:#131626;backdrop-filter:none;-webkit-backdrop-filter:none}
+body.th-beton .modal .mbox{--mb:#211f1c}
 .fzrow input{width:150px;accent-color:#ff7a3c}
 /* ================= ТЕМЫ ОФОРМЛЕНИЯ (Настройки → Оформление). Картинки: art/ui (Blender), переменные --tex/--logo/--bgimg ставит applyTheme() ================= */
 body.th-beton .logo,body.th-neon .logo{font-size:0!important;color:transparent;text-shadow:none;width:150px;height:70px;flex-shrink:0;background:var(--logo) center/contain no-repeat}
@@ -519,7 +523,7 @@ body:not(.oncamp) #tut,body:not(.oncamp) #toast{bottom:16px}
  /* боец: характеристики и вещи рядом */
  body:has(#fprev) #main .grid2{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:8px}
  body:has(#fprev) .srow{padding:2px 0;gap:4px;font-size:13px}
- body:has(#fprev) .srow>span:first-child small{display:none}
+ body:has(#fprev) #main .srow>span:first-child small{display:none}
  body:has(#fprev) #fprev{max-height:44vh}
 }
 /* ===== 22.12.2026: HD-меню — значки вещей, карта районов, компактные экраны ===== */
@@ -635,7 +639,7 @@ canvas[data-prod^="j_"],canvas[data-prod^="s_"]{width:56px!important;height:56px
  body:has(#pfA) .pf-mid small,body:has(#pfA) .pf-side>small,body:has(#pfA) .pfr{font-size:11px}
  body:has(#pfA) .pf{grid-template-columns:minmax(0,1fr) 136px minmax(0,1fr);gap:4px}
  body:has(#pfA) .pf-side{padding:4px}
- body:has(#pfA) .pf-side canvas{height:min(23dvh,150px)!important}
+ body:has(#pfA) .pf-side canvas{height:clamp(64px,calc(100dvh - 230px),190px)!important}
  body:has(#pfA) .pf-stats{column-gap:4px}
  body:has(#pfA) .pfr{padding:0;gap:2px;white-space:nowrap;letter-spacing:-.25px}
  body:has(#pfA) .pf-mid button{font-size:11px;padding:8px 4px}
@@ -679,8 +683,8 @@ canvas[data-prod^="j_"],canvas[data-prod^="s_"]{width:56px!important;height:56px
  .modal .mbox{padding:12px 16px}
  .modal .mbox:not(:has(#iinfoBox)):not(:has(.legpick)){max-width:640px}
  /* кнопка внизу окна всегда на виду */
- .mbox>div:last-child:has(>button){position:sticky;bottom:-12px;z-index:3;background:#17151c;margin-bottom:-12px;padding-top:8px!important;padding-bottom:10px!important}
- .mbox>button:last-child{position:sticky;bottom:0;z-index:3;box-shadow:0 0 0 8px #17151c}
+ .modal .mbox{--mp:12px;--mx:16px}
+ .mbox>button:last-child{position:sticky;bottom:0;z-index:3;box-shadow:0 0 0 8px var(--mb)}
  .mbox>button.ghost:last-child{background:#2a2730}
  .mbox>h2{margin:0 0 6px}.mbox>p{margin:5px 0}.mbox .srow{padding:2px 0}
  .hint-list{margin:4px 0 6px;line-height:1.3;columns:2;column-gap:28px;font-size:13px}.hint-list li{margin:0 0 5px;break-inside:avoid}
@@ -711,7 +715,7 @@ canvas[data-prod^="j_"],canvas[data-prod^="s_"]{width:56px!important;height:56px
  body:has(#fprev) #main .grid2{grid-template-columns:minmax(0,4fr) minmax(0,1fr)}
  body:has(#fprev) .stats .srow{font-size:12px;gap:3px}
  body:has(#fprev) .stats .srow>span:first-child{flex:1;min-width:0}
- body:has(#fprev) .stats .srow>small,body:has(#fprev) .stats .plus.minus:disabled{display:none}
+ body:has(#fprev) .stats .srow>small:not(.up),body:has(#fprev) .stats .plus.minus:disabled{display:none}
  body:has(#fprev) .stats .pbtns{margin-left:auto;flex:none}
  .danger[data-act=reset]{font-size:11px;padding:6px 8px;opacity:.75;white-space:normal}
  .savebar{position:sticky;bottom:-4px;z-index:4;background:#17151cf2;border:1px solid #c99a4a;border-radius:12px;padding:6px 8px}
@@ -721,12 +725,16 @@ canvas[data-prod^="j_"],canvas[data-prod^="s_"]{width:56px!important;height:56px
  .invc>.row{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px}
  .invc .dsum{font-size:11px}
  /* оружейка и рынок: карточки ниже, подробности по ⓘ */
- .shopgrid .item>.eff~.eff{display:none}
+ .shopgrid .item>.eff~.eff:not(.req-bad){display:none}
  .shopgrid .item>small.muted{display:none}
- /* турнир: соперник и кнопка сверху */
- .tourcard .foe{order:-1;margin:0 0 6px!important}
- .tourcard{display:flex;flex-direction:column}
- .tourcard .bcol{min-width:0;flex:1;gap:3px}.tourcard .bent{padding:2px 6px;font-size:11px}
+ /* турнир: соперник слева, сетка справа */
+ .card.tourcard.tourcard{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:10px}
+ .card.tourcard.tourcard>h2{grid-column:1/-1;grid-row:1}.card.tourcard.tourcard>.tfoe{grid-column:1;grid-row:2}.card.tourcard.tourcard>.bracket{grid-column:2;grid-row:2;align-self:stretch}
+ .card.tourcard.tourcard .tfoe{order:-1;margin:0!important;flex-direction:column;text-align:center;gap:6px;justify-content:center}
+ .card.tourcard.tourcard .tfoe canvas{height:clamp(84px,calc(128dvh - 290px),170px);width:auto}
+ .card.tourcard.tourcard .tfoe .fi{flex:none}.card.tourcard.tourcard .tfoe button{width:100%;justify-content:center}
+ .card.tourcard.tourcard .bracket{gap:8px;padding:0}
+ .card.tourcard.tourcard .bcol{min-width:0;flex:1;gap:3px}.card.tourcard.tourcard .bent{padding:3px 6px;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  /* клиника и парикмахерская */
  .look>div:last-child{display:flex;flex-direction:column;align-items:flex-start}.look>div:last-child>.row:has([data-act=ldApply]){order:-1;margin:0 0 6px!important}
  .look .muted{margin:0 0 4px;font-size:12px}.look h3{margin:4px 0 2px!important;font-size:13px}
@@ -743,6 +751,40 @@ canvas[data-prod^="j_"],canvas[data-prod^="s_"]{width:56px!important;height:56px
  body:has(#tut[style*="flex"]):not(.oncamp) #main{padding-bottom:70px}
 }
 @media (max-height:420px){body.oncamp #tut{top:44px;bottom:auto!important;padding:3px 10px;font-size:11px;flex-wrap:nowrap;width:80vw;max-width:80vw}}
+/* ===== 23.12.2026: перепроверка (компьютер и телефон) ===== */
+.fightwrap{margin:0 auto}
+.fpow{text-align:center;margin-top:8px;font-size:15px;white-space:nowrap}.fpow b{color:#ffd58a}.fpow .up{color:#6fe06a}
+.look #lprev{max-width:440px;width:100%}
+.dfoes .foe canvas,.tfoe canvas{image-rendering:pixelated}
+@media (min-height:501px){
+ .item>button:last-child,.item>.lock:last-child,.item>.tag:last-child{margin-top:auto}
+ .dfoes .foe canvas{width:120px;height:156px}
+ .tourcard .bent.muted{opacity:.45}
+}
+@media (max-height:500px){
+ body:has(#pfA) .pf-go{padding:12px 4px!important;font-size:11px!important;line-height:1.3;white-space:nowrap;width:100%;justify-content:center}
+ .dfoes .foe canvas{height:clamp(78px,calc(128dvh - 325px),150px);width:auto}
+ .fpow{font-size:12px;margin-top:4px}.fpc{text-align:center}
+ .card:has(>.shopgrid){position:relative}.card:has(>.shopgrid)>h2{min-height:34px}
+ body #main .cftog{position:absolute;top:4px;right:6px;max-width:calc(100% - 265px);margin:0!important}
+ .cfwrap{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none}.cfwrap::-webkit-scrollbar{display:none}
+ body #main .cfwrap>.cfrow{flex:none;overflow:visible;padding-right:0;-webkit-mask-image:none;mask-image:none}.cfwrap small{display:none}
+}
+@media (max-height:500px){
+ .setrow>span:first-child{flex:1;flex-wrap:nowrap;justify-content:flex-start;text-align:left;min-width:0}
+ .setrow>span:first-child>b{flex:none;margin:0!important}
+ .setrow>span:first-child>.setic{flex:none!important}
+ #shadows .ar-head button{min-height:32px;padding:4px 10px}
+ /* тени: боец слева, текст справа — кнопка видна сразу */
+ #shadows .ar-head{padding:6px 10px;margin:4px 0;gap:10px}#shadows .ar-head .bar{margin:3px 0!important}
+ #shadows>p{margin:4px 0;font-size:12px}
+ #shadows .opp{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;row-gap:1px;padding:6px;align-content:start}
+ #shadows .opp canvas{grid-row:1/8;height:96px;width:auto;align-self:center}
+ #shadows .opp>button{grid-column:1/-1;margin-top:4px}
+ #shadows .opp>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}#shadows .opp small{font-size:10.5px;line-height:1.25}
+ body:has(#pfA) .pf-hid canvas{height:clamp(110px,calc(100dvh - 150px),230px)!important}
+ body:has(#pfA) .pf-hid .pf-stats{display:block;text-align:center}body:has(#pfA) .pf-hid .pfr{justify-content:center;gap:8px;border:0}
+}
 </style>
 </head>
 <body>
@@ -1683,7 +1725,8 @@ const DEF_PHRASES={start:'Ну чё, погнали!',win:'Бетон не ло�
 const LANG=()=>(state&&state.settings&&state.settings.lang)||'ru';
 const CYR=/[А-Яа-яЁё]/;
 let TR_RE=null;const TR_MISS=new Set();
-function trInit(){const names=Object.keys(DATA_EN).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));TR_RE=new RegExp('(?<![А-Яа-яЁё])('+names.join('|')+')(?![А-Яа-яЁё])','g');}
+function trInit(){for(const k in VERBS)for(const v of VERBS[k])if(DATA_EN[v]==null&&UI_EN[v]!=null)DATA_EN[v]=UI_EN[v];// глаголы ударов нужны внутри фраз журнала боя
+ const names=Object.keys(DATA_EN).sort((a,b)=>b.length-a.length).map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));TR_RE=new RegExp('(?<![А-Яа-яЁё])('+names.join('|')+')(?![А-Яа-яЁё])','g');}
 function trFull(core){
  if(!CYR.test(core))return core;
  if(UI_EN[core]!=null)return UI_EN[core];
@@ -1806,6 +1849,7 @@ const DATA_EN={
 };
 
 const UI_EN={
+'({n}–{n} ур.)':'(Lv {n}–{n})','{n} д. {n} ч.':'{n} d {n} h','{n} ч. {n} мин.':'{n} h {n} min','{d}, {n} уровень · побед:':'{d}, level {n} · wins:','{n} ур. · {n} мин. назад':'Lv {n} · {n} min ago','{n} ур. · {n} ч. назад':'Lv {n} · {n} h ago','{n} ур. · {n} д. назад':'Lv {n} · {n} d ago','нужно: {d} или {d} {n} ✔':'requires: {d} or {d} {n} ✔','нужно: {d} {n} ✔':'requires: {d} {n} ✔','За первую победу над главой района можно забрать одну вещь из его комплекта. В магазине таких нет.':'Beat a district boss for the first time and take one item from their set. The shops do not sell these.','(размечено {n})':'({n} assigned)','Сохранить ({n})':'Save ({n})','Отменить':'Undo','Сравнить':'Compare','Пока не сохранено — в бою не учитывается. После сохранения убрать очки можно только сбросом.':'Not saved yet, so it does not count in fights. Once saved, points can only be taken back with a reset.','Энергия':'Energy','+{n} ⚡ через':'+{n} ⚡ in',', полностью восстановится через {n} ч {n} мин.':', fully restored in {n} h {n} min.','{n} ч {n} мин':'{n} h {n} min',', полностью восстановится через {n} ч. {n} мин.':', fully restored in {n} h {n} min.','Бой — {n} ⚡, работа — от {n} до {n} ⚡ (чем длиннее смена, тем больше). Новый уровень даёт +{n} ⚡.':'A fight costs {n} ⚡, a job costs {n} to {n} ⚡ (longer shifts cost more). A new level gives +{n} ⚡.',
 'Бетонные кулаки':'Concrete Fists','БЕТОННЫЕ':'CONCRETE','КУЛАКИ':'FISTS','Зубы':'Teeth','· {n} ур. {d}':'· Lv {n} {d}','{n} / {n} опыта':'{n} / {n} XP','максимальный уровень':'max level',
 // общее
 'Ты на смене':"You're on shift",'Пока {p} работает, драться некогда. Загляни в «{d}».':"While {p} is working, there's no time to fight. Check «{d}».",'Пока {p} работает, драться некогда. Загляни в «Работу».':"While {p} is working, there's no time to fight. Check «Work».",'К работе':'To work',
@@ -1871,7 +1915,7 @@ const UI_EN={
 'Покупки за голоса ВКонтакте. Всё купленное сразу сохраняется в облаке ВК.':'Purchases for VK votes. Everything you buy is saved to the VK cloud right away.','{n} голос':'{n} vote','{n} голоса':'{n} votes','{n} голосов':'{n} votes',
 'Покупки за валюту Яндекс Игр. Всё купленное сразу сохраняется на сервере.':'Purchases for Yandex Games currency. Everything you buy is saved on the server right away.','✅ Реклама отключена. Спасибо!':'✅ Ads are disabled. Thank you!','✅ Куплено':'✅ Purchased','Спасибо за покупку!':'Thank you for your purchase!','Покупка не прошла или отменена':'Purchase failed or was cancelled',
 '📺 Реклама: ×2 монеты (+{n} 🪙)':'📺 Watch an ad: ×2 coins (+{n} 🪙)','Награда получена: +{n} 🪙':'Reward received: +{n} 🪙','Реклама недоступна, попробуй позже':'Ad unavailable, try later','Награда даётся только за полный просмотр':'The reward is only given for watching the full ad',
-'ПОБЕДА!':'VICTORY!','ПОРАЖЕНИЕ':'DEFEAT','Опыт:':'XP:','Монеты:':'Coins:','Опыт':'XP','Монеты':'Coins','Выбито в бою':'Knocked out in the fight','Потерял после поражения':'Lost after the defeat','Стать сильнее':'Get stronger','Дальше':'Next',
+'ПОБЕДА!':'VICTORY!','ПОРАЖЕНИЕ':'DEFEAT','Опыт:':'XP:','Монеты:':'Coins:','Опыт':'XP','Монеты':'Coins','Выбито в бою':'Knocked out in the fight','Потерял после поражения':'Lost after the defeat','Стать сильнее':'Get stronger','Стереть бойца и весь прогресс':'Erase the fighter and all progress','Стереть':'Erase','Дальше':'Next',
 'Зубов осталось {n}. {d} шепелявит, нормальная работа и турниры закрыты. Пора к стоматологу!':'Only {n} teeth left. The fighter lisps; good jobs and tournaments are closed. Time to see the dentist!','Зубов {n}: на турнир не пустят, охранником не возьмут.':'{n} teeth: no tournaments, no guard job.','Зубов {n}: вышибалой уже не возьмут.':'{n} teeth: no bouncer job anymore.',
 '{n} уровень!':'Level {n}!','+{n} очка характеристик':'+{n} stat points','Открыт супер-удар':'New super move unlocked:','Это максимальный уровень':'This is the max level','Ты легенда района':"You're a legend of the hood",
 };
@@ -3098,7 +3142,7 @@ function topDelete(){if(!TOP_URL||!state.uid||!state.utok)return;try{fetch(TOP_U
 // награда за топ недели: сервер отдаёт её один раз; начисляем и показываем окно
 let TOP_RW=false;
 // приз показываем, когда нет боя и открытых окон
-function whenFree(fn){const go1=()=>{if(!F&&$('#modal').classList.contains('hidden'))fn();else setTimeout(go1,1000);};go1();}
+function whenFree(fn){const go1=()=>{if(!F&&!ST&&state.created&&$('#modal').classList.contains('hidden'))fn();else setTimeout(go1,1000);};go1();}
 function topReward(){if(!topOn()||TOP_RW)return;TOP_RW=true;
  fetch(TOP_URL+'?a=reward',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(topIds())}).then(r=>r.json()).then(d=>{
   if(!d.ok||!d.place||d.place>3)return;const lg=Math.max(0,Math.min(4,d.league|0));const coins=topPrizeCoins(d.place);
@@ -3165,6 +3209,7 @@ function showOptions(){const S=state.settings;
  ${storyAvailable()?`<div class="srow"><span><b>История</b><br><small class="muted">Пролог: кем был твой отец</small></span><button class="mini ghost" data-act="storyReplay">Посмотреть</button></div>`:''}
 
  <div class="srow"><span><b>Язык</b> / Language</span><button class="mini ${S.lang==='ru'?'':'ghost'}" data-act="setopt" data-arg="lang:ru">Русский</button><button class="mini ${S.lang==='en'?'':'ghost'}" data-act="setopt" data-arg="lang:en">English</button></div>
+ ${state.created&&!F?`<div class="srow"><span><b>Начать заново</b><br><small class="muted">Стереть бойца и весь прогресс</small></span><button class="mini danger" data-act="reset">Стереть</button></div>`:''}
  ${AN.on?`<div class="srow"><span><b>Реклама и данные</b><br><small class="muted">Политика конфиденциальности и согласие</small></span><button class="mini ghost" onclick="AndroidAds.openPrivacy()">Открыть</button></div>`:''}
  <div style="margin-top:14px"><button data-act="close">Закрыть</button></div>`);}
 function applyLang(){
@@ -3817,8 +3862,8 @@ function scrInv(){
    </div>
   </div>
   <div class="card">
-   <div class="row cfrow" style="margin-bottom:8px">${fb('all',`Все · ${inv.length}`)}${SLOTS.map(sl=>cnt(sl)?fb(sl,`${SLOT_NAMES[sl]} · ${cnt(sl)}`):'').join('')}</div>
-   <div class="row cfrow" style="margin-bottom:12px"><small class="muted">Сортировка:</small>${sb('best','Сначала лучшие')}${sb('lvl','По уровню')}${sb('price','По цене')}${sb('slot','По слоту')}</div>
+   <div class="cfwrap"><div class="row cfrow" style="margin-bottom:8px">${fb('all',`Все · ${inv.length}`)}${SLOTS.map(sl=>cnt(sl)?fb(sl,`${SLOT_NAMES[sl]} · ${cnt(sl)}`):'').join('')}</div>
+   <div class="row cfrow" style="margin-bottom:12px"><small class="muted">Сортировка:</small>${sb('best','Сначала лучшие')}${sb('lvl','По уровню')}${sb('price','По цене')}${sb('slot','По слоту')}</div></div>
    ${list.length?`<div class="grid3 invlist">${list.map(card).join('')}</div>`:'<p class="muted">Здесь пусто. Вещи покупаются в «Городе».</p>'}
    <p class="muted"><small>▲/▼ — насколько вещь усилит или ослабит бойца в целом (живучесть × урон). Наведи на «Надеть», чтобы увидеть все изменения.</small></p>
   </div>
@@ -3879,8 +3924,7 @@ function scrFighter(){
   </div>
  </div>
  <div>
-  <div class="card"><canvas id="fprev" width="300" height="300" class="pixc"></canvas></div>
-  <div class="card"><button class="danger" data-act="reset">Начать заново</button></div>
+  <div class="card fpc"><canvas id="fprev" width="300" height="300" class="pixc"></canvas>${(()=>{const a=power(playerChar()),b=power(ch);return `<div class="fpow">💪 <span>Мощь</span> <b>${b}</b>${b>a?` <b class="up">+${b-a}</b>`:''}</div>`;})()}</div>
  </div></div>`;
  const cv=$('#fprev'),g=hdCv(cv);
  setLoop(t=>{bgBlit(g,getBg('arena'),250,80,300,300,0,0,300,300);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(112,286,72,8);drawFighter(g,playerChar(),140,292,1,'guard',{t});});
@@ -4158,7 +4202,7 @@ const BOSS_CDS=[10,20,30];const bossCdMin=n=>BOSS_CDS[Math.min(n,BOSS_CDS.length
 function bossCdLeft(id){const c=state.bossCd&&state.bossCd[id];return c&&c.until>Date.now()?c.until-Date.now():0;}
 function bossLootItems(di){const f=DISTRICTS[di].foes.find(x=>x.boss);return f&&f.set&&SETS[f.set]?SETS[f.set].items.filter(id=>ITEMS[id].slot!=='weapon'):[];}
 let LOOT_BACK=''; // окно результата боя, поверх которого открыли трофей
-function lootDone(){const b=LOOT_BACK;LOOT_BACK='';if(b&&F)modal(b);else closeModal();}
+function lootDone(){const b=LOOT_BACK;LOOT_BACK='';if(b&&F){modal(b);const c=$('#rpor');if(c)portrait(c,playerChar(),2);}else closeModal();}
 function bossLootOpen(di){const d=DISTRICTS[di];const l=bossLootItems(di);if(!l.length)return;
  if(F&&!$('#modal').classList.contains('hidden')&&$('#mbox [data-act="resultOk"]'))LOOT_BACK=$('#mbox').innerHTML;
  modal(`<h2 class="pix">🎁 Трофей</h2><p>Выбери одну вещь из комплекта главы района «${esc(d.name)}». В магазине такие не продаются.</p>
@@ -4231,17 +4275,17 @@ function scrTour(){
   <button class="tbig" data-act="tourJoin" ${bad.length?'disabled':''}>Записаться · ${tourFee()}🪙</button></div></div></div>`;
   return;
  }
- const cols=[];for(let r=0;r<3;r++){const al=T.hist[r];cols.push(`<div class="bcol"><small class="muted">${ROUND_NAMES[r]}</small>${al?al.map(i=>`<div class="bent ${T.ents[i].p?'me':''} ${T.hist[r+1]&&!T.hist[r+1].includes(i)?'out':''}">${esc(entName(T,i))} <small class="muted">${T.ents[i].p?state.lvl:T.ents[i].lvl} ур.</small></div>`).join(''):'<div class="bent muted">…</div>'}</div>`);}
+ const cols=[];for(let r=0;r<3;r++){const al=T.hist[r];cols.push(`<div class="bcol"><small class="muted">${ROUND_NAMES[r]}</small>${al?al.map(i=>`<div class="bent ${T.ents[i].p?'me':''} ${T.hist[r+1]&&!T.hist[r+1].includes(i)?'out':''}">${esc(entName(T,i))} <small class="muted">${T.ents[i].p?state.lvl:T.ents[i].lvl} ур.</small></div>`).join(''):'<div class="bent muted">?</div>'.repeat(8>>r)}</div>`);}
  const al=T.hist[T.round];const pi=al.indexOf(0);const oppIdx=al[pi%2===0?pi+1:pi-1];const opp=T.ents[oppIdx];
  main.innerHTML=`<div class="card tourcard"><h2 class="pix" style="order:-2">Турнир · ${ROUND_NAMES[T.round]}</h2>
  <div class="bracket">${cols.join('')}</div>
- <div class="foe" style="margin-top:12px"><canvas width="80" height="104" id="topp"></canvas><div class="fi">Следующий соперник: <b>${esc(opp.name)}</b><br><small>${opp.lvl} ур. · ${RACES[opp.look.race].name} · ${opp.equip.weapon?esc(ITEMS[opp.equip.weapon].name):'кулаки'}</small><br>${chanceHtml(winChance(opp))}</div>
+ <div class="foe tfoe" style="margin-top:12px"><canvas width="80" height="104" id="topp"></canvas><div class="fi">Следующий соперник: <b>${esc(opp.name)}</b><br><small>${opp.lvl} ур. · ${RACES[opp.look.race].name} · ${opp.equip.weapon?esc(ITEMS[opp.equip.weapon].name):'кулаки'}</small><br>${chanceHtml(winChance(opp))}</div>
  <button data-act="tourFight">Драться</button></div></div>`;
  portrait($('#topp'),opp,2);
 }
 function tourJoin(){
  if(state.coins<tourFee()||state.lvl<TOUR_LVL||state.teeth<TOUR_TEETH)return;
- state.coins-=tourFee();const L=state.lvl;const ents=[{p:true}];for(let i=0;i<7;i++)ents.push(genBot(clamp(L+ri(-1,1),1,MAX_LVL),{pro:1}));
+ state.coins-=tourFee();const L=state.lvl;const ents=[{p:true}];for(let i=0;i<7;i++){let b,n=0;do b=genBot(clamp(L+ri(-1,1),1,MAX_LVL),{pro:1});while(ents.some(e=>e.name===b.name)&&n++<30);ents.push(b);}
  const order=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5);
  state.tour={ents,hist:[order],round:0};save();sfx('coin');go('tour');
 }
@@ -4277,7 +4321,7 @@ function scrCity(){
    .sort((a,b)=>a.lvl-b.lvl||(a.set?0:1)-(b.set?0:1)||(a.set||'').localeCompare(b.set||'')||SLOTS.indexOf(a.slot)-SLOTS.indexOf(b.slot)||a.price-b.price);
   const fb=(k,v,n)=>`<button class="mini ${CF[k]===v?'':'ghost'}" data-act="cf" data-arg="${k}:${v}">${n}</button>`;
   const filt=`<div class="row cfrow" style="margin-bottom:8px;flex-wrap:wrap">${cl?fb('slot','all','Все слоты')+CLOTH_SLOTS.map(s=>fb('slot',s,SLOT_NAMES[s])).join(''):fb('wc','all','Всё оружие')+[['blunt','🔨','Дробящее'],['blade','🔪','Клинки'],['fist','👊','Кастеты'],['flex','⛓️','Гибкое'],['heavy','🪓','Тяжёлое'],['ranged','🔫','Стрелковое'],['joke','🐟','Приколы']].map(([k,ic,n])=>fb('wc',k,ic+' <span>'+n+'</span>')).join('')}</div>
-   <div class="row cfrow" style="margin-bottom:12px">${cl?fb('kind','all','Все')+fb('kind','set','Комплектные')+fb('kind','solo','Отдельные'):''}<button class="mini ${CF.avail?'':'ghost'}" data-act="cf" data-arg="avail:x">${CF.avail?'✅':'⬜'} Только доступные мне</button>${state.lvl>10?`<button class="mini ${CF.old?'':'ghost'}" data-act="cf" data-arg="old:x">${CF.old?'✅':'⬜'} Старые вещи</button>`:''}</div>`;
+   <div class="row cfrow cftog" style="margin-bottom:12px">${cl?fb('kind','all','Все')+fb('kind','set','Комплектные')+fb('kind','solo','Отдельные'):''}<button class="mini ${CF.avail?'':'ghost'}" data-act="cf" data-arg="avail:x">${CF.avail?'✅':'⬜'} Только доступные мне</button>${state.lvl>10?`<button class="mini ${CF.old?'':'ghost'}" data-act="cf" data-arg="old:x">${CF.old?'✅':'⬜'} Старые вещи</button>`:''}</div>`;
   body=`<p class="muted">${cl?'Вещевой рынок. <b>Комплектные</b> вещи слабее поодиночке, но полный комплект даёт большой бонус. <b>Отдельные</b> вещи сильнее поодиночке и позволяют собрать характеристики под себя.':'Лавка «Всё острое и тяжёлое». Продавец не задаёт вопросов.'}</p>${filt}<div class="grid3 shopgrid">${list.map(itemCard).join('')||'<p class="muted">Ничего не найдено.</p>'}</div>`;
  } else if(CITY_TAB==='furniture'){
   const act=activeFurn(state.furniture);
@@ -4386,7 +4430,7 @@ function preFight(opp,back,opts){
  stopLoops();PRE={opp,opts,back};
  const pc=playerChar();const A=vsStats(pc,opp),B=vsStats(opp,pc);const ch=winChance(opp);
  const wn=c=>c.equip&&c.equip.weapon?ITEMS[c.equip.weapon].name:'кулаки';
- const col=(c,S,O,id)=>`<div class="card pf-side"><canvas id="${id}" width="240" height="250" class="pixc"></canvas>
+ const col=(c,S,O,id)=>`<div class="card pf-side${opts.hideStats?' pf-hid':''}"><canvas id="${id}" width="240" height="250" class="pixc"></canvas>
   <h3 style="margin-top:10px">${c.isBoss?'👑 ':''}${esc(c.name)}</h3><small class="muted">${c.lvl} ур. · ${RACES[c.look.race].name} · ${esc(wn(c))}</small>
   <div class="pf-stats">${opts.hideStats?(()=>{const a=power(c),b=power(c===pc?opp:pc);return `<div class="pfr ${a>b?'better':a<b?'worse':''}"><span>💪 <span>Мощь</span></span><b>${a}</b></div>`;})():S.map((r,i)=>{const cmp=r[2]>O[i][2]+1e-9?'better':r[2]<O[i][2]-1e-9?'worse':'';return `<div class="pfr ${cmp}"><span>${r[0]}</span><b>${r[1]}</b></div>`;}).join('')}</div></div>`;
  main.innerHTML=`<div class="ftitle pix">${esc(opts.title||'Бой')}</div><div class="pf">${col(pc,A,B,'pfA')}
@@ -4399,7 +4443,7 @@ function preFight(opp,back,opts){
   ga.fillStyle=gb.fillStyle='rgba(0,0,0,.35)';ga.fillRect(84,236,72,8);gb.fillRect(84,236,72,8);
   drawFighter(ga,pc,112,242,1,'guard',{t});drawFighter(gb,opp,128,242,-1,'guard',{t:t+1.3});
  });
- ON_PRE=true;renderTop();
+ ON_PRE=true;renderTop();try{window.scrollTo(0,0);main.scrollTop=0;}catch(e){}
 }
 
 // ================= БОЙ: ПРОИГРЫВАНИЕ =================
@@ -4422,7 +4466,7 @@ function startFight(opp,opts){
  const mkV=(ch,f,x,facing)=>({ch,f,x,baseX:x,y:GROUND,facing,pose:'guard',flash:0,hp:f.maxHp,hpShow:f.maxHp,mana:0,teeth:f.teeth,wtype:ch.equip&&ch.equip.weapon?ITEMS[ch.equip.weapon].look.type:'fists',bubble:null,stars:0,aura:0,fall:0});
  F={B,cv,ctx,bg:getBg(opts.bg||'arena'),speed:sp,timers:[],parts:[],texts:[],decals:[],shake:0,banner:null,t:0,top:0,log:[],last:performance.now(),alive:true,dark:0,flashScr:0,flashCol:'255,255,255',rings:[],lines:[],slowT:0,crowd:0,
   fs:[mkV(pc,B.f[0],250,1),mkV(opp,B.f[1],550,-1)],shots:[]};
- fitFight();requestAnimationFrame(fightFrame);
+ renderTop();fitFight();requestAnimationFrame(fightFrame);
  runFight(opts);
 }
 // низкий экран (телефон боком): сцена боя вместе с кнопками скорости помещается целиком, без прокрутки
