@@ -145,7 +145,9 @@ small{font-size:12px}
 .ar-badge{font-size:13px;color:var(--accent2);min-width:120px}
 .ahub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .atile{position:relative;border-radius:8px;overflow:hidden;cursor:pointer;border:2px solid var(--panel2);background:#0c0c10;min-height:320px;transition:transform .12s,border-color .12s}
-.atile:hover{border-color:var(--accent);transform:translateY(-3px)}
+#main button.atile{display:block;padding:0;text-align:left;font-weight:400;color:#fff;background:#0c0c10;box-shadow:none;touch-action:manipulation}
+#main button.atile>*{pointer-events:none}
+@media(hover:hover){#main button.atile:hover{border-color:var(--accent);transform:translateY(-3px)}}
 .atile canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 .atile .at-txt{position:absolute;left:0;right:0;bottom:0;padding:14px 12px 12px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.92) 38%)}
 .atile .at-ic{font-style:normal}.atile .at-txt h3{margin:0 0 4px;font-size:13px;color:var(--accent2)}
@@ -1193,6 +1195,98 @@ canvas[data-prod^="j_"],canvas[data-prod^="s_"]{width:56px!important;height:56px
  #main #shadows .phoneTabs button,#main #shadows [data-act=shadowReroll]{min-height:36px!important}
  #main #shadows .phoneTabs{margin-bottom:0}
  #main #shadows p{margin:1px 0}
+}
+
+.gymNote,.trials header{display:flex;gap:10px;align-items:center;justify-content:space-between}
+#main .fightDeck{grid-template-columns:repeat(5,minmax(0,1fr));max-width:1250px}
+#main .fightDeck [data-arg=challenges]{border-color:#d87036}
+.trials{max-width:1050px;margin:auto}
+.trials header{margin-bottom:12px}
+.trials header h2{margin:0 auto 0 0}
+.trials header small{color:#92eace}
+.trialGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#main .trialGrid button{position:relative;overflow:hidden;isolation:isolate;--tone:#ff9856;display:flex;align-items:center;gap:14px;text-align:left;padding:16px;min-height:clamp(88px,18vh,165px);background:linear-gradient(115deg,#522b28,#201d2b 76%);border:1px solid #ffffff28;border-left:4px solid var(--tone);border-radius:12px;color:white;box-shadow:none}
+#main .trialGrid button:nth-child(n+4){--tone:#7ad9ff;background:linear-gradient(115deg,#193e59,#191d34 76%)}
+#main .trialGrid button:hover,#main .trialGrid button:focus-visible{border-color:var(--tone);filter:brightness(1.16)}
+.trialGrid i{font:normal 34px sans-serif}
+.trialGrid b,.trialGrid small{display:block;line-height:1.2}
+.trialGrid b{font-size:18px}
+.trialGrid small{margin-top:6px;color:var(--tone);font-size:14px}
+@media(max-width:960px),(max-height:500px){
+ .trialGrid{gap:7px}
+ #main .trialGrid button{padding:8px;gap:7px;min-height:clamp(72px,29dvh,136px)}
+ .trialGrid i{font-size:22px}
+ .trialGrid b{font-size:15px}
+ .trialGrid small{font-size:13px}
+ #main .fightDeck{gap:6px}
+ #main .fightDeck .at-txt h3{font-size:11px;letter-spacing:0}
+ #main .fightDeck .at-foot{font-size:12px}
+ .trials header{margin-bottom:6px}
+ .trials header h2{font-size:13px}
+}
+@media(max-height:340px){
+ #main .fightDeck .at-txt h3{font-size:10px}
+ #main .trialGrid button{min-height:27dvh;padding:5px}
+ .trialGrid small{margin-top:3px}
+}
+.trialGrid canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.65;mask-image:linear-gradient(90deg,transparent 10%,#0003 55%,#000);z-index:-1;pointer-events:none}
+#main .homeTV{display:block;margin:7px auto 0;width:100%;font-size:15px}
+@media (orientation:landscape) and (max-height:500px){
+ #main #roomc{max-height:calc(128dvh - 190px)}
+ #main:has(.fightDeck) .fightDeck .at-txt p{display:none}
+ #main .fightDeck .atile canvas{height:90%}
+ #main .fightDeck .at-txt{background:linear-gradient(transparent,#090811e8 28%);padding-top:18px}
+ #main .fightDeck .at-foot{line-height:1.12}
+}
+.ctag[data-arg=gangs]{animation:none;border-color:#72faff;color:#baffff;box-shadow:0 0 12px #26dbff88,0 3px 6px #000}
+.ctag[data-arg=gangs]:after{border-top-color:#72faff}
+#main .fightDeck .atile:last-child{border-color:#6adaff}
+#main .fightDeck .gangLocked canvas{filter:grayscale(.9) brightness(.67)}
+#main .fightDeck .gangLocked .at-foot{color:#ffcd87}
+#mbox .seasonPanel :is([data-arg=barons],[data-act=seasonTab],[data-act=createGang]),#main:has(.fightDeck) [data-arg=barons]{background:#ad401b;color:white}
+#mbox .seasonPanel>.row{margin:9px 0}
+#mbox .seasonPanel #gangTitle{flex:1;min-width:120px;width:auto}
+@media(max-height:500px){
+ #main .fightDeck .at-txt h3{font-size:10px}
+ #main .fightDeck .at-txt{overflow-wrap:normal}
+ #mbox .seasonPanel h3{margin:4px 0}
+}
+@media(max-width:720px){
+ #main .fightDeck .at-txt h3{font-size:0}
+ #main .fightDeck .at-txt h3 span{font:900 14px/1.12 Rubik,sans-serif;white-space:nowrap}
+ #main .fightDeck .at-foot{font-size:11px}
+ .ctag[data-arg=gangs]{margin-top:18px!important}
+}
+.barons{max-width:1160px;margin:auto}
+.barons header{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.barons header b{margin-right:auto;color:#94edff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:19px}
+.barons header strong{white-space:nowrap;color:#ffd584}
+.baronGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.baronGrid article{display:flex;flex-direction:column;gap:7px;padding:10px;border:1px solid #ffffff23;border-top:3px solid var(--rank);border-radius:10px;background:#111320;color:#fff;text-align:center;font-size:14px}
+.baronGrid canvas{width:100%;border-radius:6px;image-rendering:pixelated}
+.baronGrid b{color:var(--rank);font-size:18px}
+.baronGrid progress{width:100%;height:7px;accent-color:#f26b61}
+.baronGrid .personal+progress{accent-color:var(--rank)}
+.baronGrid small,.bprize{color:#ffda94}
+.baronGrid button{margin-top:auto;font-size:15px;padding:9px 3px}
+.barons footer{text-align:center;color:#bfc6d9;margin-top:9px;font-size:14px}
+#main .barons [data-act=baronClaim]{background:#166649;color:#fff}
+@media(max-height:500px){
+ .barons header{margin-bottom:5px;gap:5px}
+ .baronGrid{gap:6px}
+ .baronGrid article{padding:5px;gap:4px;font-size:13px}
+ .baronGrid canvas{height:clamp(36px,calc(122dvh - 382px),104px);object-fit:cover;object-position:50% 43%}
+ .baronGrid b,.barons header b{font-size:15px}
+ .baronGrid small{font-size:12px}
+ #main .baronGrid button,#main .barons header button{min-height:39px;font-size:13px;padding:4px}
+ .barons footer{font-size:12px;margin-top:5px}
+}
+@media(max-height:354px){
+ .baronGrid article{gap:3px;font-size:12px}
+ .baronGrid article>div:first-of-type{font-size:12px}
+ .baronHealth span{display:block;font-size:11px;color:#c7c4d5}
+ .baronGrid canvas{display:none}
+ .baronGrid progress{height:5px}
 }
 </style>
 </head>
@@ -2258,6 +2352,7 @@ const DATA_EN={
 };
 
 const UI_EN={
+'Банды':'Gangs','Бои банд':'Gang fights','Бароны банд':'Gang Barons','Бароны':'Barons',
  'Ошибка записи на устройстве':'Device save failed','На устройстве':'On device','Нужен выбор':'Choose a save','Загрузка…':'Loading…','Облако недоступно':'Cloud unavailable','Синхронизация…':'Syncing…','В облаке':'In the cloud','Боец удалён':'Fighter deleted','Сохранение':'Save status','Экономия батареи':'Battery saver','До 30 кадров в секунду':'Up to 30 frames per second','История боёв':'Fight history','Здесь появятся результаты новых боёв':'New fight results will appear here','Последние бои':'Recent fights','Победа':'Victory','Поражение':'Defeat',
 '({n}–{n} ур.)':'(Lv {n}–{n})','{n} д. {n} ч.':'{n} d {n} h','{n} ч. {n} мин.':'{n} h {n} min','{d}, {n} уровень · побед:':'{d}, level {n} · wins:','{n} ур. · {n} мин. назад':'Lv {n} · {n} min ago','{n} ур. · {n} ч. назад':'Lv {n} · {n} h ago','{n} ур. · {n} д. назад':'Lv {n} · {n} d ago','нужно: {d} или {d} {n} ✔':'requires: {d} or {d} {n} ✔','нужно: {d} {n} ✔':'requires: {d} {n} ✔','За первую победу над главой района можно забрать одну вещь из его комплекта. В магазине таких нет.':'Beat a district boss for the first time and take one item from their set. The shops do not sell these.','(размечено {n})':'({n} assigned)','Сохранить ({n})':'Save ({n})','Отменить':'Undo','Сравнить':'Compare','Пока не сохранено — в бою не учитывается. После сохранения убрать очки можно только сбросом.':'Not saved yet, so it does not count in fights. Once saved, points can only be taken back with a reset.','Энергия':'Energy','+{n} ⚡ через':'+{n} ⚡ in',', полностью восстановится через {n} ч {n} мин.':', fully restored in {n} h {n} min.','{n} ч {n} мин':'{n} h {n} min',', полностью восстановится через {n} ч. {n} мин.':', fully restored in {n} h {n} min.','Бой — {n} ⚡, работа — от {n} до {n} ⚡ (чем длиннее смена, тем больше). Новый уровень даёт +{n} ⚡.':'A fight costs {n} ⚡, a job costs {n} to {n} ⚡ (longer shifts cost more). A new level gives +{n} ⚡.',
 'Бетонные кулаки':'Concrete Fists','БЕТОННЫЕ':'CONCRETE','КУЛАКИ':'FISTS','Зубы':'Teeth','· {n} ур. {d}':'· Lv {n} {d}','{n} / {n} опыта':'{n} / {n} XP','максимальный уровень':'max level',
@@ -2762,6 +2857,10 @@ function mkFighter(ch,side){
 }
 function createBattle(chA,chB){
  const a=mkFighter(chA,0),b=mkFighter(chB,1);
+ const raid=chB.baron;
+ if(raid){
+  b.baseHp=b.maxHp;b.maxHp=raid.max;b.hp=raid.hp;b.regen=0;b.raidDamage=0;
+ }
  a.next=a.s.speed*(a.w.first?.25:1)*rnd(.85,1.15);b.next=b.s.speed*(b.w.first?.25:1)*rnd(.85,1.15);
  return {f:[a,b],done:false,winner:null,turns:0};
 }
@@ -2776,8 +2875,8 @@ function doHit(att,def,sup){
  if(Math.random()<crit){h.crit=true;dmg*=1.5+1.2*critShare(att,def);}
  const armor=def.s.armor*(1-(att.w.pierce||0))*(h.crit?1-critShare(att,def):1);
  dmg*=(1-armor/(armor+armorK(att.lvl)))*def.dmgTaken;
- if(sup&&sup.pct)dmg+=def.maxHp*sup.pct*def.dmgTaken;   // добивающие суперудары: доля здоровья врага, броня не спасает
- h.dmg=Math.max(1,Math.round(dmg));
+ if(sup&&sup.pct)dmg+=(def.baseHp||def.maxHp)*sup.pct*def.dmgTaken;   // добивающие суперудары: доля здоровья врага, броня не спасает
+ h.dmg=Math.max(1,Math.round(dmg));if(def.ch.baron)def.raidDamage+=h.dmg;
  def.hp=Math.max(0,def.hp-h.dmg);h.hp=def.hp;
  if(!sup)att.mana=Math.min(att.manaMax,att.mana+21);def.mana=Math.min(def.manaMax,def.mana+12);
  if(h.crit)att.crits=(att.crits||0)+1;
@@ -2795,7 +2894,7 @@ function doHit(att,def,sup){
 function stepBattle(B){
  const [a,b]=B.f;const act=a.next<=b.next?a:b;const tgt=act===a?b:a;const ev=[];
  act.next+=act.s.speed*rnd(.92,1.08);B.turns++;
- if(act.bleed.length){let d=0;act.bleed=act.bleed.filter(x=>{d+=x.dmg;x.n--;return x.n>0;});act.hp=Math.max(0,act.hp-d);ev.push({t:'bleed',who:act.side,dmg:d,hp:act.hp});if(act.hp<=0){finishBattle(B,tgt,ev);return ev;}}
+ if(act.bleed.length){let d=0;act.bleed=act.bleed.filter(x=>{d+=x.dmg;x.n--;return x.n>0;});if(act.ch.baron)act.raidDamage+=d;act.hp=Math.max(0,act.hp-d);ev.push({t:'bleed',who:act.side,dmg:d,hp:act.hp});if(act.hp<=0&&!act.ch.baron){finishBattle(B,tgt,ev);return ev;}}
  if(act.regen&&act.hp<act.maxHp){const amt=Math.min(act.maxHp-act.hp,Math.max(1,Math.round(act.maxHp*act.regen)));act.hp+=amt;ev.push({t:'regen',who:act.side,amt,hp:act.hp});}
  if(act.stun>0){act.stun--;ev.push({t:'stunned',who:act.side,kind:act.stunKind});return ev;}
  // стрелковое: кончились патроны — ход(ы) на перезарядку
@@ -2803,12 +2902,13 @@ function stepBattle(B){
  let sup=null;if(act.sup&&act.mana>=act.sup.cost&&(!act.sup.ranged||act.w.ranged)){sup=act.sup;act.mana-=sup.cost;act.supersUsed=(act.supersUsed||0)+1;}
  const nh=sup?sup.hits:(act.w.double&&Math.random()<act.w.double?2:1);
  const hits=[];
- for(let i=0;i<nh;i++){hits.push(doHit(act,tgt,sup));if(tgt.hp<=0)break;}
+ for(let i=0;i<nh;i++){hits.push(doHit(act,tgt,sup));if(tgt.hp<=0&&!tgt.ch.baron)break;}
  if(!sup&&act.w.ranged)act.ammo-=hits.length;
  ev.push({t:'attack',who:act.side,sup:sup?sup.name:null,supId:sup?sup.id:null,hits,double:!sup&&nh>1,ranged:sup?!!sup.ranged:!!act.w.ranged,proj:act.w.proj,snd:act.w.snd,mana:act.mana});
  if(sup){if(sup.tired)act.next+=act.s.speed*sup.tired;if(sup.empty)act.ammo=0;
-  if(sup.self&&tgt.hp>0){const amt=Math.max(1,Math.round(act.maxHp*sup.self));act.hp=Math.max(1,act.hp-amt);ev.push({t:'selfhurt',who:act.side,amt,hp:act.hp});}}
- if(tgt.hp<=0)finishBattle(B,act,ev);
+  if(sup.self&&!act.ch.baron&&(tgt.hp>0||tgt.ch.baron)){const amt=Math.max(1,Math.round(act.maxHp*sup.self));act.hp=Math.max(1,act.hp-amt);ev.push({t:'selfhurt',who:act.side,amt,hp:act.hp});}}
+ if(tgt.hp<=0&&!tgt.ch.baron)finishBattle(B,act,ev);
+ else if(B.turns>400&&b.ch.baron){B.done=true;B.winner=null;ev.push({t:'timeUp'})}
  else if(B.turns>400)finishBattle(B,a.hp/a.maxHp>=b.hp/b.maxHp?a:b,ev);
  return ev;
 }
@@ -3569,7 +3669,7 @@ function modal(html){const box=$('#mbox');box.innerHTML=html;$('#modal').classLi
 function closeModal(){$('#modal').classList.add('hidden');}
 // 14.12.2026: меню = нижняя панель (как в мобильных RPG). Здания квартала ведут в Комнату/Город/Работу, «Бои» — в Районы/Арены/Турнир.
 const NAV=[['camp','🏙️','Квартал'],['fighter','🥊','Боец'],['quests','📋','Задания'],['ach','🎖️','Достижения'],['top','📊','Топ'],['fights','⚔️','Бои']];
-const NAV_GROUP={room:'camp',city:'camp',work:'camp',arena:'fights',arenas:'fights',districts:'fights',tour:'fights'};
+const NAV_GROUP={challenges:'fights',room:'camp',city:'camp',work:'camp',arena:'fights',arenas:'fights',districts:'fights',tour:'fights'};
 const NAV_IC={camp:'city',fights:'arena'};
 function navBadge(id){
  if(id==='fighter'&&state.points>0)return state.points;
@@ -3594,7 +3694,7 @@ function fsTipShow(){try{
  const w=t.offsetWidth;const left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w+18));t.style.left=left+'px';t.style.top=(r.bottom+10)+'px';t.style.setProperty('--ax',Math.max(8,r.left+r.width/2-left-8)+'px');
  const kill=()=>{t.remove();removeEventListener('pointerdown',kill,true);};setTimeout(()=>addEventListener('pointerdown',kill,true),300);setTimeout(kill,3000);}catch(_){}}
 let ON_PRE=false; // открыт экран перед боем
-const BACK_TO={arenas:'fights',arena:'arenas',districts:'fights',tour:'fights'};
+const BACK_TO={barons:'fights',arenas:'fights',arena:'arenas',districts:'fights',tour:'fights'};
 function renderTop(){
  applyTheme();
  if(!state.created){$('#top').innerHTML=`<div class="logo pix">БЕТОННЫЕ<br>КУЛАКИ</div><div style="flex:1"></div><button class="hbtn" data-act="opts" title="Настройки">⚙️</button>`;return;}
@@ -3751,8 +3851,8 @@ function applyLang(){
 function go(scr){
  if(F)return;ON_PRE=false;if(netLock(scr)){go('fights');noNet();return;}document.body.classList.remove('nav-open');if(scr==='room'&&false)0;SCREEN=scr;FVIEW='main';stopLoops();closeModal();refresh();main.scrollTop=0;main.classList.toggle('campm',scr==='camp');document.body.classList.toggle('oncamp',scr==='camp');
  setMusic('menu');
- ({camp:scrCamp,fights:scrFights,arenas:scrArenas,room:scrRoom,quests:scrQuests,fighter:scrFighter,arena:scrArena,districts:scrDistricts,tour:scrTour,city:scrCity,work:scrWork,ach:scrAch,top:scrTop})[scr]();
- setTimeout(()=>showHint(scr),350);
+ ({camp:scrCamp,barons:scrBarons,fights:scrFights,challenges:scrChallenges,arenas:scrArenas,room:scrRoom,quests:scrQuests,fighter:scrFighter,arena:scrArena,districts:scrDistricts,tour:scrTour,city:scrCity,work:scrWork,ach:scrAch,top:scrTop})[scr]();
+ setTimeout(()=>{if(SCREEN===scr)showHint(scr)},350);
  if(state.statsNote){const sn=state.statsNote;state.statsNote=false;save();modal(`<h2 class="pix">Новые характеристики</h2><p>Мы поменяли систему прокачки: теперь все характеристики начинаются с 1, а за каждый уровень даётся 6 очков. Крит и уворот теперь растут с каждым вложенным очком.</p><p>${sn==='free'?`Крит и уворот теперь выходят на максимум раньше — примерно при двукратном перевесе над средним бойцом твоего уровня. Если хочешь перераспределить очки, <b>сброс характеристик сейчас бесплатный</b> (один раз, кнопка в «Бойце»).`:sn==='bonus'?`Тебе доначислены очки за прошлые уровни. Свободных очков сейчас: <b>${state.points}</b>, раздай их в «Бойце».`:`Твои характеристики сброшены <b>бесплатно</b>: раздай ${state.points} очков заново в «Бойце».`}</p><div class="row"><button data-act="go" data-arg="fighter">К бойцу</button><button class="ghost" data-act="close">Позже</button></div>`);}
 }
 function bonusText(b){return Object.entries(b).sort((a,c)=>(a[0]==='hp')-(c[0]==='hp')).map(([k,v])=>`${k==='armor'?'Броня':k==='hp'?'Здоровье':STAT_NAMES[k]} ${v>0?'+':''}${v}`).join(', ');}
@@ -4324,8 +4424,8 @@ function scrRoom(){
  if(state.bruises)tips.push(`<div class="note">🩹 На лице синяки. Пройдут сами со временем или сразу в травмпункте («Город» → «Стоматолог»).</div>`);
  if(state.job)tips.push(`<div class="note">${Date.now()>=state.job.end?'Смена закончена, забери деньги в «Работе»!':'Сейчас на смене: '+esc(JOBS.find(j=>j.id===state.job.id).name)}</div>`);
  const set=activeSet(state.equip);
- main.innerHTML=`<div class="grid2"><div class="card"><canvas id="roomc" width="800" height="400" class="pixc"></canvas></div>
- <div class="card"><h2 class="pix">Хата</h2><div class="row">${tvLinks()}</div>
+ main.innerHTML=`<div class="grid2"><div class="card"><canvas id="roomc" width="800" height="400" class="pixc"></canvas><button class="homeTV" data-act="tvOpen">📺 ${clubText('Повторы боёв','Replays')}</button></div>
+ <div class="card"><h2 class="pix">Хата</h2><div class="row">${homeLinks()}</div>
  <p><b>${esc(state.name)}</b>, ${RACES[state.look.race].name.toLowerCase()}, ${state.lvl} уровень.</p>
  <p>Побед: <b>${state.wins}</b> · Поражений: <b>${state.losses}</b></p>
  <p>Обстановка (${activeFurn(state.furniture).length}/9): ${state.furniture.length?activeFurn(state.furniture).map(f=>`<span>${f.name||FURN[f].name}</span>`).join(', '):'<span class="muted">голые стены. Спишь на бетоне. Загляни в «Всё для хаты».</span>'}</p>
@@ -4414,6 +4514,11 @@ function superListHtml(){return `   ${(()=>{const pc=playerChar();const cur=supe
    <p class="muted"><small>Выбери один суперудар: он срабатывает, когда накопится его мана. Дешёвые можно провести несколько раз за бой, дорогие бьют сильнее, но могут не успеть накопиться. Есть суперудары под вид оружия. От суперудара можно увернуться — мана сгорит.</small></p>
 `;}
 function fTabs(){return `<div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:10px">${[['main','🥊','Боец'],['inv','🎒','Рюкзак'],['supers','💥','Суперудары'],['trophies','🏆','Трофеи'],['phrases','💬','Фразы']].map(([k,ic,n])=>`<button class="mini ${FVIEW===k?'':'ghost'}" data-act="ftab" data-arg="${k}">${ic} <span>${n}</span></button>`).join('')}</div>`;}
+function gymNote(){
+ if(state.lvl>=MAX_LVL)return '<div class="note">'+clubText('Максимальный уровень','Max level')+'</div>';
+ const left=Math.max(0,XP_TABLE[state.lvl]-state.xp);
+ return '<div class="note gymNote"><span>'+clubText('До новых очков: ','Next stat points in ')+left+clubText(' опыта',' XP')+'</span>'+(!state.job?cb('fightsGo',clubText('За опытом →','Earn XP →'),offl()?'classic':'districts'):clubText('Идёт смена','On shift'))+'</div>'
+}
 function scrFighter(){
  if(FVIEW==='inv'){scrInv();main.insertAdjacentHTML('afterbegin',fTabs());return;}
  if(FVIEW==='trophies'){main.innerHTML=fTabs()+trophiesHtml();
@@ -4434,7 +4539,7 @@ function scrFighter(){
  main.innerHTML=fTabs()+`<div class="grid2">
  <div>
   <div class="card"><h2 class="pix">Характеристики</h2>
-   ${state.points>0?`<div class="note">Свободных очков: <b>${free}</b>${ps?` <small class="muted">(размечено ${ps})</small>`:''}. Жми «+», потом «Сохранить».</div>`:''}
+   ${state.points>0?`<div class="note">Свободных очков: <b>${free}</b>${ps?` <small class="muted">(размечено ${ps})</small>`:''}. Жми «+», потом «Сохранить».</div>`:gymNote()}
    <div class="stats">${STAT_KEYS.map(k=>{const pk=PEND[k]||0,b=state.stats[k]+pk;return `<div class="srow"><span>${STAT_NAMES[k]} <small class="muted">(${STAT_DESC[k]})</small></span>${c[k]!==b?`<small class="muted">база ${b}</small>`:''}${pk?`<small class="up">+${pk}</small>`:''}<b>${c[k]}</b>
     ${state.points>0?`<span class="pbtns">${pk>1?`<button class="plus minus plus10" data-act="stat" data-arg="${k}:-10">−${Math.min(10,pk)}</button>`:''}<button class="plus minus" data-act="stat" data-arg="${k}:-1" ${pk?'':'disabled'}>−</button><button class="plus" data-act="stat" data-arg="${k}:1" ${free?'':'disabled'}>+</button>${free>1?`<button class="plus plus10" data-act="stat" data-arg="${k}:10">+${Math.min(10,free)}</button>`:''}</span>`:''}</div>`;}).join('')}</div>
    ${ps?`<div class="row savebar" style="margin-top:10px"><button id="statSave" data-act="statSave">💾 Сохранить (${ps})</button><button class="ghost" data-act="statUndo">Отменить</button><small class="muted">Пока не сохранено — в бою не учитывается. После сохранения убрать очки можно только сбросом.</small></div>`:''}
@@ -4468,11 +4573,12 @@ let ARENA=null;
 function genArena(){const L=state.lvl;ARENA=[clamp(L-1,1,MAX_LVL),L,clamp(L+1,1,MAX_LVL)].map(l=>{const b=genBot(l,{pro:1});b.chance=winChance(b);return b;});}
 function chanceHtml(p){const pc=Math.round(p*100);const cls=p>=.7?'c-easy':p>=.4?'c-even':'c-hard';const lb=p>=.7?'Лёгкий':p>=.4?'Равный':'Опасный';return `<span class="chance ${cls}">${lb} · шанс ~${pc}%</span>`;}
 // ===== «Квартал» (14.12.2026): здания = разделы
-const BLDS=[['home','🏠','Дом','room'],['clinic','🏥','Поликлиника','city:dentist'],['barber','💈','Парикмахерская','city:barber'],['clothes','👕','Вещевой рынок','city:clothes'],['arena','🏋️','Качалка','fights'],['weapons','🔪','Оружейка','city:weapons'],['furniture','🛋️','Мебельный','city:furniture'],['shop','💎','Ларёк','city:shop'],['work','🔧','Биржа труда','work']];
-function bldBadge(k){if(k==='clinic'&&state.teeth<26)return '!';if(k==='work'&&state.job&&Date.now()>=state.job.end)return '✓';if(k==='work'&&state.job)return '⏳';if(k==='home'&&state.points>0)return '';return '';}
+const BLDS=[['home','🏠','Дом','room'],['clinic','🏥','Поликлиника','city:dentist'],['barber','💈','Парикмахерская','city:barber'],['clothes','👕','Вещевой рынок','city:clothes'],['arena','🏋️','Качалка','fighter'],['weapons','🔪','Оружейка','city:weapons'],['furniture','🛋️','Мебельный','city:furniture'],['shop','💎','Ларёк','city:shop'],['work','🔧','Биржа труда','work'],['gangs','🛡️','Банды','gangs']];
+function bldBadge(k){if(k==='arena'&&state.points)return state.points;if(k==='clinic'&&state.teeth<26)return '!';if(k==='work'&&state.job&&Date.now()>=state.job.end)return '✓';if(k==='work'&&state.job)return '⏳';if(k==='home'&&state.points>0)return '';return '';}
 function bldList(){return BLDS.filter(b=>b[0]!=='shop'||shopAvailable());}
-function bldGo(k){const b=BLDS.find(x=>x[0]===k);if(!b)return;const [scr,tab]=b[3].split(':');if(tab)CITY_TAB=tab;go(scr);}
+function bldGo(k){if(k==='gangs')return ACTS.social(1);const b=BLDS.find(x=>x[0]===k);if(!b)return;const [scr,tab]=b[3].split(':');if(tab)CITY_TAB=tab;if(k==='arena')phoneSections.stats=0;go(scr);}
 const CAMP_GEO={"labels":{"home":[168.6,41.6],"clinic":[523.5,196.1],"arena":[833.6,175.7],"furniture":[1105.8,216.0],"work":[1409.5,133.4],"barber":[107.9,381.4],"weapons":[1031.3,399.4],"shop":[1294.3,429.4],"clothes":[469.4,391.3]},"boxes":{"home":[24,12,457,362],"clinic":[430,156,657,362],"arena":[712,130,954,362],"furniture":[970,174,1198,362],"work":[1156,85,1536,362],"barber":[44,335,284,498],"weapons":[906,338,1128,506],"shop":[1191,399,1336,511],"clothes":[310,354,649,493]},"wins":[[132,277,163,297,0],[108,222,140,244,1],[81,162,116,186,1],[53,98,89,124,0],[187,277,217,297,0],[164,222,196,244,0],[140,162,174,186,0],[114,98,149,124,1],[242,277,271,297,0],[221,222,252,244,0],[199,162,232,186,1],[175,98,209,124,0],[296,277,325,297,1],[278,222,308,244,1],[258,162,290,186,0],[237,98,270,124,0],[351,277,379,297,1],[335,222,364,244,0],[317,162,348,186,0],[298,98,330,124,0],[456,282,482,302,0],[446,238,473,260,1],[503,282,529,302,1],[495,238,521,260,1],[550,282,576,302,1],[543,238,569,260,0],[598,282,622,302,1],[592,238,617,260,0],[728,277,751,298,0],[725,224,749,246,0],[774,277,796,298,1],[773,224,796,246,1],[820,277,842,298,0],[821,224,844,246,0],[867,277,888,298,1],[869,224,891,246,0],[913,277,933,298,1],[917,224,938,246,0],[1014,270,1032,290,0],[1061,270,1079,290,1],[1109,270,1126,290,1],[1156,270,1173,290,0],[1245,280,1260,300,0],[1259,232,1275,254,1],[1274,181,1290,204,0],[1295,280,1310,300,0],[1311,232,1326,254,0],[1328,181,1343,204,1],[1346,280,1360,300,1],[1363,232,1377,254,1],[1382,181,1396,204,1],[1396,280,1410,300,0],[1415,232,1429,254,1],[1435,181,1449,204,0],[1446,280,1459,300,1],[1467,232,1480,254,0],[1489,181,1502,204,0],[74,419,111,441,1],[149,419,185,441,1]],"neon":{"cross":[563,243,597,269],"gym":[765,274,897,298],"gymdoor":[801,317,859,364],"gun":[959,469,1073,508]},"walk":[{"a":[-335.3,542.5],"b":[1935.3,542.5],"ppm":17.8},{"a":[-357.9,560.7],"b":[1957.9,560.7],"ppm":17.8},{"a":[107.1,383.1],"b":[1533.7,383.1],"ppm":16.6}],"lanes":[{"a":[-423.7,613.8],"b":[2023.7,613.8],"ppm":18.1},{"a":[-494.6,670.9],"b":[2094.6,670.9],"ppm":18.2}],"hero":[830.2,374.6],"lamps":[[-168.7,458.5],[230.2,458.5],[629.0,458.5],[1027.9,458.5],[1426.8,458.5],[1825.7,458.5]]};
+CAMP_GEO.labels.gangs=[724,394];CAMP_GEO.boxes.gangs=[656,386,800,498];
 const CAMP_HOT={arena:1};
 function scrCampGrid(){
  main.classList.remove('campm');document.body.classList.remove('oncamp');
@@ -4516,6 +4622,26 @@ function campFly(k){const sc=$('#cscn');const b=CAMP_GEO.boxes[k];
  sc.style.transformOrigin=`${((b[0]+b[2])/2/16).toFixed(2)}% ${((b[1]+b[3])/2/9).toFixed(2)}%`;
  sc.classList.add('fly');sc.style.transform='scale(2.2)';setTimeout(()=>{if(SCREEN==='camp')bldGo(k);},300);}
 // жизнь квартала: прохожие, машины, снег, мигающие вывески, окна
+function drawGangGarage(g){
+ g.save();g.translate(656,386);
+ const box=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+ const poly=(c,...p)=>{g.beginPath();p.forEach(([x,y])=>g.lineTo(x,y));g.closePath();g.fillStyle=c;g.fill()};
+ poly('#190e2288',[0,111],[28,90],[168,90],[149,124],[12,122]);
+ poly('#35223a',[133,33],[147,4],[147,83],[133,112]);
+ box(2,32,132,80,'#593750');
+ poly('#302943',[-3,34],[13,0],[151,0],[137,34]);
+ for(let x=10;x<135;x+=13)poly('#453751',[x,33],[x+15,1],[x+17,1],[x+2,33]);
+ box(-2,33,140,7,'#221932');box(11,50,75,62,'#191928');
+ for(let y=53;y<108;y+=7)box(14,y,69,5,'#38354d');
+ box(94,50,32,62,'#151623');box(97,54,26,54,'#243745');
+ box(99,57,22,14,'#ffcd84');box(109,57,2,14,'#654344');
+ box(99,86,5,3,'#eeaf5a');
+ g.shadowColor='#33dfff';g.shadowBlur=12;box(9,39,117,3,'#80faff');
+ poly('#61eaff',[31,66],[48,59],[65,66],[62,84],[48,97],[34,84]);
+ poly('#202138',[35,68],[48,63],[61,68],[58,82],[48,92],[38,82]);
+ box(41,71,14,4,'#85faff');box(41,75,4,10,'#85faff');
+ g.restore();
+}
 function campLife(me){
  const cv=$('#clife');if(!cv)return;const G=CAMP_GEO;
  // слой жизни не крупнее, чем нужно экрану (память телефона)
@@ -4541,6 +4667,7 @@ function campLife(me){
    g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(p.x,y+1,9*s,2.6*s,0,0,7);g.fill();
    drawFighter(g,p.ch,p.x-2*s,y,p.dir,p.stop>0?'idle':(Math.floor((t+p.ph)*4)%2?'step':'idle'),{s,t:t+p.ph*5});};
   for(const p of peds)if(p.p===yard)drawPed(p);
+  drawGangGarage(g);
   const hx=G.hero[0],hy=G.hero[1]+30;g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.ellipse(hx,hy+1,14,4,0,0,7);g.fill();
   drawFighter(g,me,hx-3,hy,1,'idle',{s:1.6,t});
   if(FG.camp_fgY)g.drawImage(FG.camp_fgY,0,0,1600,900);
@@ -4579,8 +4706,8 @@ function drawCampCar(g,c,x,y,t){const d=c.dir,L=76,H=13,R=17;const x0=x-L/2;
 let ARENA_MODE='classic';
 const fightsBackBtn=()=>`<button class="ghost mini" data-act="go" data-arg="fights">← <span>Все бои</span></button>`;
 const campBackBtn=()=>`<button class="ghost mini" data-act="go" data-arg="camp">← <span>В квартал</span></button>`;
-function fTile(mode,ic,name,txt,foot,o={}){return `<div class="atile${o.locked?' locked':''}" data-act="fightsGo" data-arg="${mode}"><canvas width="240" height="320" data-ft="${mode}"></canvas>
-  ${o.locked?'<span class="at-lock">🔒 <span>Скоро</span></span>':''}${o.badge?`<span class="at-bdg">${o.badge}</span>`:''}<div class="at-txt"><h3 class="pix">${ic} <span>${name}</span></h3><p>${txt}</p><div class="at-foot">${foot}</div></div></div>`;}
+function fTile(mode,ic,name,txt,foot,o={}){return `<button type="button" class="atile${o.locked?' locked':''}" data-act="fightsGo" data-arg="${mode}"><canvas width="240" height="320" data-ft="${mode}"></canvas>
+  ${o.locked?'<span class="at-lock">🔒 <span>Скоро</span></span>':''}${o.badge?`<span class="at-bdg">${o.badge}</span>`:''}<div class="at-txt"><h3 class="pix">${ic} <span>${name}</span></h3><p>${txt}</p><div class="at-foot">${foot}</div></div></button>`;}
 function fightLog(){
  const names={arena:'Арена',shadow:'Арена теней',district:'Районы',tour:'Турнир'};
  const saved=films();
@@ -4592,24 +4719,44 @@ function fightLog(){
  modal(`<h2 class="pix">История боёв</h2>${rows||'<p class="muted">Здесь появятся результаты новых боёв</p>'}<div><button data-act="close">Закрыть</button></div>`);
  $('#mbox').scrollTop=0;
 }
+function updateGangTile(tile,member){
+ if(!tile?.isConnected)return;
+ tile.dataset.checked='yes';tile.classList.toggle('gangLocked',!member);
+ tile.querySelector('.at-foot').textContent=member?clubText('Война районов','Turf war'):clubText('🔒 Вступи в банду','🔒 Join a gang');
+}
+function checkGangTile(){
+ const tile=main.querySelector('[data-arg=gangWar]');
+ if(!tile)return;
+ if(state.tut<99){updateGangTile(tile,false);return}
+ clubRequest('view').then(d=>{if(!tile.dataset.checked)updateGangTile(tile,!!d.team)}).catch(e=>{
+  if(tile.dataset.checked)return;
+  if(e.message==='profile')return updateGangTile(tile,false);
+  if(tile.isConnected)tile.querySelector('.at-foot').textContent=clubText('Проверить доступ','Check access')
+ });
+}
+function gangLocked(){
+ clubPage(clubText('🔒 Бои банд','🔒 Gang fights'),'<p>'+clubText('Сначала вступи в банду или создай свою в здании «Банды» в городе.','Join or create a gang at the Gangs garage in town.')+'</p>'+cb('social',clubText('Открыть «Банды»','Open Gangs'),1))
+}
 function scrFights(){
  if(state.job){main.innerHTML=workingBlock();return;}
  const open=DISTRICTS.filter(d=>!d.locked),beaten=open.filter(d=>(state.dist[d.id]||0)>=5).length,loot=(state.lootPend||[]).length,tro=Object.keys(state.trophies||{}).length;
  const cur=open.find(d=>distOpen(d)&&(state.dist[d.id]||0)<5)||open[0];
- const T=state.tour;const tourFoot=T?'<span>Идёт турнир — заходи!</span>':state.lvl<TOUR_LVL?`<span>С</span> ${TOUR_LVL} <span>уровня</span>`:'<span>Можно записаться</span>';
- main.innerHTML=`${gearLagNote()}<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><h2 style="margin:0" class="pix">⚔️ <span>Бои</span></h2><div class="row">${cb('clubHub',clubText('Во дворе','Block'))}<button class="mini ghost" data-act="fightLog">История боёв</button></div></div><p class="muted fsub">Куда идём драться?</p>
- <div class="ahub fhub">${fTile('districts','🏚️','Районы','Главы районов, их комплекты и трофеи. Сюжет и первые бои.',`🏆 <span>Трофеи:</span> ${tro}/16 · <span>Районы:</span> ${beaten}/${open.length}`,{badge:loot?'🎁 '+loot:''})}
+ const T=state.tour;const tourFoot=T?'<span>Идёт турнир — заходи!</span>':state.lvl<TOUR_LVL?`<span>С</span> ${TOUR_LVL} <span>уровня</span>`:clubText('Запись открыта','Open for entry');
+ main.innerHTML=`${gearLagNote()}<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><h2 style="margin:0" class="pix">⚔️ <span>Бои</span></h2><div class="row">${cb('go','👊 '+clubText('Бароны банд','Gang Barons'),'barons')+cb('rivalList','⚔ '+clubText('Враги','Rivals'))}<button class="mini ghost" data-act="fightLog">История боёв</button></div></div><p class="muted fsub">Куда идём драться?</p>
+ <div class="ahub fhub fightDeck">${fTile('districts','🏚️','Районы','Главы районов, их комплекты и трофеи. Сюжет и первые бои.',`🏆 <span>Трофеи:</span> ${tro}/16 · <span>Районы:</span> ${beaten}/${open.length}`,{badge:loot?'🎁 '+loot:''})}
  ${fTile('arenas','⚔️','Арена','Классическая, Арена теней и Онлайн-арена — выбирай, где драться.',topOn()?`🥊 <span>Побед:</span> ${state.wins||0} · ${arLabel(state.arPts|0,SHADOWS&&SHADOWS.rank)}`:`🥊 <span>Побед:</span> ${state.wins||0}`)}
  ${fTile('tour','🏆','Турнир','Сетка на выбывание: несколько боёв подряд, большой приз победителю.',tourFoot,{badge:T?'!':''})}
+ ${fTile('challenges','🔥',clubText('Испытания','Challenges'),clubText('Бой дня, серия, события и чемпионат.','Daily challenge, streak, events and weekly cup.'),clubText('Серия · бой дня','Streak · daily'))}
+ ${fTile('gangWar','🛡️',clubText('Бои банд','Gang fights'),clubText('Дерись за район в составе своей банды.','Fight for your gang in the turf war.'),clubText('Проверяем…','Checking…'))}
 </div></div>`;
- fTilesDraw();
+ fTilesDraw();checkGangTile();
 }
 function fTilesDraw(){
  const open=DISTRICTS.filter(d=>!d.locked),cur=open.find(d=>distOpen(d)&&(state.dist[d.id]||0)<5)||open[0];
  const me=playerChar();if(!ARENA)genArena();
  const fig=(ch,x,f,tint)=>{const o=document.createElement('canvas');o.width=240;o.height=320;const q=o.getContext('2d');q.imageSmoothingEnabled=false;
   drawFighter(q,ch,x,222,f,'guard',{s:3,t:0});if(tint){q.globalCompositeOperation='source-atop';q.fillStyle=tint;q.fillRect(0,0,240,320);}return o;};
- const BG={districts:[cur&&cur.bg||'yard',280],arenas:['arena',120],classic:['arena',120],shadows:['arena',280],tour:['arena',440],online:['arena',440]};
+ const BG={gangWar:['yard',260],challenges:['yard',440],districts:[cur&&cur.bg||'yard',280],arenas:['arena',120],classic:['arena',120],shadows:['arena',280],tour:['arena',440],online:['arena',440]};
  const boss=cur&&cur.foes.find(x=>x.boss);
  document.querySelectorAll('canvas[data-ft]').forEach(cv=>{const g=hdCv(cv);const m=cv.dataset.ft;
   if(m==='online')g.filter='grayscale(1) brightness(.55)';
@@ -4618,6 +4765,10 @@ function fTilesDraw(){
    if(m==='districts'&&boss){const b=genBot(boss.lvl||state.lvl,{});if(boss.look)b.look=Object.assign({},b.look,boss.look);g.drawImage(fig(me,70,1),0,0);g.drawImage(fig(b,170,-1),0,0);}
    else if(m==='classic'||m==='arenas'){g.drawImage(fig(me,70,1),0,0);g.drawImage(fig(ARENA[1],170,-1),0,0);}
    else if(m==='shadows'){g.drawImage(fig(me,70,1),0,0);g.globalAlpha=.85;g.drawImage(fig(me,170,-1,'rgba(70,30,120,.82)'),0,0);g.globalAlpha=1;}
+   else if(m==='challenges'){
+    g.fillStyle='#80221766';g.fillRect(0,0,240,320);
+    g.drawImage(fig(me,120,1),-36,-38,312,416);
+   }
    else if(m==='tour'){g.drawImage(fig(ARENA[0],60,1),0,0);g.drawImage(fig(me,120,1),0,0);g.drawImage(fig(ARENA[2]||ARENA[0],185,-1),0,0);}
    else{g.drawImage(fig(me,70,1),0,0);g.drawImage(fig(ARENA[2]||ARENA[0],170,-1),0,0);}
   }catch(e){}
@@ -4632,7 +4783,7 @@ function scrArenas(){
  fTilesDraw();
 }
 function fightsGo(m){
- if(m==='arenas')return go('arenas');
+ if(m==='gangWar')return ACTS.social(2);if(m==='challenges')return go('challenges');if(m==='arenas')return go('arenas');
  if(m==='online'){toast('Онлайн-арена появится в одном из ближайших обновлений');return;}
  if(AN.on)closeModal();if(m!=='classic'&&offl()&&state.tut>=99){noNet();return;}
  if(m==='districts'){DIST_SEL=null;return go('districts');}
@@ -5019,7 +5170,7 @@ function startFight(opp,opts){
  renderTop();fitFight();nextFrame();runFight(opts);
 }
 function setupView(pc,opp,B,cv,ctx,scene,sp){
- const mkV=(ch,f,x,facing)=>({ch,f,x,baseX:x,y:GROUND,facing,pose:'guard',flash:0,hp:f.maxHp,hpShow:f.maxHp,mana:0,teeth:f.teeth,wtype:ch.equip&&ch.equip.weapon?ITEMS[ch.equip.weapon].look.type:'fists',bubble:null,stars:0,aura:0,fall:0});
+ const mkV=(ch,f,x,facing)=>({ch,f,x,baseX:x,y:GROUND,facing,pose:'guard',flash:0,shownDamage:0,hp:f.hp,hpShow:f.hp,mana:0,teeth:f.teeth,wtype:ch.equip&&ch.equip.weapon?ITEMS[ch.equip.weapon].look.type:'fists',bubble:null,stars:0,aura:0,fall:0});
  F={B,cv,ctx,bg:getBg(scene||'arena'),speed:sp,timers:[],parts:[],texts:[],decals:[],shake:0,banner:null,t:0,top:0,log:[],last:performance.now(),alive:true,dark:0,flashScr:0,flashCol:'255,255,255',rings:[],lines:[],slowT:0,crowd:0,
   fs:[mkV(pc,B.f[0],250,1),mkV(opp,B.f[1],550,-1)],shots:[]};
 
@@ -5081,7 +5232,13 @@ function drawHud(c){
   const my=y+h+6;c.fillStyle='#000';c.fillRect(x-3,my-2,w+6,10);c.fillStyle='#10203a';c.fillRect(x,my,w,6);
   const mm=V.f.manaMax||100,cost=V.f.sup?V.f.sup.cost:mm;const mw=Math.round(w*Math.min(1,V.mana/mm));c.fillStyle=V.mana>=cost?'#ffcc33':'#4a8ad8';if(i===0)c.fillRect(x,my,mw,6);else c.fillRect(x+w-mw,my,mw,6);if(cost<mm){const tx=Math.round(w*cost/mm);c.fillStyle='#ffcc33';c.fillRect(i===0?x+tx-1:x+w-tx-1,my-2,2,10);}
   c.font='16px "Press Start 2P", monospace';c.textAlign=i===0?'left':'right';c.fillStyle='#000';const nm=`${tr(V.ch.name)}  [${V.ch.lvl}]`;c.fillText(nm,(i===0?x:x+w)+1,y-8+1);c.fillStyle='#fff';c.fillText(nm,i===0?x:x+w,y-8);
-  c.textAlign='center';c.font='15px "Press Start 2P", monospace';c.fillStyle='#000';c.fillText(`${Math.max(0,Math.round(V.hpShow))}/${V.f.maxHp}`,x+w/2,y+20);
+  c.textAlign='center';c.font='15px "Press Start 2P", monospace';c.fillStyle='#000';
+  const hpText=Math.max(0,Math.round(V.hpShow))+'/'+V.f.maxHp;
+  if(V.ch.baron){
+   c.font='bold 18px Rubik,sans-serif';c.fillStyle='#fff';c.strokeStyle='#100912';c.lineWidth=3;
+   const line=hpText+'   ·   '+clubText('Урон ','Damage ')+V.shownDamage;
+   c.strokeText(line,x+w/2,y+18,w-8);c.fillText(line,x+w/2,y+18,w-8);
+  }else c.fillText(hpText,x+w/2,y+20);
  }
 }
 function wrapText(c,txt,maxW){const words=String(txt).split(' ');const lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(c.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;}if(cur)lines.push(cur);return lines.slice(0,4);}
@@ -5109,8 +5266,9 @@ async function runFight(opts){
 }
 async function playEvent(ev){
  if(ev.t==='attack')return playAttack(ev);
+ if(ev.t==='timeUp'){addLog(clubText('Время вышло','Time is up'));return}
  const V=F.fs[ev.who];
- if(ev.t==='bleed'){V.hp=ev.hp;V.flash=.08;blood(V,3,-V.facing);addText(V.x,V.y-190,'-'+ev.dmg,'#ff5050',13);addLog(`${nm(V)} истекает кровью: −${ev.dmg}`,'eff');await wait(380);}
+ if(ev.t==='bleed'){V.hp=ev.hp;V.shownDamage+=ev.dmg;V.flash=.08;blood(V,3,-V.facing);addText(V.x,V.y-190,'-'+ev.dmg,'#ff5050',13);addLog(`${nm(V)} истекает кровью: −${ev.dmg}`,'eff');await wait(380);}
  else if(ev.t==='reload'){V.pose='reload';if(ev.mana!=null)V.mana=ev.mana;sfx('reload');addText(V.x,V.y-205,ev.done?'ЗАРЯЖЕНО!':'ПЕРЕЗАРЯДКА','#9adfff',11);
   addLog(`${nm(V)} ${ev.done?'перезаряжает оружие':'перезаряжается'} и пропускает удар.`,'eff');await wait(520);V.pose='guard';}
  else if(ev.t==='selfhurt'){V.hp=ev.hp;addText(V.x,V.y-200,'-'+ev.amt,'#ff9a5a',12);addLog(`${nm(V)} не жалеет себя: −${ev.amt}`,'eff');await wait(160);}
@@ -5192,7 +5350,7 @@ async function playAttack(ev){
    if(ev.sup&&ev.hits.length===1){addText(D.x,D.y-190,'УВЕРНУЛСЯ!','#8fd0ff',15);addLog(`${nm(D)} уворачивается от супер-удара «${esc(ev.sup)}»! Мана потрачена впустую.`,'miss');}
    else{addText(D.x,D.y-190,'МИМО!','#8fd0ff',14);addLog(`${nm(A)} промахивается, ${nm(D)} уворачивается.`,'miss');}const d0=D.x;await anim(140,p=>D.x=d0+dir*30*ease(p));}
   else{
-   D.flash=.12;D.pose='hurt';D.hp=h.hp;sfx(ev.ranged?'punch':(HIT_SND[A.wtype]||'punch'));if(h.crit)sfx('crit');
+   D.flash=.12;D.pose='hurt';D.hp=h.hp;D.shownDamage+=h.dmg;sfx(ev.ranged?'punch':(HIT_SND[A.wtype]||'punch'));if(h.crit)sfx('crit');
    F.shake=ev.sup?14:h.crit?10:4;blood(D,h.crit?14:ev.sup?12:6,dir);
    addText(D.x+ri(-20,20),D.y-180,'-'+h.dmg,h.crit?'#ff4040':'#ffffff',h.crit?20:15);
    if(h.crit)addText(D.x,D.y-212,'КРИТ!','#ff6a1a',14);
@@ -5208,13 +5366,13 @@ async function playAttack(ev){
    if(h.broke){A.wtype='rose';setTimeout(()=>sfx('glass'),60);for(let k=0;k<8;k++)F.parts.push({x:A.x+dir*50,y:A.y-130,vx:rnd(-150,150),vy:rnd(-300,-100),c:'#7ad89a',sz:4,gy:GROUND+rnd(-10,20)});addText(A.x,A.y-235,'РОЗОЧКА!','#7ad89a',12);addLog(`Бутылка разбилась! У ${nm(A)} теперь розочка.`,'eff');}
    const d0=D.x;await anim(120,p=>D.x=d0+dir*16*p);
   }
-  await wait(ev.ranged?110:150);if(D.hp>0)D.pose='guard';A.pose=ev.ranged?'aim':'guard';
+  await wait(ev.ranged?110:150);if(D.hp>0||D.ch.baron)D.pose='guard';A.pose=ev.ranged?'aim':'guard';
  }
  A.spin=false;if(ev.mana!=null)A.mana=ev.mana;
  if(ev.sup)anim(300,p=>F.dark=1-p).then(()=>{if(F)F.dark=0;});
  const ax=A.x,dx=D.x;A.pose='step';
- await anim(200,p=>{A.x=ax+(A.baseX-ax)*ease(p);if(D.hp>0)D.x=dx+(D.baseX-dx)*ease(p);});
- A.pose='guard';if(D.hp>0)D.pose='guard';D.dy=0;
+ await anim(200,p=>{A.x=ax+(A.baseX-ax)*ease(p);if(D.hp>0||D.ch.baron)D.x=dx+(D.baseX-dx)*ease(p);});
+ A.pose='guard';if(D.hp>0||D.ch.baron)D.pose='guard';D.dy=0;
 }
 function endFight(){if(F){F.alive=false;F=null;}$('#nav').classList.remove('locked');}
 
@@ -5532,9 +5690,10 @@ const HINTS={
   ['Здесь же фразы бойца и сброс характеристик, если захочешь перекачаться.','Fighter phrases and the stat reset are here too.']]}),
  fights:()=>({t:['⚔️ Бои','⚔️ Fights'],b:[
   ['Все бои в одном месте: «Районы» (главы районов и трофеи), «Классическая» арена, рейтинговая «Арена теней», «Турнир». «Онлайн-арена» скоро.','All fights in one place: «Districts» (bosses and trophies), the «Classic» arena, the ranked «Shadow arena», the «Tournament». «Online arena» is coming soon.'],
+  ['Вступи в банду в городе, чтобы открыть «Бои банд». Кнопка «Бароны банд» находится сверху. Повторы смотри дома по телевизору.','Join a gang in town to unlock Gang fights. Find Gang Barons at the top. Watch replays on your TV at home.'],
   ['Красный значок на карточке — там что-то ждёт: трофей или идущий турнир.','A red badge on a card means something is waiting: a trophy or a running tournament.']]}),
  camp:()=>({t:['🏙️ Квартал','🏙️ The block'],b:[
-  ['Это твой квартал. Нажимай на здания: Дом, Оружейка, Вещевой рынок, Поликлиника, Биржа труда и другие.','This is your block. Tap the buildings: Home, Armory, Clothing market, Clinic, Job center and more.'],
+  ['В качалке распределяй очки. В здании «Банды» создай свою команду или вступи в чужую. Дома смотри повторы боёв и свои рекорды.','Spend points at the gym. Visit Gangs to start or join a gang. Check your records and watch replays at home.'],
   ['Драться — большая кнопка «⚔️ Бои» внизу. Значок на табличке здания — там что-то ждёт.','To fight — the big «⚔️ Fights» button at the bottom. A badge on a building sign means something is waiting.'],
   ['Карточка твоего бойца — внизу слева: нажми, чтобы прокачаться и переодеться. Сцену можно двигать пальцем.','Your fighter card is at the bottom left: tap it to level up and change gear. You can drag the scene with your finger.']]}),
  arena:()=>({t:['⚔️ Арена','⚔️ Arena'],b:[
@@ -5727,6 +5886,7 @@ function archiveFight(B){
    stats.damage+=h.dmg;stats.hits++;stats.peak=Math.max(stats.peak,h.dmg);if(h.crit)stats.crit++;
   }
  }
+ if(B.f[1].ch.baron)stats.damage=B.f[1].raidDamage;
  const record=state.records||(state.records={});
  if(!F.exhibition){
   record.peak=Math.max(stats.peak,record.peak||0);
@@ -5748,7 +5908,7 @@ function filmMenu(){
  box.innerHTML='<div class="tapeList"><strong>▸ '+clubText('ВИДЕОТЕКА','VIDEO LIBRARY')+'</strong>'+list.map((v,i)=>`<button data-act="film" data-arg="${i}"><span>${esc(v.cast[1].name)}</span><small>${new Date(v.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})} · ${v.win?tr('Победа'):tr('Поражение')}</small></button>`).join('')+(!list.length?'<p>'+clubText('Здесь появятся новые бои с этого устройства','New fights on this device will appear here')+'</p>':'')+'</div>';
 }
 function tvOpen(){
- if(F||$('#tvSet'))return;
+ if(SCREEN!=='room'||F||$('#tvSet'))return;
  closeModal();const cv=$('#roomc'),rect=cv?.getBoundingClientRect();
  const tv=document.createElement('div');tv.id='tvSet';
  tv.innerHTML='<div class="cabinet"><div id="videoGlass"></div><div class="speaker"><i></i><i></i><em></em></div></div>';
@@ -5787,11 +5947,11 @@ function visitCanvas(ch){
  const tick=now=>{if(!cv.isConnected||$('#modal').classList.contains('hidden'))return;
  if(renderDue(cv,now))drawHome(g,ch,now/1000);requestAnimationFrame(tick)};tick(performance.now());
 }
-function tvLinks(){
- return cb('tvOpen','📺 '+clubText('Видеотека','Replays'))+cb('myCard',clubText('Моя карточка','My card'))+cb('wall','🏆 '+clubText('Трофеи','Trophies'))+cb('wallet',clubText('Кошелёк','Wallet'));
+function homeLinks(){
+ return cb('myCard',clubText('Мои рекорды','My records'))+cb('wall','🏆 '+clubText('Трофеи','Trophies'))+cb('wallet',clubText('Кошелёк','Wallet'));
 }
 
-const cashNames=[['Покупка монет','Coin pack'],['Топ','Ranking'],['Арена теней','Shadows'],['Турнир','Tournament'],['Бой','Fight'],['Первая победа','First victory'],['Вход','Login'],['Обучение','Tutorial'],['Достижение','Achievement'],['Задание','Quest'],['Лечение','Treatment'],['Работа','Work'],['Сброс','Reset'],['Продажа','Sale'],['Экипировка','Equipment'],['Хата','Home'],['Внешность','Appearance'],['Стоматолог','Dentist'],['Реклама','Ad'],['Испытание','Challenge']];
+const cashNames=[['Покупка монет','Coin pack'],['Топ','Ranking'],['Арена теней','Shadows'],['Турнир','Tournament'],['Бой','Fight'],['Первая победа','First victory'],['Вход','Login'],['Обучение','Tutorial'],['Достижение','Achievement'],['Задание','Quest'],['Лечение','Treatment'],['Работа','Work'],['Сброс','Reset'],['Продажа','Sale'],['Экипировка','Equipment'],['Хата','Home'],['Внешность','Appearance'],['Стоматолог','Dentist'],['Реклама','Ad'],['Испытание','Challenge'],['Коробки Барона','Baron chests']];
 function cash(delta,k){
  state.coins+=delta;if(!delta)return;
  state.ledger=[[Date.now(),delta,k],...(state.ledger||[]).slice(0,29)];
@@ -5831,31 +5991,40 @@ function rivalList(){
  const list=Object.values(state.feuds||{}).filter(x=>x.l>=2).sort((a,b)=>b.l-a.l);
  clubPage(clubText('Заклятые враги','Nemeses'),'<p>'+clubText('Здесь появятся бойцы районов и тени, которым ты проиграл повторно.','District fighters and shadows who beat you more than once appear here.')+'</p>'+list.map(r=>'<div class="srow"><span>'+esc(r.name)+'</span><b>'+r.w+' : '+r.l+'</b></div>').join(''));
 }
-function clubHub(){
- clubPage(clubText('Во дворе','On the block'),'<p>'+esc(state.name)+' · '+streetName(state.wins)+'</p><div class="clubGrid">'+[
- ['myCard','🥊 '+clubText('Карточка и рекорды','Profile & records')],['rivalList','⚔ '+clubText('Заклятые враги','Nemeses')],['wallet','🪙 '+clubText('Кошелёк','Wallet')],['wall','🏆 '+clubText('Стена трофеев','Trophy wall')],['tvOpen','📺 '+clubText('Видеотека','Replays')],['social','👥 '+clubText('Друзья и банды','Friends & gangs')]].map(a=>cb(...a)).join('')+'</div>'+eventLinks());
-}
-
 function streetEvent(){
  const i=Math.floor(Date.now()/14400000)%3;
  return [[clubText('Разборка у ларька','Corner shop scuffle'),'arena','Витя Сдача'],[clubText('Вызов от авторитета','The kingpin calls'),'arena','Дядя Шура'],[clubText('Дворовый чемпионат','Backyard cup'),'arena','Костя Кубок']][i];
 }
-function eventLinks(){
- const daily=state.challenge===todayStr(),ev=streetEvent();
- return '<h3>'+clubText('Без затрат энергии и потери зубов','No energy or teeth lost')+'</h3><div class="row">'+cb('extraFight',(daily?'🏅 ':'')+clubText('Испытание дня','Daily challenge'),'daily')+cb('extraFight','∞ '+clubText('Бесконечная драка','Endless brawl'),'endless')+cb('extraFight',(state.eventWin===Math.floor(Date.now()/14400000)?'🏅 ':'')+ev[0],'event')+'</div>';
+function dailyRules(){return [clubText('Голые кулаки','Bare fists'),clubText('Без брони','No armour'),clubText('Без суперударов','No specials')]}
+function scrChallenges(){
+ if(state.job){main.innerHTML=workingBlock();return}
+ const t=clubText,ev=streetEvent(),day=todayStr(),beat=state.eventWin===Math.floor(Date.now()/14400000);
+ const cards=[
+ ['daily','🥊',t('Испытание дня','Daily challenge'),(state.challenge===day?'✓ ':'')+dailyRules()[Number(day.replace(/-/g,''))%3]],
+ ['endless','🔥',t('Бесконечная драка','Endless brawl'),t('Лучшая серия · ','Best streak · ')+(state.records?.endless||0)],
+ ['event','⚡',ev[0],(beat?'✓ ':'')+t('Событие · ','Event · ')+ev[2]],
+ [3,'👊',t('Бароны','Barons'),t('Только для банд','Gang members only')],
+ [0,'👥',t('Друзья','Friends'),t('Спарринг с другом','Friendly sparring')],
+ [4,'🏆',t('Чемпионат недели','Weekly cup'),t('Рейтинг серий','Streak rankings')]
+ ];
+ main.innerHTML='<div class="card trials"><header>'+cb('go',t('← Бои','← Fights'),'fights')+'<h2 class="pix">'+t('Испытания','Challenges')+'</h2><small>'+t('Без затрат энергии и потери зубов','No energy or teeth lost')+'</small></header><div class="trialGrid">'+cards.map(([arg,ic,name,sub])=>'<button data-act="'+(typeof arg==='number'?'social':'extraFight')+'" data-arg="'+arg+'"><canvas width="320" height="136"></canvas><i>'+ic+'</i><span><b>'+name+'</b><small>'+sub+'</small></span></button>').join('')+'</div></div>';
+ main.querySelectorAll('.trialGrid canvas').forEach((cv,i)=>{
+  const bg=getBg(i%2?DISTRICTS[i%3].bg:'arena');
+  bgBlit(cv.getContext('2d'),bg,80+i*56,80,320,136,0,0,320,136);
+ });
 }
-
 let clubBusy=false,clubTicket='',clubRevision=0;
 function friendLink(id){return id!==state.uid?cb('friendAsk',clubText('В друзья','Add friend'),id):''}
-async function clubRequest(op,data={}){
+async function clubRequest(op,data={},endpoint='club'){
  const ids=topIds(),ac=new AbortController(),timer=setTimeout(()=>ac.abort(),6500);
  try{
-  const res=await fetch(TOP_URL+'?a=club',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...ids,op,...data}),signal:ac.signal});
+  const res=await fetch(TOP_URL+'?a='+endpoint,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...ids,op,...data}),signal:ac.signal});
+  if(res.status===403)throw Error('profile');
   const d=await res.json();if(!d?.ok)throw Error(d?.err||'offline');return d
  }finally{clearTimeout(timer)}
 }
 function clubError(e){
- return e.message==='limit'?clubText('Сегодня победа уже засчитана','Your win counted today'):
+ return e.message==='full'?clubText('В банде уже 10 человек. Выбери другую.','Gang full (10/10). Choose another gang.'):e.message==='limit'?clubText('Сегодня победа уже засчитана','Your win counted today'):
  e.message==='title'?clubText('Выбери другое название','Choose another name'):
  e.message==='defeated'?clubText('Босс уже побеждён','Boss defeated'):
  e.message==='changed'||e.message==='expired'?clubText('Данные изменились. Обнови список.','Refresh the list.'):
@@ -5863,37 +6032,55 @@ function clubError(e){
 }
 async function socialMenu(op='view',target='',zone=0){
  if(clubBusy||F)return;
+ if(state.job&&['war','friendly'].includes(op)){toast(clubText('Сначала закончи смену','Finish your shift first'));return}
  const title=$('#gangTitle')?.value||'';
+ const enemyName=op==='war'?[...document.querySelectorAll('#mbox [data-act=warStart]')].find(b=>b.dataset.arg===zone+':'+target)?.textContent.replace(/^⚔ /,''):'';
  const rev=++clubRevision;clubBusy=true;
- clubPage(clubText('Во дворе','Block'),'<p id="clubWait">…</p>');
+ clubPage(clubText('Игроки и сезон','Players & season'),'<p id="clubWait">…</p>');
  const marker=$('#clubWait');
  try{
   const d=await clubRequest(op,{target,title,zone});
   if(!marker.isConnected||$('#modal').classList.contains('hidden')||F||rev!==clubRevision)return;
-  if(d.ticket||d.player){
+  if(d.player){
    if(state.job){toast(clubText('Сначала закончи смену','Finish your shift first'));return}
    clubTicket=d.ticket||'';
-   const foe=d.player?rivalChar(d.player):withSeed(7852,()=>genBot(state.lvl,{boss:true,name:clubText('Бетонный Барон','Concrete Baron')}));
-   clubBusy=false;extraFight(op,foe);return
+   const foe=rivalChar(d.player);
+   clubBusy=false;extraFight(op,foe,enemyName);return
   }
   if(!Array.isArray(d.groups))throw Error('offline');
+  updateGangTile(main.querySelector('[data-arg=gangWar]'),!!d.team);
+  if(phoneSections.club===2&&!d.team)return gangLocked();
   const ranks=rows=>rows.map(([name,value],i)=>'<div class="srow"><span>'+(i+1)+'. '+esc(name)+'</span><b>'+value+'</b></div>').join('')||'<span>—</span>';
   const friends=d.friends.map(f=>'<div class="row">'+cb('profileVisit',esc(f.name),f.id)+(f.sent&&f.received?cb('duel',clubText('Спарринг','Spar'),f.id):f.sent?clubText('Заявка отправлена','Pending'):cb('friendAsk',clubText('Принять','Accept'),f.id))+cb('unfriend','✕',f.id)+'</div>').join('');
   const team=d.groups.find(g=>g.id===d.team);
+  const warHelp=d.scored?clubText('Победа за сегодня уже засчитана. Возвращайся завтра.','Win counted. Come back tomorrow.')
+   :d.groups.length<2?clubText('Ждём появления другой банды.','Waiting for a rival gang.')
+   :clubText('Нажми на банду рядом с районом. В зачёт идёт одна победа в день.','Tap a rival gang next to a district. One win counts per day.');
   const zones=DISTRICTS.slice(0,3).map((z,i)=>{
    const sorted=d.groups.filter(g=>g.zones[i]).sort((a,b)=>b.zones[i]-a.zones[i]);
    const lead=sorted[0],leader=lead?sorted.filter(g=>g.zones[i]===lead.zones[i]).map(g=>esc(g.name)).join(' / ')+' · '+lead.zones[i]:'—';
    const enemy=d.groups.filter(g=>g.id!==d.team);
    return '<div class="warLine"><p><b>'+esc(z.name)+'</b> · '+leader+'</p>'+(team&&!d.scored&&enemy.length?'<div class="row">'+enemy.map(g=>cb('warStart','⚔ '+esc(g.name),i+':'+g.id)).join('')+'</div>':'')+'</div>'
   }).join('');
-  clubPage(clubText('Сезон до ','Season ends ')+new Date(d.end).toLocaleDateString(LANG()),
-  '<h3>'+clubText('Друзья','Friends')+'</h3>'+friends+cb('allPlayers',clubText('Найти в топе','Browse top'))+
-  '<h3>'+clubText('Банды','Gangs')+'</h3>'+(team?'<div class="row">'+esc(team.name)+' · '+team.count+' '+cb('leaveGang',team.id===state.uid?clubText('Распустить','Disband'):clubText('Выйти','Leave'))+'</div>':
-  '<div class="row"><input id="gangTitle" maxlength="18" placeholder="'+clubText('Название банды','Gang name')+'">'+cb('createGang',clubText('Создать','Create'))+'</div><div class="row">'+d.groups.map(g=>cb('joinGang','+ '+esc(g.name)+' · '+g.count,g.id)).join('')+'</div>')+
-  '<h3>'+clubText('Война районов','Turf war')+'</h3><small>'+clubText('За день засчитывается одна победа. Лидирует банда с наибольшим числом побед в районе.','One win per day. Most wins take the district.')+'</small>'+zones+
-  '<h3>'+clubText('Бетонный Барон','Concrete Baron')+' · '+d.boss+' / 10 000</h3><progress max="10000" value="'+d.boss+'"></progress><p>'+clubText('Твой вклад','Your damage')+' · '+d.damage+'</p>'+(d.boss?cb('bossStart',clubText('Бить босса','Fight boss')):clubText('Босс побеждён','Boss defeated'))+
-  '<details><summary>'+clubText('Лучшие удары по боссу','Boss damage')+'</summary>'+ranks(d.leaders)+'</details><h3>'+clubText('Чемпионат · лучшая серия','Championship · longest streak')+'</h3>'+ranks(d.runs));phoneSocial();
- }catch(e){if(marker.isConnected)marker.textContent=clubError(e)}finally{clubBusy=false}
+  const section=phoneSections.club||0;
+  const titles=[clubText('Друзья','Friends'),clubText('Банды','Gangs'),clubText('Бои банд','Gang fights'),null,clubText('Чемпионат','Championship')];
+  const sections=[
+  ()=>friends+cb('allPlayers',clubText('Найти в топе','Browse top')),
+  ()=>'<h3>'+ (team?clubText('Моя банда','My gang'):clubText('Создай свою банду или вступи в существующую','Create or join a gang'))+'</h3>'+(team?'<div class="row">'+esc(team.name)+' · '+team.count+'/10 '+cb('go',clubText('👊 Бароны','👊 Barons'),'barons')+cb('seasonTab',clubText('К войне районов →','Turf war →'),2)+' '+cb('leaveGang',team.id===state.uid?clubText('Распустить','Disband'):clubText('Выйти','Leave'))+'</div>':
+  '<div class="row"><input id="gangTitle" maxlength="18" placeholder="'+clubText('Название банды','Gang name')+'">'+cb('createGang',clubText('Создать','Create'))+'</div><div class="row">'+d.groups.map(g=>g.count>=10?'<button class="mini ghost" disabled>'+esc(g.name)+' · '+g.count+'/10 · '+clubText('Мест нет','Full')+'</button>':cb('joinGang',clubText('Вступить · ','Join · ')+esc(g.name)+' · '+g.count+'/10',g.id)).join('')+'</div>')+cb('seasonTab',clubText('👥 Друзья','👥 Friends'),0),
+  ()=>'<h3>'+clubText('Война районов','Turf war')+'</h3><small>'+warHelp+'</small>'+zones,
+  null,
+  ()=>'<h3>'+clubText('Чемпионат · лучшая серия','Championship · longest streak')+'</h3><div class="seasonRanks">'+ranks(d.runs)+'</div>'
+  ];
+  clubPage(titles[section]+(section>=2?' · '+clubText('до ','until ')+new Date(d.end).toLocaleDateString(LANG()):''),sections[section]());
+  $('#mbox .clubBody').classList.add('seasonPanel');
+ }catch(e){
+  if(marker.isConnected){
+   if(e.message==='profile'&&phoneSections.club===2){updateGangTile(main.querySelector('[data-arg=gangWar]'),false);gangLocked()}
+   else if(e.message==='profile')marker.innerHTML=clubText('Открой топ, чтобы обновить профиль. Затем вернись в этот раздел.','Open rankings to sync your profile, then try again.')+' '+cb('allPlayers',clubText('Открыть топ','Open rankings'));
+   else marker.textContent=clubError(e)
+  }
+ }finally{clubBusy=false}
 }
 async function sendScore(ticket,value,won){
  if(!ticket)return;
@@ -5902,27 +6089,29 @@ async function sendScore(ticket,value,won){
 async function runSeries(){
  if(F||clubBusy)return;
  clubTicket='';clubBusy=true;
- const anchor=$('[data-act=extraFight]');
+ const anchor=$('#main [data-arg=endless]');
+ if(anchor){anchor.disabled=true;anchor.querySelector('small').textContent=clubText('Подключение…','Connecting…')}
  try{const d=await clubRequest('run');clubTicket=d.ticket||''}catch{}
  finally{clubBusy=false}
- if(!F&&anchor?.isConnected&&!$('#modal').classList.contains('hidden'))extraFight('endless');
+ if(!F&&anchor?.isConnected&&SCREEN==='challenges'&&$('#modal').classList.contains('hidden'))extraFight('endless');
+ else{clubTicket='';if(anchor?.isConnected&&SCREEN==='challenges')scrChallenges()}
 }
 
 let series=0;
-function extraFight(mode,other=null){
+function extraFight(mode,other=null,enemyName=''){
  if(F||state.job||clubBusy)return;
  if(mode!=='next')series=0;else mode='endless';
  const daily=mode==='daily',ev=streetEvent(),day=Number(todayStr().replace(/-/g,''));
  const rule=daily?day%3:-1;
  const pc=playerChar();pc.equip={...pc.equip};
  const rival=other||withSeed(daily?day:mode==='event'?Math.floor(Date.now()/14400000):day+series+123,()=>botSuper(genBot(state.lvl,mode==='event'?{name:ev[2]}:{})));
- const ruleName=[clubText('Голые кулаки','Bare fists'),clubText('Без брони','No armour'),clubText('Без суперударов','No specials')];
+ const ruleName=dailyRules();
  for(const c of [pc,rival]){
   if(rule===0)c.equip.weapon=null;
   if(rule===1)c.equip={weapon:c.equip.weapon};
   if(rule===2)c.noSuper=true;
  }
- const title=daily?ruleName[rule]:mode==='event'?ev[0]:mode==='endless'?clubText('Серия','Streak')+' · '+(series+1):rival.name;
+ const title=mode==='war'&&enemyName?enemyName:daily?ruleName[rule]:mode==='event'?ev[0]:mode==='endless'?clubText('Серия','Streak')+' · '+(series+1):rival.name;
  startFight(rival,{pc,exhibition:true,bg:mode==='event'?DISTRICTS[Math.floor(Date.now()/14400000)%3].bg:'arena',title:title===rival.name?title:title+' · '+rival.name,onEnd:B=>{
   const won=B.winner===0,r=state.records||(state.records={});
   if(won&&daily)state.challenge=todayStr();
@@ -5931,10 +6120,9 @@ function extraFight(mode,other=null){
   if(mode==='endless')F.seriesTicket=clubTicket;
   let msg=mode==='endless'?clubText('Серия','Streak')+': '+series+' · '+clubText('Рекорд','Record')+': '+(r.endless||0):won&&daily?'🏅 '+clubText('Испытание пройдено','Challenge complete'):title;
   if(mode==='endless'&&!clubTicket)msg+=clubText(' · местный рекорд',' · local only');
-  if(mode==='boss')msg+=' · '+clubText('Урон','Damage')+' '+F.report.stats.damage;
-  if(mode==='boss'||mode==='war'){sendScore(clubTicket,F.report.stats.damage,won);clubTicket=''}
+  if(mode==='war'){sendScore(clubTicket,F.report.stats.damage,won);clubTicket=''}
   save();
-  modal('<h2 class="pix">'+tr(won?'Победа':'Поражение')+'</h2><p>'+esc(msg)+'</p>'+reportBox(F.report)+'<div class="row">'+(mode==='endless'&&won?cb('seriesNext',clubText('Следующий','Next')):'')+cb('extraEnd',clubText('Во двор','Back'))+'</div>');
+  modal('<h2 class="pix">'+tr(won?'Победа':'Поражение')+'</h2><p>'+esc(msg)+'</p>'+reportBox(F.report)+'<div class="row">'+(mode==='endless'&&won?cb('seriesNext',clubText('Следующий','Next')):'')+cb('extraEnd',SCREEN==='challenges'?clubText('К испытаниям','Challenges'):clubText('К боям','Fights'))+'</div>');
  }});
 }
 
@@ -6053,11 +6241,6 @@ function phoneVisit(){
  phoneTabs(box,'visit',[list.slice(1,i+1),[list[i+1],...eq],list.slice(list.indexOf(eq[eq.length-1])+1,-1)],[clubText('Хата','Home'),clubText('Надето','Outfit'),clubText('Обстановка','Furniture')]);
 }
 
-function phoneSocial(){
- const host=$('#mbox .clubBody'),groups=[[],[],[],[],[]];let i=-1;
- for(const e of host.children){if(e.tagName==='H3')i++;if(i>=0)groups[i].push(e)}
- phoneTabs(host,'club',groups,[clubText('Друзья','Friends'),clubText('Банды','Gangs'),clubText('Война','War'),clubText('Босс','Boss'),clubText('Сезон','Season')]);
-}
 function phoneLists(root){
  if(root===main)bagFilter();
  if(!phoneLayout.matches||state.tut<99)return;
@@ -6082,22 +6265,146 @@ function phoneLists(root){
  }else{
   group('.setrow',tiny?3:4);
   group('.clubGrid:has(>div[style*="border-top"])>div',tiny?4:6);
-  group('.clubBody>.srow',tiny?4:6);
+  group('.clubBody>.srow',tiny?4:6);group('.seasonRanks>.srow',tiny?3:5);
   const log=[...root.querySelectorAll('.fightEntry')];
   phonePages(root,log.map(e=>e.nextElementSibling?.tagName==='DETAILS'?[e,e.nextElementSibling]:[e]),tiny?2:3);
  }
 }
 new MutationObserver(()=>phoneLists(main)).observe(main,{childList:true});
 
+// Бароны. Ключи и коробки выдаёт сервер. Повтор запроса использует тот же идентификатор.
+const baronName=i=>clubText(['Простой','Матёрый','Опасный','Лютый','Адский'][i],['Easy','Seasoned','Dangerous','Brutal','Infernal'][i]);
+const baronNumber=n=>Number(n).toLocaleString(LANG());
+function baronId(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')}
+let baronData=null,baronBusy=false;
+function baronFoe(i,bar){
+ const foe=withSeed(7852,()=>botSuper(genBot(state.lvl,{boss:true,name:clubText('Барон','Baron')+' · '+baronName(i)})));
+ foe.look.hair=['short','long','afro','bald','mohawk'][i];
+ foe.look.hairColor=['#5a3017','#d5cedc','#371c49','#dc6934','#ff341b'][i];
+ foe.baron={max:bar.max,hp:bar.hp,tier:i};
+ return foe;
+}
+function baronInfo(){
+ const t=clubText;
+ clubPage(t('Коробки Барона','Baron chests'),'<p>'+t('У банды пять Баронов. У тебя два ключа в сутки на всех пятерых. Можно дважды напасть на одного.','Your gang has five Barons. Spend your two daily keys on one or two of them.')+'</p><p>'+t('Твой урон складывается отдельно по каждому Барону. Достиг цели — получишь одну коробку. Если банда его добьёт — две. Ниже цели награды нет.','Reach the personal target for a Baron to earn a chest, or two if the gang defeats him. Below target there is no reward.')+'</p><p>'+t('При нуле здоровья Барон продолжает драться. За личную цель всё ещё дают две коробки.','A Baron at zero HP keeps fighting. Reach the target to earn two chests.')+'</p><p>'+t('После полуночи по Москве здесь можно забрать коробки за прошлые дни. Неиспользованные ключи сгорают.','Claim rewards here after midnight Moscow time. Unused keys expire.')+'</p>');
+}
+function baronRender(d){
+ const t=clubText,n=baronNumber;
+ if(d.resume!=null&&!d.bosses[d.resume])d.resume=null;
+ baronData=d;
+ const prize=d.pending.flatMap(p=>p.items).reduce((s,r)=>s+r.count,0);
+ const collect=prize||state.baronClaim?cb('baronClaim','🎁 '+t('Забрать','Claim')+(prize?' ×'+prize:'')):'';
+ const header='<header>'+cb('go',t('← Бои','← Fights'),'fights')+'<b>'+t('Бароны','Barons')+(d.gang?' · '+esc(d.name):'')+'</b><strong>🔑 '+d.keys+'/2</strong>'+collect+cb('baronInfo',t('Правила','Rules'))+'</header>';
+ if(!d.gang){
+  main.innerHTML='<section class="card barons">'+header+'<h2>🔒 '+t('Только для банд','Gang members only')+'</h2><p>'+t('Вступи в банду или создай свою в городе.','Join or create a gang in town.')+'</p>'+cb('social',t('Открыть «Банды»','Open Gangs'),1)+'</section>';return
+ }
+ const cards=d.bosses.map((b,i)=>{
+  const enough=b.personal>=b.need,remaining=Math.max(0,b.need-b.personal);
+  const retry=i===d.resume;
+  const locked=(!d.keys&&!retry)||state.job||(d.resume!=null&&!retry);
+  const label=state.job?t('На смене','On shift'):retry?t('Продолжить','Resume'):d.resume!=null?t('Идёт бой','In battle'):!d.keys?t('Нет ключей','No keys'):t('В бой · 1 🔑','Fight · 1 🔑');
+  return `<article style="--rank:${['#62debd','#60bcff','#c995ff','#ffb64c','#ff6561'][i]}">
+   <canvas width="220" height="124"></canvas><b>${baronName(i)}</b>
+   <div class="baronHealth">❤️ ${n(b.hp)}<span> / ${n(b.max)}</span></div><progress max="${b.max}" value="${b.hp}"></progress>
+   <div class="personal">${t('Урон','Damage')} ${n(b.personal)} / ${n(b.need)}</div>
+   <progress max="${b.need}" value="${Math.min(b.personal,b.need)}"></progress>
+   <small>${enough?'✓ 🎁 ×'+(b.hp?1:2):(b.hp?'':'×2 · ')+t('Ещё ','Need ')+n(remaining)}</small>
+   <div class="bprize">🪙 ${b.coins}　⚡ ${b.energy}</div>
+   <button data-act="baronAsk" data-arg="${i}" ${locked?'disabled':''}>${label}</button></article>`;
+ }).join('');
+ main.innerHTML='<section class="card barons">'+header+'<div class="baronGrid">'+cards+'</div><footer>'+t('За победу банды ×2 · Ключи и награды в 00:00 МСК','Gang victory ×2 · Keys and rewards at midnight Moscow time')+'</footer></section>';
+ main.querySelectorAll('.baronGrid canvas').forEach((cv,i)=>{
+  const g=cv.getContext('2d'),foe=baronFoe(i,d.bosses[i]);
+  g.imageSmoothingEnabled=false;bgBlit(g,getBg('arena'),i*100,70,220,124,0,0,220,124);
+  g.fillStyle=['#103c3b99','#102d5a99','#541c6c99','#91451499','#800d1599'][i];g.fillRect(0,0,220,124);
+  drawFighter(g,foe,110,190,-1,'guard',{s:3.6,t:0});
+ });
+}
+function baronError(e){
+ const t=clubText;
+ return ({keys:t('На сегодня ключи закончились','Out of keys today'),team:t('Нужна банда','Join a gang first'),empty:t('Нет новых коробок','No new chests'),expired:t('Сутки закончились или банда изменилась.','Day ended or gang changed.'),profile:t('Сначала обнови профиль в топе.','Open rankings to sync your profile.')})[e.message]||clubError(e);
+}
+async function baronAction(op='view',args={}){
+ if(baronBusy||F)return;
+ const current=state,t=clubText;
+ baronBusy=true;
+ const block=op!=='view';
+ if(block)modal('<h2 class="pix">'+t('Бароны','Barons')+'</h2><p>'+t('Синхронизация…','Syncing…')+'</p>');
+ const anchor=main.firstElementChild;
+ try{
+  const d=await clubRequest(op,args,'barons');
+  if(state!==current)return;
+  if(op==='claim'){
+   const rewards=d.claimed.flatMap(p=>p.items);
+   const total=k=>rewards.reduce((a,b)=>a+b[k],0);
+   if(state.baronClaim===args.request){
+    cash(total('coins'),cashNames.length-1);enAdd(total('energy'),true);delete state.baronClaim;save();refresh()
+   }
+   if(SCREEN==='barons'&&!F){
+    baronRender(d);
+    clubPage(t('Коробки открыты','Chests opened'),rewards.map(r=>'<p>'+baronName(r.tier)+' · 🎁 ×'+r.count+'　🪙 '+r.coins+'　⚡ '+r.energy+'</p>').join(''))
+   }
+   return
+  }
+  if(op==='score'){delete state.baronResult;save()}
+  if(SCREEN!=='barons'||F||!anchor?.isConnected)return;
+  if(op==='start'){
+   const bar=d.bosses[args.tier],foe=baronFoe(args.tier,{...bar,hp:d.hp});
+   startFight(foe,{pc:playerChar(),exhibition:true,bg:'arena',title:foe.name,onEnd:B=>{
+    delete state.baronStart;state.baronResult={ticket:d.ticket,damage:B.f[1].raidDamage};save();endFight();go('barons')
+   }});
+   return
+  }
+  if(block)closeModal();baronRender(d);
+  if(op==='score'){
+   const b=d.bosses[d.tier],left=Math.max(0,b.need-b.personal);
+   clubPage(baronName(d.tier)+' · '+t('Итог атаки','Attack result'),'<p>'+t('Засчитано урона','Damage credited')+' · '+baronNumber(d.dealt)+'</p><p>❤️ '+baronNumber(b.hp)+' / '+baronNumber(b.max)+'</p><p>'+(left?t('До коробки осталось ','Damage needed ')+baronNumber(left):'🎁 ×'+(b.hp?1:2)+t(' · после 00:00 МСК',' · after midnight Moscow time'))+'</p>')
+  }
+ }catch(e){
+  if(state!==current)return;
+  if(['expired','team','defeated','keys','empty','damage'].includes(e.message)){
+   delete state.baronStart;delete state.baronResult;if(op==='claim')delete state.baronClaim;save()
+  }
+  if(SCREEN==='barons'&&!F&&anchor?.isConnected){
+   if(block)closeModal();
+   main.innerHTML='<div class="card"><p>'+baronError(e)+'</p>'+cb('go',t('Обновить','Refresh'),'barons')+' '+cb('go',t('К боям','Fights'),'fights')+(e.message==='profile'?cb('go',t('Топ','Rankings'),'top'):'')+'</div>'
+  }
+ }finally{baronBusy=false}
+}
+function scrBarons(){
+ baronData=null;main.innerHTML='<div class="card">🥊 '+clubText('Бароны','Barons')+'…</div>';
+ if(baronBusy){const anchor=main.firstElementChild;setTimeout(()=>{if(anchor.isConnected&&SCREEN==='barons')scrBarons()},250);return}
+ if(state.baronResult)baronAction('score',state.baronResult);else baronAction('view',{resume:state.baronStart?.request});
+}
+function baronAsk(i){
+ const t=clubText,b=baronData?.bosses[i];
+ if(!b||(!baronData.keys&&baronData.resume!==i)||state.job||baronBusy)return;
+ if(baronData.resume===i)return baronStart(i);
+ const label=b.personal>=b.need?t('Цель уже достигнута. Дополнительной коробки за вторую атаку нет.','Target reached. A second attack grants no extra chest.'):t('До коробки ещё ','Damage needed ')+baronNumber(b.need-b.personal);
+ clubPage(baronName(i),(b.hp?'':'<p>'+t('Банда уже победила. Барон продолжит бой с нулём здоровья, а твой урон пойдёт в личный зачёт.','Your gang won. Damage at zero HP still counts toward your goal.')+'</p>')+'<p>'+label+'</p><p>🎁 🪙 '+b.coins+' · ⚡ '+b.energy+'　'+t('За победу банды ×2','Gang victory ×2')+'</p>'+cb('baronStart',t('Атаковать · 1 🔑','Attack · 1 🔑'),i));
+}
+function baronStart(i){
+ if(baronBusy||state.job||!baronData||SCREEN!=='barons')return;
+ const {day,gang}=baronData,prev=state.baronStart;
+ if(!prev||prev.tier!==i||prev.day!==day||prev.gang!==gang)state.baronStart={day,gang,tier:i,request:baronId()};
+ save();baronAction('start',state.baronStart)
+}
+function baronClaim(){
+ if(baronBusy||SCREEN!=='barons')return;
+ state.baronClaim=state.baronClaim||baronId();save();baronAction('claim',{request:state.baronClaim})
+}
+
 const ACTS={
- clubHub,tvOpen,film:playFilm,myCard,wall,wallet,rivalList,extraFight:m=>m==='endless'?runSeries():extraFight(m),
- friendAsk:id=>socialMenu('invite',id),unfriend:id=>socialMenu('remove',id),duel:id=>socialMenu('friendly',id),
+ baronInfo,baronAsk:i=>baronAsk(+i),baronStart:i=>baronStart(+i),baronClaim,
+ tvOpen,film:playFilm,myCard,wall,wallet,rivalList,extraFight:m=>m==='endless'?runSeries():extraFight(m),
+ friendAsk:id=>{phoneSections.club=0;socialMenu('invite',id)},unfriend:id=>socialMenu('remove',id),duel:id=>socialMenu('friendly',id),
  allPlayers:()=>go('top'),profileVisit:id=>topProfile(id),createGang:()=>socialMenu('create'),
  joinGang:id=>socialMenu('join',id),leaveGang:()=>clubPage(clubText('Покинуть банду?','Leave gang?'),cb('leaveYes',clubText('Подтвердить','Confirm'))),leaveYes:()=>socialMenu('leave'),
- warStart:s=>{const [z,id]=s.split(':');socialMenu('war',id,+z)},bossStart:()=>socialMenu('boss'),
- seriesNext:()=>{endFight();extraFight('next')},extraEnd:()=>{if(F?.seriesTicket&&series)sendScore(F.seriesTicket,series,true);clubTicket='';endFight();go('fights');clubHub()},
+ warStart:s=>{const [z,id]=s.split(':');socialMenu('war',id,+z)},
+ seriesNext:()=>{endFight();extraFight('next')},extraEnd:()=>{if(F?.seriesTicket&&series)sendScore(F.seriesTicket,series,true);clubTicket='';endFight();go(SCREEN==='challenges'?'challenges':'fights')},
  posePick:i=>{state.settings.pose=+i;save();myCard()},
- social:()=>socialMenu(),
+ seasonTab:i=>ACTS.social(i),
+ social:section=>{if(+section===3)return go('barons');if(clubBusy)return;phoneSections.club=Number(section)||0;socialMenu()}, 
  visitBig:(_,el)=>{const big=$('#topRoom')?.classList.toggle('largeVisit');el.textContent=big?clubText('К профилю','Profile'):clubText('Осмотреть хату','Visit home');$('#mbox').scrollTop=0},
 
  loginOpen:()=>showLoginBonus(),
