@@ -221,6 +221,35 @@ body:not(.oncamp) #main{zoom:var(--fz,1)}
 .mbox>div:last-child:has(>button):not(#iinfoBox){position:sticky;bottom:calc(-1*var(--mp));z-index:3;margin:10px calc(-1*var(--mx)) calc(-1*var(--mp))!important;padding:10px var(--mx) 14px!important;background:linear-gradient(transparent,var(--mb) 10px)}
 body.th-neon .modal .mbox{--mb:#131626;background:#131626;backdrop-filter:none;-webkit-backdrop-filter:none}
 body.th-beton .modal .mbox{--mb:#211f1c}
+.clubBody h3{margin:7px 0}.clubBody .row{margin:5px 0}.clubBody input{min-width:0;max-width:65%}
+.mbox:has(.clubBody)>div:last-child{position:static!important;margin:6px 0 0!important;padding:0!important;background:none!important}
+.clubGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
+.clubGrid>div{border-radius:7px;background:#ffffff0a;padding:8px;text-align:left;font-size:14px}
+.clubGrid>div>b{float:right;color:#ffc575}
+#tvSet{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(ellipse,#75422cc4,#0f0907ed)}
+.cabinet{width:min(83vw,138vh,900px);display:flex;gap:2%;background:repeating-linear-gradient(0deg,#503229 0,#754738 3px,#603c2e 7px);padding:clamp(10px,3vh,24px);border:4px solid #301f1b;border-radius:20px;box-shadow:inset 0 2px #db9869,0 12px #231814,0 26px 40px #000b}
+#videoGlass{position:relative;width:88%;aspect-ratio:2/1;background:#07141d;border-radius:7%/12%;overflow:hidden;box-shadow:0 0 0 6px #15171c,0 0 0 8px #aa8065}
+#videoGlass:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(#1111 0 1px,transparent 1px 4px);box-shadow:inset 0 0 34px #0009}
+.videoCanvas{display:block;width:100%;height:100%}
+.speaker{width:10%;background:repeating-linear-gradient(#201713 0 3px,#453b36 3px 6px);border-radius:6px}
+.speaker i{display:block;margin:14% auto;width:70%;aspect-ratio:1;border-radius:50%;background:linear-gradient(35deg,#161719 44%,#b5ad9e 46% 51%,#38393a 54%);border:3px solid #92847b}
+.speaker em{display:block;margin:30% auto;width:7px;height:7px;background:#fd5738;border-radius:50%;box-shadow:0 0 8px #ff6424}
+.tapeList{position:absolute;inset:0;overflow:auto;padding:5%;text-align:left;color:#a5fff5;font:600 clamp(13px,3vh,20px) monospace}
+.tapeList button{display:flex;justify-content:space-between;width:100%;padding:10px;color:#eee;background:#133342;margin-top:6px;box-shadow:none;border-radius:3px}
+.tapeList button:hover{background:#215870}
+#roomc{cursor:zoom-in}
+#tvSet .tapeList button{background:#123342!important;box-shadow:none!important;border:1px solid #83dfde55}
+#tvSet .tapeList button:hover{background:#286473!important}
+#tvSet .tapeList small{white-space:nowrap}
+body:has(#tvSet) #toast{display:none}
+.mbox:has(#selfPic) .row{margin:2px 0}
+.mbox:has(#selfPic) #selfPic{width:68px;height:85px}
+.mbox:has(#selfPic) h3{margin:5px 0}
+.mbox:has(#selfPic) .clubGrid>div{padding:4px}
+@media(max-height:500px){#topRoom:not(.largeVisit){max-height:42vh;object-fit:contain}.mbox:has(#topRoom) h2,.mbox:has(#topRoom) p{margin:2px 0}}
+.mbox:has(.largeVisit){width:min(94vw,1000px)!important;max-width:94vw!important}
+.mbox:has(.largeVisit)>:not(#topRoom):not(.row):not(:last-child){display:none}
+#topRoom.largeVisit{max-height:62vh;object-fit:contain}
 .syncWarn{box-shadow:inset 0 0 0 2px #ff954a!important}
 #iinfoBox .tip{display:block;position:static;min-width:0;box-shadow:none;margin:6px 0;pointer-events:auto}
 #iinfoBox .tip .up,.fightWon{color:#76e7a0}
@@ -792,6 +821,378 @@ canvas[data-prod^="j_"],canvas[data-prod^="s_"]{width:56px!important;height:56px
  #shadows .opp>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}#shadows .opp small{font-size:10.5px;line-height:1.25}
  body:has(#pfA) .pf-hid canvas{height:clamp(110px,calc(100dvh - 150px),230px)!important}
  body:has(#pfA) .pf-hid .pf-stats{display:block;text-align:center}body:has(#pfA) .pf-hid .pfr{justify-content:center;gap:8px;border:0}
+}
+
+.phoneTabs,.phonePage{display:none}
+.phoneInfo{display:contents}
+@media (orientation:landscape) and (max-height:500px){
+ #main .phoneOff,#mbox .phoneOff,#main .pageOff,#mbox .pageOff,.phoneStats:not(:has(>:not(.phoneOff))){display:none!important}
+ .phoneTabs,.phonePage{display:flex;gap:5px;align-items:center;margin:0 0 6px}
+ .phoneTabs button,.phonePage button{padding:4px 9px!important;font-size:13px!important;min-height:40px!important}
+ .phoneTabs button[aria-pressed=true]{color:white!important;background:#b94720!important;box-shadow:inset 0 -3px #ffab53!important}
+ .phoneTabs button[hidden]{display:none!important}
+ #main:has(#cname) .phoneTabs button{min-height:33px!important;padding:3px 7px!important;font-size:12px!important}
+ #main:has(#cname) .card:has(#cname) h3{margin:3px 0 1px!important}
+ #main:has(#cname) .card:has(#cname) .srow{padding:0;gap:3px}
+ #main:has(#cname) .srow button{min-height:33px!important;padding:2px 10px}
+ #main:has(#cname) .srow small{display:none}
+ #main:has(#cname) .card:has(#cname) .srow>span{flex:1;min-width:0}
+ #main:has(#cname) .card:has(#cname) p{margin:3px 0}
+ #main:has(#cname) .card:has(#cname) .row{gap:4px}
+ #main:has(#cname) .card:has(#cname) input{height:34px}
+ #main:has(#cname) .card:has(#cname) .racecard{padding:4px 1px;min-height:35px;font-size:12px}
+ #main:has(#cname) .card:has(#cname) .sw{width:33px;height:32px}
+ #main:has(#cname) .card:has(#cname) .swatches{gap:4px}
+ #main:has(#fprev)>.row{margin-bottom:5px!important}
+ #main:has(#fprev) .card .stats .srow{padding:1px 0}
+ #main:has(#fprev) .card h2{display:none}
+ #main:has(#fprev) .note{margin:0 0 4px;padding:4px;font-size:12px}
+ #main:has(#fprev) .savebar{padding:2px;margin-top:3px!important}
+ #main:has(#fprev) .card:has(>.slot){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+ #main:has(#fprev) .card>.slot{margin:0;padding:3px;gap:3px;font-size:12px}
+ #main:has(#fprev) .card>.slot .sn{min-width:0}
+ #main:has(#fprev) .card:has(>.slot)>p{margin:3px 0!important}
+ #main:has(#fprev) .card:has(>.slot) h3{display:none}
+ #main:has(#fprev) .card:has(>.slot) button{padding:3px 7px}
+ #main:has(#fprev) .card .phoneInfo p{margin:4px 0}
+ #main:has(.fhub) .fhub .atile{min-height:clamp(150px,calc(128dvh - 209px),360px)}
+ #main:has(.fhub) .card>div:first-child .row{gap:4px}
+ #main:has(.fhub) .card>div:first-child button{min-height:40px}
+ #main:has(.fhub) .at-txt p{line-height:1.16;margin:2px 0}
+ #main:has(.fhub) .at-txt{padding:6px}
+ #main:has([data-pi]) .opp canvas{max-height:clamp(66px,calc(128dvh - 315px),160px);width:auto}
+ #main:has([data-pi]) .opp{gap:3px;padding:5px}
+ #main:has([data-pi]) .card>div:last-child{margin-top:5px!important}
+ #main:has(#roomc) .card p{margin:3px 0;font-size:13px}
+ #main:has(#roomc) .card .note{padding:4px;margin:4px 0}
+ #main:has(#roomc) .card .row{gap:4px;margin:3px 0!important}
+ #main:has(#roomc) .card button{padding:4px 7px;min-height:39px!important}
+ #main:has(.lday) .card{margin-bottom:4px;padding:6px}
+ #main:has(.lday) .foe{padding:4px;margin:0;gap:4px}
+ #main:has(.lday) .foe .fi{line-height:1.12;font-size:13px}
+ #main:has(.lday) .foe .prog{margin-top:3px!important}
+ #main .dmap{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+ #main .tourwrap{display:grid;grid-template-columns:28% 1fr;gap:8px}
+ #main .tourwrap .tourart{max-height:44dvh;width:100%}
+ #main .tourwrap :is(p,ul){margin:4px 0}
+ #main:has(#lprev) .card>h2{display:none}
+ #main:has(#lprev) .look .row{gap:5px}
+ #main:has(#lprev) .look .opt{padding:4px 6px;min-height:38px!important}
+ #main:has(#lprev) .look .sw{height:35px;width:35px}
+ #main:has(#lprev) .look h3{margin:2px 0!important}
+ #main:has(#lprev) .look>div:last-child{gap:0}
+ #main:has(#lprev) .look>div:last-child>.row:has([data-act=ldApply]){margin:0!important}
+ .modal .mbox:has(.phoneTabs),.modal .mbox:has(.clubBody){padding:8px 12px;--mp:8px;--mx:12px}
+ .modal .mbox:has(.phoneTabs)>div:last-child,.modal .mbox:has(.clubBody)>div:last-child{margin:4px 0 0!important;padding:0!important}
+ #mbox:has(.phoneTabs) .srow{padding:1px 0}
+ #mbox:has(.phoneTabs) button,#mbox:has(.clubBody) button{min-height:39px!important;padding:5px 9px}
+ #mbox .clubBody p,#mbox .clubBody h3{margin:4px 0}
+ #mbox .clubGrid{margin:4px 0;gap:5px}
+ #mbox:has(#selfPic) #selfPic{width:54px;height:68px}
+ #mbox:has(#selfPic) .clubBody .row{margin:2px 0}
+ #mbox:has(#selfPic) .clubBody .row p{margin:1px 0}
+ #mbox:has([data-act=bossLoot]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #mbox:has([data-act=bossLoot])>:not(.slot){grid-column:1/-1;margin:0!important;padding:0!important;position:static;font-size:13px}
+ #mbox:has([data-act=bossLoot])>.slot{margin:0;padding:4px;gap:4px;font-size:12px;flex-wrap:nowrap!important}
+ #mbox:has([data-act=bossLoot])>.slot>span{min-width:0!important}
+ #mbox:has([data-act=bossLoot])>.slot button{padding:4px 7px}
+ #mbox:has([data-act=bossLoot])>.slot canvas{width:35px!important;height:35px!important}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+ .phonePage{grid-column:1/-1;width:max-content;max-width:100%;margin:2px auto;gap:6px}
+ .phonePage select{border:1px solid #8396b354;background:#1f2334;color:#fff;border-radius:8px;font:600 14px Rubik,sans-serif;padding:4px 8px;width:auto;min-height:36px}
+ .phonePage button{min-width:52px;font-size:19px!important}
+ #main .shopgrid:has(.phonePage){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #main .shopgrid:has(.phonePage) .item{grid-template-columns:50px minmax(0,1fr);gap:4px;padding:5px}
+ #main .shopgrid:has(.phonePage) .item canvas{width:48px!important;height:48px!important}
+ #mbox:has(.phonePage) .fightEntry{padding:4px 0}
+ #mbox:has(.phonePage) .srow{padding:3px 0}
+ #mbox:has(.phonePage)>div:last-child{position:static!important;margin:2px 0 0!important;padding:0!important}
+ #mbox:has(.phonePage) h2{margin:0}
+ #main:has(#pfA) .pf{grid-template-columns:minmax(0,1fr) clamp(128px,23vw,170px) minmax(0,1fr)}
+ #main:has(#pfA) .pf-mid button{max-width:100%;padding:10px 3px;font-size:10px}
+ #main:has(#pfA) .pfr{min-width:0;gap:1px}
+ #main:has(#pfA) .pfr>span{min-width:0}
+ #main:has(#pfA) .pf-side{min-width:0}
+}
+@media (max-height:310px) and (orientation:landscape){
+ #main:has(#cname) .card:has(#cname) .srow{display:inline-flex;width:49%;font-size:11px}
+ #main:has(#cname) .srow button{padding:1px 6px}
+ #main:has(.fhub) .at-txt p{display:none}
+ #main .dcard{height:clamp(65px,calc(42dvh - 39px),102px)}
+ #main .dfoes .foe canvas{height:58px;width:auto}
+ #main .dhead{margin-bottom:3px}
+ #main .dfoes~p{margin:3px 0}
+ #main .fhub .atile{min-height:145px}
+ #main:has(#pfA) .pf-side canvas{height:26dvh}
+ #mbox:has(.clubBody) .clubBody h3{font-size:14px}
+ #mbox:has(.clubBody) button{min-height:36px!important}
+ #mbox:has(#selfPic) #selfPic{width:40px;height:50px}
+ #mbox:has(#selfPic) .clubGrid>div{font-size:12px}
+ #mbox:has(.phoneTabs) button{min-height:36px!important}
+ #mbox:has(.phoneTabs) .srow small{font-size:11px}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+ #main .phonePage select{background:#29283b!important;color:#fff!important;border:1px solid #85829a}
+ .phonePage option{background:#29283b;color:white}
+ #main .grid3:has(.phonePage){grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main .furngrid .item{margin:0;padding:4px;grid-template-columns:55px minmax(0,1fr)}
+ #main .furngrid .item>canvas{width:54px!important;height:54px!important}
+ #main:has([data-pi]) .opp{line-height:1.1;font-size:14px;justify-content:flex-start}
+ #main:has([data-pi]) .opp canvas{height:clamp(51px,calc(128dvh - 333px),158px)}
+ #main:has([data-pi]) .opp button{min-height:39px!important}
+ #main:has([data-pi]) [data-act=arenaReroll]{min-height:39px;padding:4px 12px}
+ #main:has(#roomc) .grid2{grid-template-columns:1fr 1fr;align-items:center}
+ #main:has(#roomc) .card:has(#roomc){padding:5px}
+ #main:has(#roomc) .card p{line-height:1.15}
+ #main:has(#roomc) .card>h2{margin-bottom:4px}
+ #main:has(#roomc) .row{justify-content:flex-start}
+ #main:has(#fprev) .phoneStats:has(.stats:not(.phoneOff)){display:grid;grid-template-columns:1fr 1fr;gap:3px}
+ #main:has(#fprev) .phoneStats>.note{grid-column:1/-1}
+ #main:has(#fprev) .phoneStats .stats{display:contents}
+ #main:has(#fprev) .phoneStats .savebar{position:static;justify-content:center;flex-wrap:nowrap;gap:3px;margin:0!important;padding:0;border:0;background:none}
+ #main:has(#fprev) .phoneStats .savebar button{min-height:39px!important;font-size:12px;padding:4px 6px}
+ #main:has(#fprev) .phoneStats .srow{min-width:0;column-gap:3px}
+ #main:has(#fprev) .phoneStats .pbtns{gap:2px;flex-wrap:wrap;justify-content:flex-end;max-width:64%}
+ #main:has(#fprev) .phoneStats .plus{min-width:35px;min-height:39px;padding:4px}
+ #main:has(#fprev) .card:has(>.slot)>.note{grid-column:1/-1;margin:0;line-height:1.1}
+ #main:has(#fprev) .card:has(>.slot)>.slot{min-width:0;line-height:1.1;gap:3px}
+ #main:has(#fprev) .card:has(>.slot) button{min-height:38px!important;font-size:12px}
+ #main:has(#fprev) .card:has(>.slot) canvas{width:26px!important;height:26px!important}
+ #main:has(#fprev) .card:has(>.slot) .slname{gap:3px;overflow-wrap:anywhere}
+ #main:has(#fprev) .card:has(>.slot)>.slot>span:first-child{flex:none}
+ #main:has(#fprev) .phoneTabs{margin:0 0 4px}
+ #main:has(#fprev) .phoneInfo .grid3{margin-top:0!important}
+ #main:has(#lprev) .look>div:last-child>.row button{min-height:36px!important;padding:3px 7px}
+ #main:has(#lprev) .look>div:last-child>.row:has([data-act=ldApply]){position:absolute;top:5px;right:6px}
+ #main:has(#lprev) .card{position:relative}
+ #main:has(#lprev) .look .muted{line-height:1.12}
+ #main:has(#lprev) .look .sw{min-height:34px!important}
+ #main:has(#lprev) .look .swatches{gap:3px}
+ #main:has(#lprev) .look>div:last-child{font-size:13px}
+ #main:has(#lprev) .ctabs{margin-bottom:3px}
+ #main .shopgrid:has(.phonePage){gap:4px}
+ #main .shopgrid:has(.phonePage) .item{line-height:1.14}
+ #main .shopgrid:has(.phonePage) .item button{min-height:40px!important}
+ #main .suprow{margin:0;font-size:13px;line-height:1.15;padding:4px}
+ #main .trogrid .slot{margin:0;padding:3px}
+ #main .trogrid .slot canvas{max-height:50px;max-width:46px}
+ #main .agrid .foe{padding:5px;font-size:14px;line-height:1.12}
+ #mbox:has([data-act=bossLoot])>.slot{line-height:1.12;min-width:0}
+ #mbox:has([data-act=bossLoot])>.slot button{font-size:11px;min-height:38px!important}
+ #mbox:has([data-act=bossLoot])>div:last-child{display:flex;align-items:center;min-height:0}
+ #mbox:has([data-act=bossLoot]){padding:7px 10px}
+ #mbox:has([data-act=bossLoot])>div:last-child button{min-height:37px;padding:5px 10px}
+ #mbox:has(.phonePage) .fightEntry small{line-height:1}
+ #mbox:has(.phoneTabs) .srow{min-height:0}
+}
+@media (orientation:landscape) and (max-height:350px){
+ #main:has(#fprev) .grid2{grid-template-columns:minmax(0,1fr) 112px!important;gap:4px!important}
+ #main:has(#fprev) .fpc{padding:3px}
+ #main:has(#fprev) .fpc #fprev{max-width:100%}
+ #main:has(#fprev) .phoneStats .stats .srow{padding:0!important}
+ #main:has(#cname) .grid2{grid-template-columns:34% minmax(0,1fr)!important;gap:6px}
+ #main:has(#cname) #prev{max-height:36dvh!important}
+ #main:has(#cname) h2{font-size:10px}
+ #main:has(#cname) .crbtn button{min-height:37px;padding:6px!important}
+ #main:has(#cname) .card:has(#cname) .srow{box-sizing:border-box;width:100%;display:flex}
+ #main:has(#cname) .card:has(#cname) .srow button{min-width:37px}
+ #main:has(#cname) .card:has(#cname) .sw{height:30px;min-height:30px!important;width:29px;min-width:29px!important}
+ #main:has(#cname) .card:has(#cname) .opt{padding:2px 6px!important;min-height:33px!important}
+ #main:has(#cname) .card:has(#cname) .srow{padding:0!important}
+ #main:has(#cname) .card:has(#cname) .srow button{min-height:31px!important}
+ #main:has(#cname) .card:has(#cname) .srow b{font-size:13px}
+ #main:has(#cname) .card:has(#cname) .phoneTabs{margin:0}
+ #main:has(#lprev) .look{grid-template-columns:31% minmax(0,1fr)!important}
+ #main:has(#lprev) .look #lprev{max-height:44dvh}
+ #main:has(#lprev) .look h3{font-size:12px!important;margin:1px 0!important}
+ #main:has(#lprev) .card:has(.look){padding:5px}
+}
+@media (orientation:landscape) and (max-height:310px){
+ body:not(.oncamp):not(:has(#fc,#pfA,#cname)) #main{zoom:calc(.70*var(--fz,1))}
+ body:has(#cname) #main{zoom:.91}
+ #main:has(#pfA) .pf-side canvas{height:23dvh}
+ #main:has(#roomc) .card>h2{display:none}
+ #main .tourwrap .tprize li{padding:6px}
+ #main .tourcard .tfoe button{padding:5px;min-height:36px}
+ #main .tourcard .tfoe canvas{height:75px!important}
+ #mbox:has(#syncLabel) .srow small{line-height:1.05}
+ #mbox:has(.phoneTabs) .srow button,#mbox:has(.phoneTabs) .phoneTabs button{min-height:36px!important;padding:3px 7px!important}
+ .modal .mbox:has(.phoneTabs,.clubBody,[data-act=bossLoot]){zoom:calc(.76*var(--fzm,1));max-height:calc((100dvh - 12px)/.76/var(--fzm,1))}
+ #mbox:has(.clubBody) .clubBody .row{margin:2px 0}
+ #mbox:has([data-act=bossLoot])>.slot{gap:2px;line-height:1.1}
+ #mbox:has(#iinfoBox) #iinfoBox .item>canvas{width:48vh!important;height:48vh!important}
+ #mbox:has(#iinfoBox) #iinfoBox .item{row-gap:2px}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+ #main .phonePage select,#mbox .phonePage select{-webkit-appearance:none;appearance:none;background:#262b40!important;color:white!important;-webkit-text-fill-color:#fff;text-align:center}
+ #main .phonePage select{background:linear-gradient(45deg,transparent 50%,#fdb14b 50%) right 9px center/6px 6px no-repeat,#262b40!important;padding:3px 22px 3px 9px}
+}
+.bagFilter{display:none}
+
+@media (orientation:landscape) and (max-height:500px){
+ #main .invgrid{grid-template-columns:minmax(0,1fr)}
+ #main .invgrid>div:first-child,#main .invgrid .cfwrap,#main .invlist+p.muted{display:none}
+ #main .invgrid>.card{padding:5px}
+ #main .invlist{gap:4px}
+ #main .invlist .invc{line-height:1.12;padding:4px;gap:3px}
+ #main .invlist .invc .row{grid-column:1/-1!important;gap:4px;justify-content:center}
+ #main .invlist .invc button{min-height:38px!important;font-size:12px;padding:3px 7px}
+ #main .invlist .invc .dsum{margin:0;line-height:1.15}
+ #main .invgrid .phonePage{margin:-43px 0 0 auto;align-self:center;grid-column:1/-1}
+ #main .bagFilter{display:flex;gap:6px;margin-bottom:4px;max-width:calc(100% - 215px)}
+ #main .bagFilter select{color:#fff;-webkit-text-fill-color:#fff;background:#24293e;min-width:0;max-width:48%;height:40px;padding:2px 6px;font:600 14px Rubik,sans-serif;border:1px solid #697493;border-radius:8px}
+ #main .fpc,#main .fpc>div{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal!important;text-align:center}
+ #main .fpc :is(b,span,small){font-size:12px;white-space:normal!important}
+ #main .fpc>div{padding:2px!important;font-size:12px;flex-wrap:wrap}
+ #main:has(#fprev) .phoneStats:has(.stats:not(.phoneOff)){grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+ #main:has(#fprev) .phoneStats .srow>span:first-child{overflow-wrap:anywhere}
+ #main:has(#fprev) .phoneStats .srow>.pbtns{max-width:60%;gap:2px}
+ #main:has(#fprev) .phoneStats .savebar{flex-wrap:wrap}
+ #main:has(#fprev) .card:has(>.slot)>.note.bad{display:none}
+ #main:has(#fprev) .card:has(>.slot) .slot .sn{width:auto;max-width:52px;font-size:11px}
+ #main:has(#fprev) .card:has(>.slot)>.slot button{min-width:0;padding:2px 5px}
+ #main:has(#fprev) .card:has(>.slot)>.slot .slname{font-size:11px}
+ #main:has(#fprev) .card:has(>.slot)>.slot{padding:2px}
+ #main:has(#fprev) .card:has(>.slot)>button[data-act=inv]{display:none}
+ #main:has(#fprev) .card:has(>.slot)>p{margin:0!important}
+ #main .card:has(.suprow)>h2{display:none}
+ #main .card:has(.suprow)>p{margin:3px 0;line-height:1.15;font-size:12px}
+ #main .card:has(.suprow) .suprow{min-height:0}
+ #main .suprow canvas{width:44px!important;height:44px!important}
+ #main:has(.shopgrid) .shopgrid .item .eff{font-size:12px}
+ #main:has(.shopgrid) .shopgrid .item .iname{font-size:13px}
+ #mbox:has([data-act=lootDone]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:4px;padding:8px 12px}
+ #mbox:has([data-act=lootDone])>div:last-child{position:absolute!important;top:5px;right:10px;bottom:auto!important;margin:0!important;padding:0!important;background:none!important}
+ #mbox:has([data-act=lootDone])>:not(.slot){grid-column:1/-1}
+ #mbox:has([data-act=lootDone])>.slot{min-width:0;display:flex;gap:4px;flex-wrap:nowrap!important}
+ #mbox:has([data-act=lootDone])>.slot>span{min-width:0!important;overflow-wrap:anywhere;line-height:1.08}
+ #mbox:has([data-act=lootDone])>.slot>span small{font-size:11px;line-height:1.1}
+ #mbox:has([data-act=lootDone])>p{font-size:12px;line-height:1.15}
+ #mbox:has([data-act=lootDone])>h2{height:36px;line-height:34px}
+ #mbox:has([data-act=lootDone]){position:relative}
+ #mbox:has(.phonePage) .clubBody>.srow{font-size:13px}
+ #mbox:has(.phonePage) .clubBody>.srow b{font-size:14px}
+ #mbox .clubBody>.phoneTabs{flex-wrap:wrap}
+ #mbox .clubBody>.phoneTabs button{font-size:12px!important;padding:3px 7px!important}
+}
+@media (orientation:landscape) and (max-height:310px){
+ #main:has(.shopgrid) .shopgrid:has(.phonePage){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #main:has(.shopgrid) .shopgrid .item>.eff{font-size:11px}
+ #main:has(.shopgrid) .shopgrid .item{gap:2px;padding:3px}
+ #main:has(.shopgrid) .card{padding:5px}
+ #main:has(.shopgrid) .cfrow{margin-bottom:3px!important}
+ #main:has(.shopgrid) .cfrow button{min-height:38px!important}
+ #main:has(#cname) .card:has(#cname) .srow button{min-height:30px!important}
+ #main:has(#cname) .card:has(#cname) .srow~p{margin:0!important;line-height:1}
+ #main .tourcard .tfoe{gap:2px!important}
+ #main .tourcard .tfoe .fi{font-size:13px;line-height:1.05}
+ #main .card.tourcard.tourcard .tfoe canvas{height:62px!important}
+ #main .card.tourcard.tourcard .bracket{gap:4px}
+ #main .agrid{gap:4px;padding:6px}
+ #main .suprow{padding:2px 0}
+ #main .suprow small{font-size:11px}
+ #main .suprow canvas{width:34px!important;height:34px!important}
+ #main .card:has(.suprow) .suprow{line-height:1.05}
+}
+
+@media (orientation:landscape) and (max-height:500px){
+ #main .bagFilter select,#main .phonePage select,#mbox .phonePage select{
+  -webkit-appearance:none;appearance:none;background:linear-gradient(45deg,transparent 50%,#ffc969 50%) right 12px center/6px 6px no-repeat,linear-gradient(135deg,#ffc969 50%,transparent 50%) right 6px center/6px 6px no-repeat,#252c40!important;
+  color:#fff!important;-webkit-text-fill-color:#fff;padding:2px 23px 2px 8px;border:1px solid #7f879d
+ }
+ #main .card.tourcard.tourcard .bent{padding:1px 4px;line-height:1.18}
+ #main .card.tourcard.tourcard .bcol{gap:2px}
+ #main:has(#pfA) .pf-stats .pfr{min-width:0;font-variant-numeric:tabular-nums}
+ #main:has(#pfA) .pf-stats .pfr>span{white-space:normal;overflow-wrap:anywhere;line-height:1.05}
+ #main:has(#pfA) .pf-stats .pfr>b{flex-shrink:0}
+ #main .phoneStats .srow>span{min-width:0}
+ #mbox:has([data-act=lootDone])>p{margin:0!important}
+ #mbox:has([data-act=lootDone])>.slot{padding:2px}
+ #mbox:has([data-act=lootDone])>.slot canvas{max-width:29px;max-height:29px}
+ #mbox:has([data-act=lootDone])>div:last-child{top:4px}
+ #mbox:has([data-act=lootDone])>h2{height:40px}
+ #mbox:has(#iinfoBox){padding:6px 12px}
+ .mbox:has(.phoneTabs)>div:last-child{position:static!important}
+}
+@media (orientation:landscape) and (max-height:310px){
+ #main:has(#pfA) .pf-side canvas{height:21dvh}
+ #main:has(#pfA) .pf-mid{padding-top:0;gap:4px}
+ #main:has(#pfA) .pf-mid small{line-height:1.1}
+ #mbox:has([data-act=lootDone])>.slot canvas{display:none}
+ #mbox:has([data-act=lootDone]){gap:3px}
+ #main:has(#pfA) .pf-stats .pfr{font-size:9.5px}
+}
+
+.phoneRanks{display:none}
+@media (max-height:500px) and (orientation:landscape){
+ #main .card:has(.phoneRanks)>:is(.cfrow,h2,p),#toplist:has(.phoneRanks)>:is(p,.note,.row){display:none}
+ .phoneRanks{display:flex;gap:4px;margin-bottom:4px;align-items:center}
+ .phoneRanks select{min-width:0;flex:1;max-width:255px;height:42px;background:#252c40;border:1px solid #76819b;color:white;-webkit-appearance:none;appearance:none;border-radius:8px;padding:4px 8px;font-size:14px}
+ #main .phoneRanks .phonePage{margin:0 0 0 auto}
+ #main .phoneRanks button{min-height:41px;padding:4px 8px}
+ #main .toprow{padding:4px 0;line-height:1.12}
+ #main .toprow canvas{width:39px!important;height:52px!important}
+ #main #shadows .opp>b{white-space:normal;line-height:1.05;overflow-wrap:anywhere}
+ #main #shadows .opp canvas{height:80px}
+ #main #shadows .opp{column-gap:4px;padding:5px;line-height:1.1}
+ #main #shadows .opp button{min-height:40px;padding:3px 7px}
+ #main #shadows div:has(>[data-act=shadowReroll]){margin-top:5px!important}
+ #main #shadows .phoneTabs{margin-bottom:2px}
+ #mbox:has(#topRoom) .srow{padding:2px 0}
+ #mbox:has(#topRoom) .srow canvas{width:25px!important;height:25px!important}
+ #mbox:has(#topRoom:not(.largeVisit))>p{margin:2px 0}
+ #mbox:has(#topRoom:not(.largeVisit))>.row{margin-bottom:2px!important}
+ #mbox:has(#topRoom:not(.largeVisit)) #topRoom{max-height:calc(112dvh - 201px)}
+ #mbox:has(#topRoom:not(.largeVisit))>div:last-child{position:absolute!important;right:12px;top:4px;bottom:auto!important;background:none!important}
+ #mbox:has(#topRoom){position:relative}
+ #mbox:has(#topRoom) h2{padding-right:110px;line-height:1.15;min-height:33px}
+ #mbox:has(#topRoom.largeVisit) .phoneTabs{display:none}
+ #mbox:has(.clubBody .phoneTabs) .clubBody>h3{margin:4px 0}
+ #mbox .clubBody .warLine{display:grid;grid-template-columns:34% 1fr;gap:4px;align-items:center}
+ #mbox .clubBody .warLine .row{margin:2px 0}
+ #mbox .clubBody .warLine button{min-height:36px!important;padding:3px 8px}
+ #mbox .clubBody:has(.warLine)>small{font-size:12px}
+}
+
+@media (max-height:500px) and (orientation:landscape){
+ #main .card.tourcard.tourcard{padding:6px;grid-template-columns:minmax(0,42fr) minmax(0,58fr)}
+ #main .card.tourcard.tourcard .tfoe{padding:5px;gap:4px;line-height:1.12}
+ #main .card.tourcard.tourcard .tfoe .fi{font-size:14px;line-height:1.14}
+ #main .card.tourcard.tourcard .tfoe canvas{height:clamp(55px,calc(100dvh - 231px),160px)}
+ #main .card.tourcard.tourcard .bent{margin:0;padding:2px 4px;line-height:1.12}
+ #main .card.tourcard.tourcard .bcol{gap:1px;justify-content:space-around}
+ #main .card.tourcard.tourcard h2{margin:0 0 4px}
+ #main:has(#fprev) .phoneStats>.note{line-height:1.1}
+ #main:has(#fprev) .card:has(>.slot) .slot button{font-size:11px}
+ #main .card:has(.phoneTabs) .srow>span{overflow-wrap:anywhere}
+ #mbox .phoneTabs{flex-wrap:wrap}
+ #mbox .clubBody:has(.warLine) .phoneTabs{gap:3px}
+ #mbox .clubBody .phonePage{max-width:100%}
+ #mbox .clubBody .phonePage select{min-width:80px}
+ #mbox:has(#syncLabel) .audioRange input{max-width:21vw}
+ #mbox:has(#syncLabel) .srow{flex-wrap:wrap}
+ #mbox:has(#syncLabel) .srow b{font-size:14px}
+ #main:has(#pfA) .pf-side h3{overflow-wrap:anywhere}
+ #main .card:has(.fhub) .row{justify-content:flex-end}
+ #main .card:has(.fhub) .row button{white-space:normal}
+ #main .invlist .eqw .tip{max-width:100%;white-space:normal}
+ #mbox .clubBody .warLine p{overflow-wrap:anywhere}
+}
+@media (max-height:310px) and (orientation:landscape){
+ #main .card.tourcard.tourcard .tfoe canvas{height:56px!important}
+ #main .card.tourcard.tourcard .tfoe .fi{font-size:13px}
+ #main .card.tourcard.tourcard .bcol .bent{font-size:11px;line-height:1;padding:1px 3px}
+ #main .card.tourcard.tourcard .bcol{gap:0}
+ #main #shadows .opp canvas{height:60px}
+ #main #shadows .opp{padding:3px}
+ #main #shadows .opp button{padding:2px 4px;min-height:38px}
+ #main #shadows .phoneTabs button,#main #shadows [data-act=shadowReroll]{min-height:36px!important}
+ #main #shadows .phoneTabs{margin-bottom:0}
+ #main #shadows p{margin:1px 0}
 }
 </style>
 </head>
@@ -1583,7 +1984,7 @@ function wclsOf(ch){const id=ch.equip&&ch.equip.weapon;const it=id&&ITEMS[id];re
 function superOpen(sp,ch){return (!sp.wcls||sp.wcls===wclsOf(ch))&&baseStats(ch)[sp.st]>=superNeed(sp);}
 function supersFor(ch){return SUPERS.filter(sp=>superOpen(sp,ch));}
 // выбранный игроком; если он недоступен (сменил оружие) — самый поздний открытый общий
-function superOf(ch){const l=supersFor(ch);return l.find(x=>x.id===ch.superSel)||l.filter(x=>!x.wcls).pop()||l[0]||null;}
+function superOf(ch){if(ch.noSuper)return null;const l=supersFor(ch);return l.find(x=>x.id===ch.superSel)||l.filter(x=>!x.wcls).pop()||l[0]||null;}
 
 const JOBS=[
  {id:'loader',name:'Грузчик на рынке',lvl:1,teeth:0,min:1,pay:15,d:'Таскать мешки с картошкой. Зубы не нужны.'},
@@ -1862,7 +2263,7 @@ const UI_EN={
 'Бетонные кулаки':'Concrete Fists','БЕТОННЫЕ':'CONCRETE','КУЛАКИ':'FISTS','Зубы':'Teeth','· {n} ур. {d}':'· Lv {n} {d}','{n} / {n} опыта':'{n} / {n} XP','максимальный уровень':'max level',
 // общее
 'Ты на смене':"You're on shift",'Пока {p} работает, драться некогда. Загляни в «{d}».':"While {p} is working, there's no time to fight. Check «{d}».",'Пока {p} работает, драться некогда. Загляни в «Работу».':"While {p} is working, there's no time to fight. Check «Work».",'К работе':'To work',
-'В каждом разделе при первом входе будет короткая подсказка, что там есть.':'Each section shows a short tip on your first visit.','С возвращением!':'Welcome back!','Пройти обучение':'Take the tutorial','Я всё знаю — без обучения':'I know it all — skip','Ты уже играл — пройти обучение заново?':'You have played before — take the tutorial again?','Шаг 1 из 6. Раздай очки характеристик: открой «Бойца», жми «+» и «Сохранить».':'Step 1 of 6. Spend your stat points: open «Fighter», press «+» and «Save».','Шаг 2 из 6. Первый бой: «Бои» → «Районы» → «Драться» со Студентом Петей. За победу дают монеты.':'Step 2 of 6. First fight: «Fights» → «Districts» → «Fight» Student Petya. A win pays coins.','Шаг 3 из 6. На заработанное купи оружие: «Квартал» → «Оружейка» → «Табуретка». Купленное сразу надевается.':'Step 3 of 6. Buy a weapon with your coins: «Block» → «Armory» → «Stool». It is equipped right away.','Шаг 4 из 6. Теперь одежда: «Квартал» → «Вещевой рынок» → «Олимпийка с лампасами».':'Step 4 of 6. Now clothes: «Block» → «Clothing market» → «Striped track jacket».','Шаг 5 из 6. Снятые вещи попадают в рюкзак. «Боец» → «Открыть рюкзак» → «Продать» у старой «Майки-алкоголички».':'Step 5 of 6. Removed items go to the backpack. «Fighter» → «Open backpack» → «Sell» the old tank top.','Шаг 6 из 6. Испытай себя на арене: «Бои» → «Арена» → «Классическая», выбери соперника и жми «Драться».':'Step 6 of 6. Test yourself in the arena: «Fights» → «Arena» → «Classic», pick an opponent and press «Fight».','Перочинный нож':'Penknife','Кухонный нож':'Kitchen knife','Топорик':'Hatchet','Финка':'Finka knife','Тесак мясника':'Butcher cleaver','Колун':'Splitting maul','Мачете':'Machete','Пожарный топор':'Fire axe','Секира':'Battle axe','Двуручная секира':'Two-handed axe','Маленький, но острый.':'Small but sharp.','Из маминого ящика.':"From mom's drawer.",'Для дров. И не только.':'For firewood. And more.','Наборная рукоятка, блатной шик.':'Stacked handle, street chic.','Рубит кости как капусту.':'Chops bones like cabbage.','Раскалывает поленья и самомнение.':'Splits logs and egos.','Прорубает путь через джунгли гаражей.':'Cuts a path through the garage jungle.','Снят с пожарного щита. Красный.':'Taken from a fire board. Red.','Полумесяц на древке. Страшно даже смотреть.':'A crescent on a pole. Scary to look at.','Двумя руками и с разбега.':'Two hands and a running start.','прикол':'joke','кастет':'knuckles','клинок':'blade','гибкое':'flexible','дробящее':'blunt','тяжёлое':'heavy','Прикол':'Joke','Кастет':'Knuckles','Клинок':'Blade','Гибкое':'Flexible','Дробящее':'Blunt','Тяжёлое':'Heavy','точное':'precise','медленное':'slow','уворот врага':'enemy dodge','Лаборант Олег':'Lab assistant Oleg','Это не кислота. Наверное.':'It\'s not acid. Probably.','Аппаратчица Зоя':'Operator Zoya','Не трогай вентиль!':'Don\'t touch the valve!','Сторож в противогазе':'Watchman in a gas mask','Дыши глубже.':'Breathe deeper.','Начальник смены Тарас':'Shift boss Taras','Смена закончится — и ты тоже.':'The shift will end. And so will you.','Профессор Реактив':'Professor Reagent','Сейчас будет реакция!':'Here comes the reaction!','Химзавод':'Chemical plant','Промзона за рекой: трубы, цистерны и зелёные лужи. Местные светятся в темноте.':'An industrial zone across the river: pipes, tanks and green puddles. The locals glow in the dark.','Носильщик Рашид':'Porter Rashid','Багаж донесу. Тебя — нет.':'I\'ll carry the luggage. Not you.','Контролёрша Галина':'Inspector Galina','Билетик предъявим!':'Ticket, please!','Гадалка с перрона':'Platform fortune-teller','Вижу синяки в твоём будущем.':'I see bruises in your future.','Проводник Аркадий':'Conductor Arkady','Чай, кофе, нокаут?':'Tea, coffee, knockout?','Начальник вокзала Громов':'Stationmaster Gromov','Поезд дальше не идёт!':'This train terminates here!','Вокзал':'Train station','Перроны, электрички и буфет с вечными беляшами. Тут встречают и провожают — кулаками.':'Platforms, commuter trains and a buffet with eternal pies. People are met and seen off here — with fists.','Подсобник Юрка':'Helper Yurka','Принеси-подай-получи!':'Fetch, carry, get hit!','Прораб Степаныч':'Foreman Stepanych','Сроки горят — и ты сгоришь.':'Deadlines are burning. So will you.','Крановщик Толя':'Crane operator Tolya','Сверху всё видно.':'I see everything from up there.','Сварщица Вера':'Welder Vera','Не смотри на огонёк.':'Don\'t look at the spark.','Застройщик Костромин':'Developer Kostromin','Здесь всё будет моим. И ты тоже.':'All of this will be mine. You too.','Стройка':'Construction site','Недострой на 25 этажей, башенные краны и вечный бетон. Касок на всех не хватает.':'A 25-storey unfinished tower, cranes and endless concrete. Not enough helmets for everyone.','Дачник Семён':'Gardener Semyon','Я тебя граблями!':'I\'ll get you with the rake!','Бабка Нюра с тяпкой':'Granny Nyura with a hoe','Опять по моим грядкам?':'Trampling my beds again?','Пасечник Ефим':'Beekeeper Efim','Пчёлы злые. Я злее.':'The bees are angry. I am angrier.','Банщик Гоша':'Sauna keeper Gosha','Пару поддать?':'More steam?','Председатель Ольга Петровна':'Chairwoman Olga Petrovna','Взносы сдал? Сейчас сдашь.':'Paid your dues? You will now.','Дачи':'Dachas','Садовое товарищество «Ромашка»: грядки, теплицы и бани. Не трогай чужую клубнику.':'The «Chamomile» garden society: vegetable beds, greenhouses and saunas. Hands off other people\'s strawberries.','Перекупщик Дэн':'Car flipper Den','Не бита, не крашена.':'Never crashed, never painted.','Шиномонтажник Артур':'Tyre fitter Artur','Сейчас подкачаю.':'Let me pump you up.','Разборщик Буйвол':'Scrapper Buffalo','Разберу на запчасти.':'I\'ll strip you for parts.','Автоледи Кристина':'Auto lady Kristina','Паркуюсь как дерусь.':'I park the way I fight.','Король авторынка Жека Турбо':'Car market king Zheka Turbo','Турбо-удар — и ты в кювете.':'Turbo punch and you are in the ditch.','Авторынок':'Car market','Ряды с запчастями, разборки и шиномонтаж. Тут торгуются монтировкой.':'Rows of spare parts, scrapyards and tyre shops. Haggling is done with a crowbar.','Баянист Глеб':'Accordion player Gleb','Сыграю на прощание.':'I\'ll play you a farewell.','Дежурная Нинель':'Attendant Ninel','Стоять справа!':'Stand on the right!','Торговец из перехода Миша':'Underpass trader Misha','Три носка по цене двух.':'Three socks for the price of two.','Диггер Крот':'Digger Mole','Я знаю все тоннели.':'I know every tunnel.','Смотритель тоннелей':'Tunnel keeper','Последний поезд ушёл.':'The last train has left.','Метро':'Metro','Подземка: переходы, эскалаторы и сквозняк. Здесь никто не видит, как ты падаешь.':'The underground: passages, escalators and drafts. Nobody sees you fall down here.','Кочегар Вася':'Stoker Vasya','Подкину угольку.':'I\'ll add some coal.','Слесарь Игнат':'Fitter Ignat','Где тут у тебя гайка?':'Where\'s your loose nut?','Электрик Фаза':'Electrician Phase','Не влезай — убьёт.':'Keep out — high voltage.','Инженерша Алла':'Engineer Alla','Давление растёт.':'The pressure is rising.','Директор ТЭЦ Котлов':'Plant director Kotlov','Даю жару!':'Turning up the heat!','ТЭЦ':'Power plant','Градирни, паропроводы и гул турбин. Здесь жарко во всех смыслах.':'Cooling towers, steam pipes and the hum of turbines. It is hot here in every sense.','Металлоломщик Шурик':'Scrap collector Shurik','Сдам тебя на цветмет.':'I\'ll sell you for scrap.','Философ Платон':'Philosopher Platon','Всё тлен. Особенно ты.':'All is dust. Especially you.','Бульдозерист Фрол':'Bulldozer driver Frol','Закопаю под мусором.':'I\'ll bury you in trash.','Королева чаек Марго':'Seagull queen Margo','Мои птички голодны.':'My birds are hungry.','Король Свалки':'King of the Dump','Добро пожаловать в моё королевство.':'Welcome to my kingdom.','Свалка':'Landfill','Горы мусора, чайки и костры. Король свалки не любит гостей.':'Mountains of trash, seagulls and bonfires. The king of the dump hates guests.','Охранник Бармалей':'Guard Barmaley','Посторонним вход воспрещён.':'No trespassing.','Заправщик Ринат':'Fuel man Rinat','Полный бак тумаков.':'A full tank of punches.','Буровик Савелий':'Driller Saveliy','Бурю до дна.':'Drilling to the bottom.','Бухгалтер Нонна':'Accountant Nonna','У меня всё посчитано. Даже твои зубы.':'I count everything. Even your teeth.','Нефтяной барон Злотников':'Oil baron Zlotnikov','Я куплю этот город.':'I\'ll buy this city.','Нефтебаза':'Oil depot','Резервуары, факелы и охрана с собаками. Тут пахнет деньгами и бензином.':'Tanks, flares and guards with dogs. It smells of money and gasoline here.','Швейцар Эдуард':'Doorman Eduard','Вас нет в списке.':'You\'re not on the list.','Телохранитель Шкаф':'Bodyguard Wardrobe','Шеф занят.':'The boss is busy.','Секретарша Анжела':'Secretary Angela','Шеф примет вас… навсегда.':'The boss will see you… forever.','Правая рука Граф':'Right hand Count','Дальше — только я.':'Only I stand in your way.','Саня Калькулятор':'Sanya Calculator','Я всё посчитал. Ты проиграл.':'I calculated everything. You lost.','Семилуки':'Semiluki','Последний рубеж. Над Семилуками — бетонная башня с вертолётной площадкой. Наверху ждёт тот, кто всё посчитал.':'The final frontier. A concrete tower with a helipad looms over Semiluki. At the top waits the one who calculated everything.','Химик-ликвидатор':'Hazmat Liquidator','Проводник поезда':'Train Conductor','Прораб':'Foreman','Дачник-фанатик':'Fanatic Gardener','Перекупщик':'Car Flipper','Диггер':'Urban Digger','Энергетик':'Power Engineer','Король свалки':'King of the Dump','Армейский экзоскелет':'Army Exoskeleton','Калькулятор':'The Calculator','Противогаз ГП-5':'GP-5 gas mask','Костюм химзащиты':'Hazmat suit','Резиновые перчатки до локтя':'Elbow-length rubber gloves','Штаны химзащиты':'Hazmat trousers','Сапоги химзащиты':'Hazmat boots','Капюшон лаборанта':'Lab hood','Респиратор с очками':'Respirator with goggles','Шлем пожарного-химика':'Chem firefighter helmet','Майка «Таблица Менделеева»':'"Periodic Table" tank top','Халат лаборанта':'Lab coat','Свинцовый фартук':'Lead apron','Нитриловые перчатки':'Nitrile gloves','Перчатки лаборанта':'Lab gloves','Свинцовые рукавицы':'Lead mittens','Спортивки «Химик»':'"Chemist" track pants','Рабочие штаны химика':'Chemist work trousers','Свинцовые поножи':'Lead greaves','Кроссовки «Реактив»':'"Reagent" sneakers','Тапки лаборанта':'Lab slippers','Кислотостойкие сапоги':'Acid-proof boots','Скальпель-переросток':'Oversized scalpel','Газовый ключ':'Pipe wrench','Баллон на цепи':'Gas canister on a chain','Точный разрез. Хирург бы не одобрил.':'A precise cut. A surgeon would not approve.','Откручивает всё, включая броню.':'Unscrews everything, armor included.','Пустой. Наверное.':'Empty. Probably.','Фуражка проводника':'Conductor\'s cap','Китель проводника':'Conductor\'s tunic','Белые перчатки проводника':'Conductor\'s white gloves','Брюки проводника с кантом':'Conductor\'s piped trousers','Начищенные ботинки проводника':'Conductor\'s polished shoes','Шапка путейца':'Track worker\'s beanie','Ушанка обходчика':'Lineman\'s ushanka','Каска путейца':'Track worker\'s hard hat','Тельняшка дальнобойщика':'Trucker\'s striped shirt','Худи «Плацкарт»':'"Third Class" hoodie','Жилет путейца с пластинами':'Plated track worker vest','Перчатки-митенки':'Fingerless mitts','Рабочие перчатки путейца':'Track worker gloves','Брезентовые краги':'Canvas gauntlets','Треники «Плацкарт»':'"Third Class" sweatpants','Ватные штаны обходчика':'Lineman\'s padded trousers','Поножи из рессор':'Leaf-spring greaves','Шлёпанцы для поезда':'Train flip-flops','Кеды вокзальные':'Station sneakers','Сапоги обходчика':'Lineman\'s boots','Кастет из подстаканника':'Glass-holder knuckles','Фонарь путейца':'Track lantern','Обрезок рельса':'Rail chunk','Мельхиор. Звенит при ударе.':'Nickel silver. Rings on impact.','Светит и слепит.':'Shines and blinds.','Тяжёлый, как жизнь путейца.':'Heavy as a track worker\'s life.','Белая каска прораба':'Foreman\'s white hard hat','Куртка прораба':'Foreman\'s jacket','Монтажные перчатки':'Rigger gloves','Рабочий комбинезон':'Work overalls','Стальные берцы':'Steel combat boots','Бандана монтажника':'Rigger\'s bandana','Респиратор штукатура':'Plasterer\'s respirator','Каска с забралом':'Hard hat with visor','Майка-сеточка':'Mesh tank top','Строительная куртка':'Construction jacket','Строительный экзоскелет':'Construction exoskeleton','Перчатки с пупырышками':'Dotted grip gloves','Прорезиненные перчатки':'Rubberized gloves','Рукавицы бетонщика':'Concrete worker mittens','Шорты строителя':'Builder\'s shorts','Штаны монтажника':'Rigger\'s trousers','Поножи из арматуры':'Rebar greaves','Кроссовки на стройку':'Site sneakers','Сандалии прораба':'Foreman\'s sandals','Ботинки со стальным носком':'Steel-toe boots','Мастерок':'Trowel','Строительный уровень':'Spirit level','Кувалда прораба':'Foreman\'s sledgehammer','Штукатурит лица.':'Plasters faces.','Ровняет с землёй. Длинный — бьёт первым.':'Levels you to the ground. Long — strikes first.','Аргумент в любом споре на объекте.':'The argument that wins any dispute on site.','Панама с огурцами':'Cucumber bucket hat','Ватник садовода':'Gardener\'s quilted jacket','Садовые перчатки':'Garden gloves','Треники с коленками':'Baggy-knee sweatpants','Калоши':'Galoshes','Соломенная шляпа':'Straw hat','Косынка огородницы':'Gardener\'s kerchief','Сетка пасечника':'Beekeeper\'s veil','Майка «Урожай»':'"Harvest" tank top','Свитер с ромбами':'Diamond-pattern sweater','Костюм пасечника':'Beekeeper suit','Перчатки для рассады':'Seedling gloves','Перчатки огородника':'Gardener\'s work gloves','Рукавицы для крапивы':'Nettle mittens','Бриджи дачника':'Gardener\'s breeches','Штаны для прополки':'Weeding trousers','Брезентовые штаны пасечника':'Beekeeper\'s canvas trousers','Шлёпки на носки':'Flip-flops over socks','Резиновые сабо':'Rubber clogs','Болотные сапоги':'Swamp boots','Серп':'Sickle','Грабли':'Rake','Тяпка-убийца':'Killer hoe','Жатва начинается.':'The harvest begins.','Наступил — получил. Классика.':'Step on it, get hit. A classic.','Пропалывает соперников.':'Weeds out opponents.','Кепка перекупа':'Flipper\'s flat cap','Кожанка перекупа':'Flipper\'s leather jacket','Перчатки перекупа':'Flipper\'s gloves','Спортивки «Три полоски»':'"Three Stripes" track pants','Остроносые туфли':'Pointy shoes','Кепка «Турбо»':'"Turbo" cap','Очки-капли':'Teardrop shades','Шлем раллиста':'Rally helmet','Майка «Тюнинг»':'"Tuning" tank top','Худи шиномонтажа':'Tire shop hoodie','Броня из капота «Волги»':'Volga hood armor','Гоночные перчатки':'Racing gloves','Перчатки автослесаря':'Mechanic gloves','Рукавицы шиномонтажника':'Tire fitter mittens','Гоночные штаны':'Racing pants','Джинсы перекупа':'Flipper\'s jeans','Поножи из бампера':'Bumper greaves','Гоночные кроссовки':'Racing sneakers','Мокасины перекупа':'Flipper\'s loafers','Берцы автомеханика':'Mechanic\'s combat boots','Отвёртка':'Screwdriver','Баллонный ключ':'Lug wrench','Глушитель от «Жигулей»':'Zhiguli muffler','Крестовая. Для особых случаев.':'Phillips head. For special occasions.','Откручивает гайки и зубы.':'Unscrews nuts and teeth.','Ржавый и тяжёлый.':'Rusty and heavy.','Каска диггера':'Digger\'s helmet','Худи диггера':'Digger\'s hoodie','Перчатки диггера':'Digger\'s gloves','Карго-штаны':'Cargo pants','Трекинговые ботинки':'Hiking boots','Капюшон-невидимка':'Invisibility hood','Противогаз диггера':'Digger\'s gas mask','Шлем спелеолога':'Caver\'s helmet','Майка «Подземка»':'"Underground" tank top','Плащ машиниста':'Train driver\'s coat','Кольчуга из жетонов':'Token chainmail','Перчатки скалолаза 2.0':'Climbing gloves 2.0','Перчатки обходчика':'Lineman\'s gloves','Кольчужные краги':'Chainmail gauntlets','Лосины для ползания':'Crawling leggings','Штаны машиниста':'Train driver\'s trousers','Наколенники-латы':'Plate knee guards','Бесшумные мокасины':'Silent moccasins','Кеды на липучке':'Velcro sneakers','Шахтёрские сапоги':'Miner\'s boots','Заточка':'Shiv','Палка от турникета':'Turnstile bar','Шпала':'Railroad tie','Из ложки в столовой метрополитена.':'Made from a spoon in the metro canteen.','Проход запрещён.':'No entry.','Пропитанная креозотом. Пахнет болью.':'Soaked in creosote. Smells like pain.','Шлем с забралом':'Visored helmet','Термостойкая куртка':'Heat-proof jacket','Диэлектрические перчатки':'Dielectric gloves','Термоштаны':'Thermal trousers','Диэлектрические боты':'Dielectric boots','Берет электрика':'Electrician\'s beret','Защитные очки наладчика':'Technician\'s safety goggles','Каска энергетика':'Power engineer\'s hard hat','Майка «220 вольт»':'"220 Volts" tank top','Спецовка энергетика':'Power engineer\'s workwear','Экзоскелет монтажника':'Rigger\'s exoskeleton','Тонкие перчатки наладчика':'Technician\'s thin gloves','Перчатки кочегара':'Stoker\'s gloves','Асбестовые рукавицы':'Asbestos mittens','Лёгкие брюки наладчика':'Technician\'s light trousers','Спецштаны энергетика':'Power engineer\'s work trousers','Асбестовые поножи':'Asbestos greaves','Кеды «Искра»':'"Spark" sneakers','Тапки дежурного':'Duty officer\'s slippers','Боты-изоляторы':'Insulator boots','Кабель под напряжением':'Live cable','Изолятор на палке':'Insulator on a stick','Лопатка турбины':'Turbine blade','Бьётся током. Не трогай голыми руками.':'It shocks. Don\'t touch with bare hands.','Фарфоровый. Звенит о голову.':'Porcelain. Rings against heads.','Снята с турбины. Режет воздух и врагов.':'Taken off a turbine. Cuts air and enemies.','Корона из консервных банок':'Tin-can crown','Мантия из мусорных пакетов':'Trash-bag robe','Перчатки из покрышек':'Tire gloves','Штаны из брезента':'Canvas trousers','Сапоги из покрышек':'Tire boots','Шапка из газеты':'Newspaper hat','Противогаз мусорщика':'Garbage man\'s gas mask','Ведро с рогами':'Horned bucket','Майка «Всё своё ношу с собой»':'"I Carry All I Own" tank top','Пуховик из коробок':'Cardboard puffer','Латы из ванны':'Bathtub plate armor','Митенки бродяги':'Tramp\'s mitts','Перчатки сборщика':'Picker\'s gloves','Кулаки из труб':'Pipe fists','Драные шорты':'Ripped shorts','Ватные штаны свалки':'Dump padded trousers','Поножи из бочек':'Barrel greaves','Разные кеды':'Mismatched sneakers','Тапки-зайцы':'Bunny slippers','Ботинки из шин':'Tire boots','Ножовка':'Hacksaw','Ржавая труба':'Rusty pipe','Чугунная батарея':'Cast-iron radiator','Пилит быстро и неровно.':'Saws fast and crooked.','Ещё в деле.':'Still in business.','Сорок килограммов чистого тепла.':'Forty kilograms of pure warmth.','Шлем экзоскелета':'Exoskeleton helmet','Сервоперчатки':'Servo gloves','Сервоприводы для ног':'Leg servos','Магнитные ботинки':'Magnetic boots','Капюшон снайпера':'Sniper\'s hood','Противогаз спецназа':'Spec-ops gas mask','Тактический шлем с забралом':'Visored tactical helmet','Майка «Нефтяник»':'"Oilman" tank top','Пиджак барона':'Baron\'s jacket','Тактическая броня охраны':'Guard tactical armor','Маскировочные перчатки':'Camo gloves','Перчатки нефтяника':'Oilman gloves','Бронерукавицы':'Armored mittens','Лёгкие тактические штаны':'Light tactical pants','Брюки барона':'Baron\'s trousers','Бронештаны охраны':'Guard armored pants','Тактические кроссовки':'Tactical sneakers','Туфли из крокодила':'Crocodile shoes','Бронеботинки':'Armored boots','Вентиль-кастет':'Valve knuckles','Насосная штанга':'Pump rod','Буровая штанга':'Drill rod','Перекрывает кислород.':'Cuts off your air.','Длинная. Качает нефть и бьёт первой.':'Long. Pumps oil and strikes first.','Пробивает любую броню.':'Pierces any armor.','Очки Калькулятора':'Calculator\'s glasses','Пиджак с калькулятором':'Jacket with a calculator','Перчатки бухгалтера':'Accountant\'s gloves','Брюки бухгалтера':'Accountant\'s trousers','Туфли «Итого»':'"Grand Total" shoes','Капюшон легенды Семилук':'Semiluki legend hood','Корона Семилук':'Crown of Semiluki','Бетонный шлем с забралом':'Visored concrete helmet','Майка «Семилуки»':'"Semiluki" tank top','Плащ хозяина города':'City boss\'s cloak','Экзоскелет «Семилуки»':'"Semiluki" exoskeleton','Перчатки карманника':'Pickpocket gloves','Золотые перчатки хозяина':'Boss\'s golden gloves','Бетонные рукавицы':'Concrete mittens','Шорты чемпиона':'Champion\'s shorts','Брюки хозяина':'Boss\'s trousers','Бетонные латы для ног':'Concrete leg plates','Кроссовки «Последний бой»':'"Final Fight" sneakers','Лаковые штиблеты хозяина':'Boss\'s patent shoes','Бетонные сапоги':'Concrete boots','Калькулятор-кастет':'Calculator knuckles','Счёты':'Abacus','Сейф с годовым отчётом':'Safe with the annual report','Считает удары. Все — в твою пользу.':'Counts the hits. All in your favor.','Костяшки щёлкают, зубы вылетают.':'Beads click, teeth fly.','Тяжесть цифр.':'The weight of numbers.','Бронежилет инкассатора':'Cash courier\'s vest','Капюшон толстовки':'Sweatshirt hood','Самодельный бронежилет':'Homemade body armor','Противогаз из кладовки':'Pantry gas mask','Кольчуга из гаек':'Nut chainmail','Берет десантника':'Paratrooper beret','Худи «Космос»':'"Cosmos" hoodie','Панама бывалого':'Veteran\'s bucket hat','Майка «Ночь»':'"Night" tank top','Тактический шлем':'Tactical helmet','Тельняшка механика':'Mechanic\'s striped shirt','Капюшон механика':'Mechanic\'s hood','Латы повелителя':'Overlord\'s plate','Берет злодея':'Villain\'s beret','Плащ громовержца':'Thunderer\'s cloak','Противогаз грозы':'Storm gas mask','Майка чемпиона района':'District champion tank top','Капюшон легенды':'Legend\'s hood','режет скальпелем':'cuts with a scalpel','бьёт газовым ключом':'whacks with a pipe wrench','раскручивает баллон':'swings the gas canister','впечатывает подстаканник':'slams the glass holder','светит фонарём в лицо':'shines a lantern in the face','обрушивает рельс':'brings down the rail','штукатурит мастерком':'plasters with a trowel','выравнивает уровнем':'levels with a spirit level','забивает кувалдой':'pounds with a sledgehammer','жнёт серпом':'reaps with a sickle','подсовывает грабли':'slips a rake underfoot','пропалывает тяпкой':'weeds with a hoe','тычет отвёрткой':'jabs with a screwdriver','откручивает баллонником':'wrenches with a lug wrench','глушит глушителем':'mufflers','пыряет заточкой':'shanks with a shiv','не пропускает палкой':'blocks with a turnstile bar','кладёт шпалу':'drops a railroad tie','бьёт током':'shocks','звенит изолятором':'clinks with an insulator','рубит лопаткой турбины':'slices with a turbine blade','пилит ножовкой':'saws','лупит трубой':'whacks with a pipe','роняет батарею':'drops the radiator','перекрывает вентилем':'shuts off with a valve','качает штангой':'pumps the rod','бурит штангой':'drills','считает кастетом':'counts with a calculator','щёлкает счётами':'clicks the abacus','обрушивает сейф':'drops the safe',
+'В каждом разделе при первом входе будет короткая подсказка, что там есть.':'Each section shows a short tip on your first visit.','С возвращением!':'Welcome back!','Пройти обучение':'Take the tutorial','Я всё знаю — без обучения':'I know it all — skip','Ты уже играл — пройти обучение заново?':'You have played before — take the tutorial again?','Шаг 1 из 6. Раздай очки характеристик: открой «Бойца», жми «+» и «Сохранить».':'Step 1 of 6. Spend your stat points: open «Fighter», press «+» and «Save».','Шаг 2 из 6. Первый бой: «Бои» → «Районы» → «Драться» со Студентом Петей. За победу дают монеты.':'Step 2 of 6. First fight: «Fights» → «Districts» → «Fight» Student Petya. A win pays coins.','Шаг 3 из 6. На заработанное купи оружие: «Квартал» → «Оружейка» → «Табуретка». Купленное сразу надевается.':'Step 3 of 6. Buy a weapon with your coins: «Block» → «Armory» → «Stool». It is equipped right away.','Шаг 4 из 6. Теперь одежда: «Квартал» → «Вещевой рынок» → «Олимпийка с лампасами».':'Step 4 of 6. Now clothes: «Block» → «Clothing market» → «Striped track jacket».','Шаг 5 из 6. Снятые вещи попадают в рюкзак. «Боец» → «Рюкзак» → «Продать» у старой «Майки-алкоголички».':'Step 5 of 6. Removed items go to the backpack. «Fighter» → «Backpack» → «Sell» the old tank top.','Шаг 6 из 6. Испытай себя на арене: «Бои» → «Арена» → «Классическая», выбери соперника и жми «Драться».':'Step 6 of 6. Test yourself in the arena: «Fights» → «Arena» → «Classic», pick an opponent and press «Fight».','Перочинный нож':'Penknife','Кухонный нож':'Kitchen knife','Топорик':'Hatchet','Финка':'Finka knife','Тесак мясника':'Butcher cleaver','Колун':'Splitting maul','Мачете':'Machete','Пожарный топор':'Fire axe','Секира':'Battle axe','Двуручная секира':'Two-handed axe','Маленький, но острый.':'Small but sharp.','Из маминого ящика.':"From mom's drawer.",'Для дров. И не только.':'For firewood. And more.','Наборная рукоятка, блатной шик.':'Stacked handle, street chic.','Рубит кости как капусту.':'Chops bones like cabbage.','Раскалывает поленья и самомнение.':'Splits logs and egos.','Прорубает путь через джунгли гаражей.':'Cuts a path through the garage jungle.','Снят с пожарного щита. Красный.':'Taken from a fire board. Red.','Полумесяц на древке. Страшно даже смотреть.':'A crescent on a pole. Scary to look at.','Двумя руками и с разбега.':'Two hands and a running start.','прикол':'joke','кастет':'knuckles','клинок':'blade','гибкое':'flexible','дробящее':'blunt','тяжёлое':'heavy','Прикол':'Joke','Кастет':'Knuckles','Клинок':'Blade','Гибкое':'Flexible','Дробящее':'Blunt','Тяжёлое':'Heavy','точное':'precise','медленное':'slow','уворот врага':'enemy dodge','Лаборант Олег':'Lab assistant Oleg','Это не кислота. Наверное.':'It\'s not acid. Probably.','Аппаратчица Зоя':'Operator Zoya','Не трогай вентиль!':'Don\'t touch the valve!','Сторож в противогазе':'Watchman in a gas mask','Дыши глубже.':'Breathe deeper.','Начальник смены Тарас':'Shift boss Taras','Смена закончится — и ты тоже.':'The shift will end. And so will you.','Профессор Реактив':'Professor Reagent','Сейчас будет реакция!':'Here comes the reaction!','Химзавод':'Chemical plant','Промзона за рекой: трубы, цистерны и зелёные лужи. Местные светятся в темноте.':'An industrial zone across the river: pipes, tanks and green puddles. The locals glow in the dark.','Носильщик Рашид':'Porter Rashid','Багаж донесу. Тебя — нет.':'I\'ll carry the luggage. Not you.','Контролёрша Галина':'Inspector Galina','Билетик предъявим!':'Ticket, please!','Гадалка с перрона':'Platform fortune-teller','Вижу синяки в твоём будущем.':'I see bruises in your future.','Проводник Аркадий':'Conductor Arkady','Чай, кофе, нокаут?':'Tea, coffee, knockout?','Начальник вокзала Громов':'Stationmaster Gromov','Поезд дальше не идёт!':'This train terminates here!','Вокзал':'Train station','Перроны, электрички и буфет с вечными беляшами. Тут встречают и провожают — кулаками.':'Platforms, commuter trains and a buffet with eternal pies. People are met and seen off here — with fists.','Подсобник Юрка':'Helper Yurka','Принеси-подай-получи!':'Fetch, carry, get hit!','Прораб Степаныч':'Foreman Stepanych','Сроки горят — и ты сгоришь.':'Deadlines are burning. So will you.','Крановщик Толя':'Crane operator Tolya','Сверху всё видно.':'I see everything from up there.','Сварщица Вера':'Welder Vera','Не смотри на огонёк.':'Don\'t look at the spark.','Застройщик Костромин':'Developer Kostromin','Здесь всё будет моим. И ты тоже.':'All of this will be mine. You too.','Стройка':'Construction site','Недострой на 25 этажей, башенные краны и вечный бетон. Касок на всех не хватает.':'A 25-storey unfinished tower, cranes and endless concrete. Not enough helmets for everyone.','Дачник Семён':'Gardener Semyon','Я тебя граблями!':'I\'ll get you with the rake!','Бабка Нюра с тяпкой':'Granny Nyura with a hoe','Опять по моим грядкам?':'Trampling my beds again?','Пасечник Ефим':'Beekeeper Efim','Пчёлы злые. Я злее.':'The bees are angry. I am angrier.','Банщик Гоша':'Sauna keeper Gosha','Пару поддать?':'More steam?','Председатель Ольга Петровна':'Chairwoman Olga Petrovna','Взносы сдал? Сейчас сдашь.':'Paid your dues? You will now.','Дачи':'Dachas','Садовое товарищество «Ромашка»: грядки, теплицы и бани. Не трогай чужую клубнику.':'The «Chamomile» garden society: vegetable beds, greenhouses and saunas. Hands off other people\'s strawberries.','Перекупщик Дэн':'Car flipper Den','Не бита, не крашена.':'Never crashed, never painted.','Шиномонтажник Артур':'Tyre fitter Artur','Сейчас подкачаю.':'Let me pump you up.','Разборщик Буйвол':'Scrapper Buffalo','Разберу на запчасти.':'I\'ll strip you for parts.','Автоледи Кристина':'Auto lady Kristina','Паркуюсь как дерусь.':'I park the way I fight.','Король авторынка Жека Турбо':'Car market king Zheka Turbo','Турбо-удар — и ты в кювете.':'Turbo punch and you are in the ditch.','Авторынок':'Car market','Ряды с запчастями, разборки и шиномонтаж. Тут торгуются монтировкой.':'Rows of spare parts, scrapyards and tyre shops. Haggling is done with a crowbar.','Баянист Глеб':'Accordion player Gleb','Сыграю на прощание.':'I\'ll play you a farewell.','Дежурная Нинель':'Attendant Ninel','Стоять справа!':'Stand on the right!','Торговец из перехода Миша':'Underpass trader Misha','Три носка по цене двух.':'Three socks for the price of two.','Диггер Крот':'Digger Mole','Я знаю все тоннели.':'I know every tunnel.','Смотритель тоннелей':'Tunnel keeper','Последний поезд ушёл.':'The last train has left.','Метро':'Metro','Подземка: переходы, эскалаторы и сквозняк. Здесь никто не видит, как ты падаешь.':'The underground: passages, escalators and drafts. Nobody sees you fall down here.','Кочегар Вася':'Stoker Vasya','Подкину угольку.':'I\'ll add some coal.','Слесарь Игнат':'Fitter Ignat','Где тут у тебя гайка?':'Where\'s your loose nut?','Электрик Фаза':'Electrician Phase','Не влезай — убьёт.':'Keep out — high voltage.','Инженерша Алла':'Engineer Alla','Давление растёт.':'The pressure is rising.','Директор ТЭЦ Котлов':'Plant director Kotlov','Даю жару!':'Turning up the heat!','ТЭЦ':'Power plant','Градирни, паропроводы и гул турбин. Здесь жарко во всех смыслах.':'Cooling towers, steam pipes and the hum of turbines. It is hot here in every sense.','Металлоломщик Шурик':'Scrap collector Shurik','Сдам тебя на цветмет.':'I\'ll sell you for scrap.','Философ Платон':'Philosopher Platon','Всё тлен. Особенно ты.':'All is dust. Especially you.','Бульдозерист Фрол':'Bulldozer driver Frol','Закопаю под мусором.':'I\'ll bury you in trash.','Королева чаек Марго':'Seagull queen Margo','Мои птички голодны.':'My birds are hungry.','Король Свалки':'King of the Dump','Добро пожаловать в моё королевство.':'Welcome to my kingdom.','Свалка':'Landfill','Горы мусора, чайки и костры. Король свалки не любит гостей.':'Mountains of trash, seagulls and bonfires. The king of the dump hates guests.','Охранник Бармалей':'Guard Barmaley','Посторонним вход воспрещён.':'No trespassing.','Заправщик Ринат':'Fuel man Rinat','Полный бак тумаков.':'A full tank of punches.','Буровик Савелий':'Driller Saveliy','Бурю до дна.':'Drilling to the bottom.','Бухгалтер Нонна':'Accountant Nonna','У меня всё посчитано. Даже твои зубы.':'I count everything. Even your teeth.','Нефтяной барон Злотников':'Oil baron Zlotnikov','Я куплю этот город.':'I\'ll buy this city.','Нефтебаза':'Oil depot','Резервуары, факелы и охрана с собаками. Тут пахнет деньгами и бензином.':'Tanks, flares and guards with dogs. It smells of money and gasoline here.','Швейцар Эдуард':'Doorman Eduard','Вас нет в списке.':'You\'re not on the list.','Телохранитель Шкаф':'Bodyguard Wardrobe','Шеф занят.':'The boss is busy.','Секретарша Анжела':'Secretary Angela','Шеф примет вас… навсегда.':'The boss will see you… forever.','Правая рука Граф':'Right hand Count','Дальше — только я.':'Only I stand in your way.','Саня Калькулятор':'Sanya Calculator','Я всё посчитал. Ты проиграл.':'I calculated everything. You lost.','Семилуки':'Semiluki','Последний рубеж. Над Семилуками — бетонная башня с вертолётной площадкой. Наверху ждёт тот, кто всё посчитал.':'The final frontier. A concrete tower with a helipad looms over Semiluki. At the top waits the one who calculated everything.','Химик-ликвидатор':'Hazmat Liquidator','Проводник поезда':'Train Conductor','Прораб':'Foreman','Дачник-фанатик':'Fanatic Gardener','Перекупщик':'Car Flipper','Диггер':'Urban Digger','Энергетик':'Power Engineer','Король свалки':'King of the Dump','Армейский экзоскелет':'Army Exoskeleton','Калькулятор':'The Calculator','Противогаз ГП-5':'GP-5 gas mask','Костюм химзащиты':'Hazmat suit','Резиновые перчатки до локтя':'Elbow-length rubber gloves','Штаны химзащиты':'Hazmat trousers','Сапоги химзащиты':'Hazmat boots','Капюшон лаборанта':'Lab hood','Респиратор с очками':'Respirator with goggles','Шлем пожарного-химика':'Chem firefighter helmet','Майка «Таблица Менделеева»':'"Periodic Table" tank top','Халат лаборанта':'Lab coat','Свинцовый фартук':'Lead apron','Нитриловые перчатки':'Nitrile gloves','Перчатки лаборанта':'Lab gloves','Свинцовые рукавицы':'Lead mittens','Спортивки «Химик»':'"Chemist" track pants','Рабочие штаны химика':'Chemist work trousers','Свинцовые поножи':'Lead greaves','Кроссовки «Реактив»':'"Reagent" sneakers','Тапки лаборанта':'Lab slippers','Кислотостойкие сапоги':'Acid-proof boots','Скальпель-переросток':'Oversized scalpel','Газовый ключ':'Pipe wrench','Баллон на цепи':'Gas canister on a chain','Точный разрез. Хирург бы не одобрил.':'A precise cut. A surgeon would not approve.','Откручивает всё, включая броню.':'Unscrews everything, armor included.','Пустой. Наверное.':'Empty. Probably.','Фуражка проводника':'Conductor\'s cap','Китель проводника':'Conductor\'s tunic','Белые перчатки проводника':'Conductor\'s white gloves','Брюки проводника с кантом':'Conductor\'s piped trousers','Начищенные ботинки проводника':'Conductor\'s polished shoes','Шапка путейца':'Track worker\'s beanie','Ушанка обходчика':'Lineman\'s ushanka','Каска путейца':'Track worker\'s hard hat','Тельняшка дальнобойщика':'Trucker\'s striped shirt','Худи «Плацкарт»':'"Third Class" hoodie','Жилет путейца с пластинами':'Plated track worker vest','Перчатки-митенки':'Fingerless mitts','Рабочие перчатки путейца':'Track worker gloves','Брезентовые краги':'Canvas gauntlets','Треники «Плацкарт»':'"Third Class" sweatpants','Ватные штаны обходчика':'Lineman\'s padded trousers','Поножи из рессор':'Leaf-spring greaves','Шлёпанцы для поезда':'Train flip-flops','Кеды вокзальные':'Station sneakers','Сапоги обходчика':'Lineman\'s boots','Кастет из подстаканника':'Glass-holder knuckles','Фонарь путейца':'Track lantern','Обрезок рельса':'Rail chunk','Мельхиор. Звенит при ударе.':'Nickel silver. Rings on impact.','Светит и слепит.':'Shines and blinds.','Тяжёлый, как жизнь путейца.':'Heavy as a track worker\'s life.','Белая каска прораба':'Foreman\'s white hard hat','Куртка прораба':'Foreman\'s jacket','Монтажные перчатки':'Rigger gloves','Рабочий комбинезон':'Work overalls','Стальные берцы':'Steel combat boots','Бандана монтажника':'Rigger\'s bandana','Респиратор штукатура':'Plasterer\'s respirator','Каска с забралом':'Hard hat with visor','Майка-сеточка':'Mesh tank top','Строительная куртка':'Construction jacket','Строительный экзоскелет':'Construction exoskeleton','Перчатки с пупырышками':'Dotted grip gloves','Прорезиненные перчатки':'Rubberized gloves','Рукавицы бетонщика':'Concrete worker mittens','Шорты строителя':'Builder\'s shorts','Штаны монтажника':'Rigger\'s trousers','Поножи из арматуры':'Rebar greaves','Кроссовки на стройку':'Site sneakers','Сандалии прораба':'Foreman\'s sandals','Ботинки со стальным носком':'Steel-toe boots','Мастерок':'Trowel','Строительный уровень':'Spirit level','Кувалда прораба':'Foreman\'s sledgehammer','Штукатурит лица.':'Plasters faces.','Ровняет с землёй. Длинный — бьёт первым.':'Levels you to the ground. Long — strikes first.','Аргумент в любом споре на объекте.':'The argument that wins any dispute on site.','Панама с огурцами':'Cucumber bucket hat','Ватник садовода':'Gardener\'s quilted jacket','Садовые перчатки':'Garden gloves','Треники с коленками':'Baggy-knee sweatpants','Калоши':'Galoshes','Соломенная шляпа':'Straw hat','Косынка огородницы':'Gardener\'s kerchief','Сетка пасечника':'Beekeeper\'s veil','Майка «Урожай»':'"Harvest" tank top','Свитер с ромбами':'Diamond-pattern sweater','Костюм пасечника':'Beekeeper suit','Перчатки для рассады':'Seedling gloves','Перчатки огородника':'Gardener\'s work gloves','Рукавицы для крапивы':'Nettle mittens','Бриджи дачника':'Gardener\'s breeches','Штаны для прополки':'Weeding trousers','Брезентовые штаны пасечника':'Beekeeper\'s canvas trousers','Шлёпки на носки':'Flip-flops over socks','Резиновые сабо':'Rubber clogs','Болотные сапоги':'Swamp boots','Серп':'Sickle','Грабли':'Rake','Тяпка-убийца':'Killer hoe','Жатва начинается.':'The harvest begins.','Наступил — получил. Классика.':'Step on it, get hit. A classic.','Пропалывает соперников.':'Weeds out opponents.','Кепка перекупа':'Flipper\'s flat cap','Кожанка перекупа':'Flipper\'s leather jacket','Перчатки перекупа':'Flipper\'s gloves','Спортивки «Три полоски»':'"Three Stripes" track pants','Остроносые туфли':'Pointy shoes','Кепка «Турбо»':'"Turbo" cap','Очки-капли':'Teardrop shades','Шлем раллиста':'Rally helmet','Майка «Тюнинг»':'"Tuning" tank top','Худи шиномонтажа':'Tire shop hoodie','Броня из капота «Волги»':'Volga hood armor','Гоночные перчатки':'Racing gloves','Перчатки автослесаря':'Mechanic gloves','Рукавицы шиномонтажника':'Tire fitter mittens','Гоночные штаны':'Racing pants','Джинсы перекупа':'Flipper\'s jeans','Поножи из бампера':'Bumper greaves','Гоночные кроссовки':'Racing sneakers','Мокасины перекупа':'Flipper\'s loafers','Берцы автомеханика':'Mechanic\'s combat boots','Отвёртка':'Screwdriver','Баллонный ключ':'Lug wrench','Глушитель от «Жигулей»':'Zhiguli muffler','Крестовая. Для особых случаев.':'Phillips head. For special occasions.','Откручивает гайки и зубы.':'Unscrews nuts and teeth.','Ржавый и тяжёлый.':'Rusty and heavy.','Каска диггера':'Digger\'s helmet','Худи диггера':'Digger\'s hoodie','Перчатки диггера':'Digger\'s gloves','Карго-штаны':'Cargo pants','Трекинговые ботинки':'Hiking boots','Капюшон-невидимка':'Invisibility hood','Противогаз диггера':'Digger\'s gas mask','Шлем спелеолога':'Caver\'s helmet','Майка «Подземка»':'"Underground" tank top','Плащ машиниста':'Train driver\'s coat','Кольчуга из жетонов':'Token chainmail','Перчатки скалолаза 2.0':'Climbing gloves 2.0','Перчатки обходчика':'Lineman\'s gloves','Кольчужные краги':'Chainmail gauntlets','Лосины для ползания':'Crawling leggings','Штаны машиниста':'Train driver\'s trousers','Наколенники-латы':'Plate knee guards','Бесшумные мокасины':'Silent moccasins','Кеды на липучке':'Velcro sneakers','Шахтёрские сапоги':'Miner\'s boots','Заточка':'Shiv','Палка от турникета':'Turnstile bar','Шпала':'Railroad tie','Из ложки в столовой метрополитена.':'Made from a spoon in the metro canteen.','Проход запрещён.':'No entry.','Пропитанная креозотом. Пахнет болью.':'Soaked in creosote. Smells like pain.','Шлем с забралом':'Visored helmet','Термостойкая куртка':'Heat-proof jacket','Диэлектрические перчатки':'Dielectric gloves','Термоштаны':'Thermal trousers','Диэлектрические боты':'Dielectric boots','Берет электрика':'Electrician\'s beret','Защитные очки наладчика':'Technician\'s safety goggles','Каска энергетика':'Power engineer\'s hard hat','Майка «220 вольт»':'"220 Volts" tank top','Спецовка энергетика':'Power engineer\'s workwear','Экзоскелет монтажника':'Rigger\'s exoskeleton','Тонкие перчатки наладчика':'Technician\'s thin gloves','Перчатки кочегара':'Stoker\'s gloves','Асбестовые рукавицы':'Asbestos mittens','Лёгкие брюки наладчика':'Technician\'s light trousers','Спецштаны энергетика':'Power engineer\'s work trousers','Асбестовые поножи':'Asbestos greaves','Кеды «Искра»':'"Spark" sneakers','Тапки дежурного':'Duty officer\'s slippers','Боты-изоляторы':'Insulator boots','Кабель под напряжением':'Live cable','Изолятор на палке':'Insulator on a stick','Лопатка турбины':'Turbine blade','Бьётся током. Не трогай голыми руками.':'It shocks. Don\'t touch with bare hands.','Фарфоровый. Звенит о голову.':'Porcelain. Rings against heads.','Снята с турбины. Режет воздух и врагов.':'Taken off a turbine. Cuts air and enemies.','Корона из консервных банок':'Tin-can crown','Мантия из мусорных пакетов':'Trash-bag robe','Перчатки из покрышек':'Tire gloves','Штаны из брезента':'Canvas trousers','Сапоги из покрышек':'Tire boots','Шапка из газеты':'Newspaper hat','Противогаз мусорщика':'Garbage man\'s gas mask','Ведро с рогами':'Horned bucket','Майка «Всё своё ношу с собой»':'"I Carry All I Own" tank top','Пуховик из коробок':'Cardboard puffer','Латы из ванны':'Bathtub plate armor','Митенки бродяги':'Tramp\'s mitts','Перчатки сборщика':'Picker\'s gloves','Кулаки из труб':'Pipe fists','Драные шорты':'Ripped shorts','Ватные штаны свалки':'Dump padded trousers','Поножи из бочек':'Barrel greaves','Разные кеды':'Mismatched sneakers','Тапки-зайцы':'Bunny slippers','Ботинки из шин':'Tire boots','Ножовка':'Hacksaw','Ржавая труба':'Rusty pipe','Чугунная батарея':'Cast-iron radiator','Пилит быстро и неровно.':'Saws fast and crooked.','Ещё в деле.':'Still in business.','Сорок килограммов чистого тепла.':'Forty kilograms of pure warmth.','Шлем экзоскелета':'Exoskeleton helmet','Сервоперчатки':'Servo gloves','Сервоприводы для ног':'Leg servos','Магнитные ботинки':'Magnetic boots','Капюшон снайпера':'Sniper\'s hood','Противогаз спецназа':'Spec-ops gas mask','Тактический шлем с забралом':'Visored tactical helmet','Майка «Нефтяник»':'"Oilman" tank top','Пиджак барона':'Baron\'s jacket','Тактическая броня охраны':'Guard tactical armor','Маскировочные перчатки':'Camo gloves','Перчатки нефтяника':'Oilman gloves','Бронерукавицы':'Armored mittens','Лёгкие тактические штаны':'Light tactical pants','Брюки барона':'Baron\'s trousers','Бронештаны охраны':'Guard armored pants','Тактические кроссовки':'Tactical sneakers','Туфли из крокодила':'Crocodile shoes','Бронеботинки':'Armored boots','Вентиль-кастет':'Valve knuckles','Насосная штанга':'Pump rod','Буровая штанга':'Drill rod','Перекрывает кислород.':'Cuts off your air.','Длинная. Качает нефть и бьёт первой.':'Long. Pumps oil and strikes first.','Пробивает любую броню.':'Pierces any armor.','Очки Калькулятора':'Calculator\'s glasses','Пиджак с калькулятором':'Jacket with a calculator','Перчатки бухгалтера':'Accountant\'s gloves','Брюки бухгалтера':'Accountant\'s trousers','Туфли «Итого»':'"Grand Total" shoes','Капюшон легенды Семилук':'Semiluki legend hood','Корона Семилук':'Crown of Semiluki','Бетонный шлем с забралом':'Visored concrete helmet','Майка «Семилуки»':'"Semiluki" tank top','Плащ хозяина города':'City boss\'s cloak','Экзоскелет «Семилуки»':'"Semiluki" exoskeleton','Перчатки карманника':'Pickpocket gloves','Золотые перчатки хозяина':'Boss\'s golden gloves','Бетонные рукавицы':'Concrete mittens','Шорты чемпиона':'Champion\'s shorts','Брюки хозяина':'Boss\'s trousers','Бетонные латы для ног':'Concrete leg plates','Кроссовки «Последний бой»':'"Final Fight" sneakers','Лаковые штиблеты хозяина':'Boss\'s patent shoes','Бетонные сапоги':'Concrete boots','Калькулятор-кастет':'Calculator knuckles','Счёты':'Abacus','Сейф с годовым отчётом':'Safe with the annual report','Считает удары. Все — в твою пользу.':'Counts the hits. All in your favor.','Костяшки щёлкают, зубы вылетают.':'Beads click, teeth fly.','Тяжесть цифр.':'The weight of numbers.','Бронежилет инкассатора':'Cash courier\'s vest','Капюшон толстовки':'Sweatshirt hood','Самодельный бронежилет':'Homemade body armor','Противогаз из кладовки':'Pantry gas mask','Кольчуга из гаек':'Nut chainmail','Берет десантника':'Paratrooper beret','Худи «Космос»':'"Cosmos" hoodie','Панама бывалого':'Veteran\'s bucket hat','Майка «Ночь»':'"Night" tank top','Тактический шлем':'Tactical helmet','Тельняшка механика':'Mechanic\'s striped shirt','Капюшон механика':'Mechanic\'s hood','Латы повелителя':'Overlord\'s plate','Берет злодея':'Villain\'s beret','Плащ громовержца':'Thunderer\'s cloak','Противогаз грозы':'Storm gas mask','Майка чемпиона района':'District champion tank top','Капюшон легенды':'Legend\'s hood','режет скальпелем':'cuts with a scalpel','бьёт газовым ключом':'whacks with a pipe wrench','раскручивает баллон':'swings the gas canister','впечатывает подстаканник':'slams the glass holder','светит фонарём в лицо':'shines a lantern in the face','обрушивает рельс':'brings down the rail','штукатурит мастерком':'plasters with a trowel','выравнивает уровнем':'levels with a spirit level','забивает кувалдой':'pounds with a sledgehammer','жнёт серпом':'reaps with a sickle','подсовывает грабли':'slips a rake underfoot','пропалывает тяпкой':'weeds with a hoe','тычет отвёрткой':'jabs with a screwdriver','откручивает баллонником':'wrenches with a lug wrench','глушит глушителем':'mufflers','пыряет заточкой':'shanks with a shiv','не пропускает палкой':'blocks with a turnstile bar','кладёт шпалу':'drops a railroad tie','бьёт током':'shocks','звенит изолятором':'clinks with an insulator','рубит лопаткой турбины':'slices with a turbine blade','пилит ножовкой':'saws','лупит трубой':'whacks with a pipe','роняет батарею':'drops the radiator','перекрывает вентилем':'shuts off with a valve','качает штангой':'pumps the rod','бурит штангой':'drills','считает кастетом':'counts with a calculator','щёлкает счётами':'clicks the abacus','обрушивает сейф':'drops the safe',
 'Старые вещи':'Old items',
 'Панамка из детства':'Childhood bucket hat','Толстовка старшего брата':'Big brother\'s hoodie','Перчатки в точку':'Dotted work gloves','Берет школьника':'Schoolboy beret','Телогрейка деда':'Grandpa\'s quilted jacket','Майка «Динамо»':'"Dynamo" tank top','Перчатки дворника':'Janitor gloves','Спортивные шорты':'Gym shorts','Сланцы с носками':'Slides with socks','Капюшон гопника':'Gopnik hood','Олимпийка «СССР»':'"USSR" track jacket','Бронежилет из учебки':'Training-camp vest','Перчатки байкера':'Biker gloves','Штаны с карманами':'Pocket pants','Сапоги-дутыши':'Puffy moon boots','Противогаз с барахолки':'Flea-market gas mask','Плащ детектива':'Detective\'s trench coat','Тельняшка ВДВ':'Paratrooper stripes','Перчатки хоккеиста-любителя':'Amateur hockey gloves','Лосины для йоги':'Yoga leggings','Кроссовки с подсветкой':'Light-up sneakers','Шлем с забралом от мопеда':'Moped visor helmet','Худи «Чемпион»':'"Champion" hoodie','Самопальный бронежилет':'Makeshift body armor','Перчатки уличного бойца':'Street fighter gloves','Бронештаны из картона':'Cardboard armor pants','Высокие кеды':'High-top sneakers','Кепка таксиста':'Taxi driver\'s cap','Майка «Качалка»':'"Gym" tank top','Куртка-бомбер':'Bomber jacket','Тонкие кожаные перчатки':'Thin leather gloves','Перчатки-снарядки':'Bag gloves','Бриджи для бега':'Running capris','Штаны со щитками':'Padded pants','Армейские сапоги':'Army boots','Бархатные мокасины':'Velvet loafers','Ушанка шахтёра':'Miner\'s ushanka','Тельняшка шахтёра':'Miner\'s striped shirt','Брезентовая куртка':'Canvas jacket','Перчатки с вырезами':'Cut-out gloves','Кожаные рукавицы':'Leather mittens','Шорты-бермуды':'Bermuda shorts','Шахтёрские наколенники':'Miner\'s knee pads','Беговые шиповки':'Track spikes','Сапоги-вездеходы':'All-terrain boots','Маска «Синий луч»':'"Blue Ray" mask','Майка-борцовка':'Wrestling singlet','Кожаный жилет с заклёпками':'Studded leather vest','Бинты на кулаках':'Fist wraps','Борцовские налокотники':'Wrestling pads','Трико рестлера':'Wrestler tights','Брюки-карго':'Cargo trousers','Высокие боксёрки':'High boxing boots','Носки-тапки':'Sock slippers','Шлем лётчика-испытателя':'Test pilot helmet','Майка «Байконур»':'"Baikonur" tank top','Тактический жилет космонавта':'Cosmonaut tactical vest','Перчатки-невесомки':'Zero-G gloves','Перчатки космодрома':'Spaceport gloves','Лёгкие штаны пилота':'Pilot light pants','Бронештаны космодесанта':'Space marine pants','Кеды «Гагарин»':'"Gagarin" sneakers','Магнитные сапоги':'Mag boots','Маска ночного вора':'Night thief mask','Худи «Тень»':'"Shadow" hoodie','Кольчуга под плащом':'Chainmail under a cloak','Перчатки-когти':'Claw gloves','Шёлковые перчатки':'Silk gloves','Штаны ниндзя':'Ninja pants','Латные поножи мстителя':'Avenger greaves','Сапоги-ходоки':'Strider boots','Таби-невидимки':'Invisible tabi','Сварочная маска с турбиной':'Turbo welding mask','Олимпийка «Реактор»':'"Reactor" track jacket','Комбинезон механика':'Mechanic coveralls','Перчатки механика':'Mechanic gloves','Клешни-манипуляторы':'Manipulator claws','Шорты на подтяжках':'Suspender shorts','Гидравлические поножи':'Hydraulic greaves','Ракетные кроссовки':'Rocket sneakers','Сапоги с поршнями':'Piston boots','Шлем тёмного рыцаря':'Dark knight helm','Шёлковая рубашка злодея':'Villain\'s silk shirt','Камзол с эполетами':'Coat with epaulets','Перчатки с перстнями':'Ringed gloves','Перчатки дворецкого':'Butler gloves','Шаровары султана':'Sultan\'s harem pants','Латные штаны повелителя':'Overlord plate pants','Туфли с пряжками':'Buckle shoes','Ботфорты':'Jackboots','Шлем викинга':'Viking helmet','Тельняшка громовержца':'Thunderer\'s stripes','Тактический доспех грозы':'Storm tactical armor','Перчатки-молнии':'Lightning gloves','Меховые рукавицы':'Fur mittens','Лёгкие штаны воина':'Warrior light pants','Кольчужные штаны':'Chainmail trousers','Сандалии гладиатора':'Gladiator sandals','Сапоги-громоходы':'Thunder boots','Бетонная маска':'Concrete mask','Худи «Бетон»':'"Concrete" hoodie','Плащ из арматуры':'Rebar cloak','Перчатки чемпиона района':'District champion gloves','Бронекулаки':'Armored fists','Шорты легенды':'Legend\'s shorts','Бетонные штаны':'Concrete trousers','Кроссовки чемпиона района':'District champion sneakers','Сапоги из арматуры':'Rebar boots','Шапочка лаборанта':'Lab cap','Худи «Опасно»':'"Danger" hoodie','Олимпийка химика':'Chemist\'s track jacket','Перчатки-реагенты':'Reagent gloves','Шорты из колбы':'Flask shorts','Галоши химика':'Chemist\'s galoshes','Беретка проводницы':'Conductor\'s beret','Майка «РЖД»':'"Railways" tank top','Плащ дежурного по станции':'Station master\'s coat','Перчатки сцепщика':'Coupler gloves','Брюки-клёш проводника':'Conductor\'s bell-bottoms','Кирзачи путейца':'Track worker\'s kirza boots','Кепка «Стройка века»':'"Build of the Century" cap','Олимпийка «Бетонщик»':'"Concreter" track jacket','Бронежилет прораба':'Foreman\'s body armor','Перчатки крановщика':'Crane operator gloves','Монтажные латы':'Rigger leg plates','Кеды бригадира':'Crew boss sneakers','Шляпа с москитной сеткой':'Mosquito-net hat','Олимпийка «Шесть соток»':'"Six Acres" track jacket','Дождевик':'Raincoat','Перчатки для роз':'Rose gloves','Шорты в цветочек':'Floral shorts','Резиновые сапоги в горошек':'Polka-dot rain boots','Шапка «Турбо»':'"Turbo" beanie','Олимпийка перекупа':'Flipper\'s track jacket','Кожаный плащ авторитета':'Boss\'s leather coat','Перчатки с шипами для руля':'Spiked steering gloves','Шорты автомойщика':'Car-wash shorts','Сапоги автомойщика':'Car-wash boots','Балаклава диггера':'Digger\'s balaclava','Олимпийка «Метрострой»':'"Metrostroy" track jacket','Тактический жилет диггера':'Digger\'s tactical vest','Перчатки для эскалатора':'Escalator gloves','Брюки дежурной':'Duty officer\'s trousers','Болотники диггера':'Digger\'s waders','Каска с фонарём энергетика':'Engineer\'s headlamp helmet','Олимпийка «Ток»':'"Current" track jacket','Халат дежурного инженера':'Duty engineer\'s coat','Перчатки-заземлители':'Grounding gloves','Шорты кочегара':'Stoker\'s shorts','Тапки-изоляторы':'Insulated slippers','Каска из кастрюли с ручкой':'Saucepan helmet','Олимпийка с помойки':'Dumpster track jacket','Пальто из ковра':'Carpet coat','Перчатки разных цветов':'Mismatched gloves','Штаны из мешковины':'Burlap trousers','Сапоги из канистр':'Jerrycan boots','Берет охраны':'Guard\'s beret','Олимпийка «Нефтянка»':'"Oil Base" track jacket','Плащ нефтяного барона':'Oil baron\'s coat','Перчатки с золотыми перстнями':'Gold-ring gloves','Шорты охранника':'Guard\'s shorts','Сапоги нефтяника':'Oilman\'s boots','Берет Сани Калькулятора':'Calculator\'s beret','Олимпийка «Семилуки»':'"Semiluki" track jacket','Тактическая броня Семилук':'Semiluki tactical armor','Перчатки с калькулятором':'Calculator gloves','Лёгкие брюки хозяина':'Boss\'s light trousers','Ботинки хозяина города':'City boss\'s boots','Кирпич':'Brick','Красный, тяжёлый, родной.':'Red, heavy, familiar.','запускает кирпич':'hurls a brick','Тонфа':'Tonfa','Полицейская классика.':'A police classic.','бьёт тонфой':'strikes with a tonfa','Штык-нож':'Bayonet','Снят с автомата на складе.':'Taken off a rifle at the warehouse.','колет штык-ножом':'stabs with a bayonet','Микрофон на шнуре':'Corded microphone','Раз-раз. Проверка.':'Testing, one, two.','бьёт микрофоном':'smacks with a microphone','Телескоп':'Telescope','Посмотри на звёзды. Сейчас увидишь.':'Look at the stars. You\'re about to see some.','бьёт телескопом':'bonks with a telescope','Гарпун':'Harpoon','Длинный и острый. Бьёт первым.':'Long and sharp. Strikes first.','насаживает на гарпун':'skewers with a harpoon','Кусаригама':'Kusarigama','Серп на цепи. Ниндзя с рынка одобряет.':'A sickle on a chain. The market ninja approves.','раскручивает кусаригаму':'whirls a kusarigama','Сварочный аппарат':'Welding torch','Варит швы. И лица.':'Welds seams. And faces.','варит сваркой':'welds','Болгарка':'Angle grinder','Искры во все стороны.':'Sparks everywhere.','режет болгаркой':'cuts with an angle grinder','Кнут':'Whip','Щёлк! Приказы выполняются быстрее.':'Crack! Orders get done faster.','хлещет кнутом':'lashes with a whip','Трезубец':'Trident','Три зуба лучше одного.':'Three prongs beat one.','колет трезубцем':'jabs with a trident','Булава':'Mace','Шипастая. Древняя. Злая.':'Spiky. Ancient. Angry.','бьёт булавой':'clubs with a mace','Крышка люка':'Manhole cover','Чугунная. Круглая. Летит.':'Cast iron. Round. Flies.','швыряет крышку люка':'flings a manhole cover','Бита с бетоном':'Concrete bat','Бита, залитая бетоном.':'A bat filled with concrete.','лупит бетонной битой':'smashes with a concrete bat','Шприц-переросток':'Oversized syringe','Укол на всю голову.':'A shot straight to the head.','колет шприцем':'jabs with a syringe','Семафорный жезл':'Signal baton','Красный — стой. Совсем.':'Red means stop. For good.','тормозит жезлом':'stops with a signal baton','Ведро с раствором':'Bucket of mortar','Застывает быстро.':'Sets fast.','опрокидывает ведро раствора':'dumps a mortar bucket','Вилы':'Pitchfork','Классика сельского спора.':'A classic of rural debate.','тычет вилами':'pokes with a pitchfork','Домкрат':'Car jack','Поднимет машину. И тебя.':'Lifts a car. And you.','поддевает домкратом':'jacks up','Кайло':'Mattock','Для твёрдых пород и лбов.':'For hard rock and hard heads.','долбит кайлом':'picks with a mattock','Самодельная катушка Теслы':'Homemade Tesla coil','Бз-з-зт. Волосы дыбом.':'Bzzzt. Hair on end.','бьёт разрядом':'zaps','Крышка от мусорного бака':'Trash can lid','И щит, и молот.':'Shield and hammer in one.','гремит крышкой бака':'bangs with a trash lid','Кусок трубопровода':'Pipeline chunk','Нефть уже слили.':'The oil\'s already drained.','обрушивает трубопровод':'drops a pipeline','Печать «Утверждено»':'"Approved" stamp','Утверждено. Обжалованию не подлежит.':'Approved. No appeals.','ставит печать':'stamps','Кепка':'Cap','Бандана':'Bandana','Шапка':'Beanie','Берет':'Beret','Панама':'Bucket hat','Капюшон':'Hood','Очки':'Glasses','Противогаз':'Gas mask','Респиратор':'Respirator','Шлем':'Helmet','Каска':'Hard hat','Рыцарский шлем':'Knight helm','Майка':'Tank top','Свитер':'Sweater','Олимпийка':'Track jacket','Рубашка':'Shirt','Куртка':'Jacket','Пиджак':'Blazer','Худи':'Hoodie','Плащ':'Coat','Пуховик':'Puffer jacket','Камуфляж':'Camo jacket','Кольчуга':'Chainmail','Экзоскелет':'Exoskeleton','Тонкие перчатки':'Thin gloves','Перчатки':'Gloves','Рабочие перчатки':'Work gloves','Краги':'Gauntlets','Рукавицы':'Mittens','Шорты':'Shorts','Лосины':'Leggings','Треники':'Sweatpants','Штаны':'Trousers','Джинсы':'Jeans','Брюки':'Slacks','Карго':'Cargo pants','Поножи':'Greaves','Кеды':'Sneakers','Кроссовки':'Trainers','Мокасины':'Moccasins','Сандалии':'Sandals','Сапоги':'Boots','Ботинки':'Shoes','Бетон':'Concrete','Гараж':'Garage','Район':'Hood','Подъезд':'Stairwell','Ларёк':'Kiosk','Пельмень':'Dumpling','Кефир':'Kefir','Батон':'Loaf','Гвоздь':'Nail','Арматура':'Rebar','Турбо':'Turbo','Ракета':'Rocket','Спутник':'Sputnik','Восход':'Sunrise','Буревестник':'Stormbird','Тайфун':'Typhoon','Гром':'Thunder','Молния':'Lightning','Медведь':'Bear','Волк':'Wolf','Сокол':'Falcon','Барсук':'Badger','Ёж':'Hedgehog','Кабан':'Boar','Лось':'Moose','Тигр':'Tiger','Акула':'Shark','Кобра':'Cobra','Скорпион':'Scorpion','Ворон':'Raven','Филин':'Owl','Бульдог':'Bulldog','Ротвейлер':'Rottweiler','Мамонт':'Mammoth','Титан':'Titan','Атлант':'Atlas','Богатырь':'Bogatyr','Витязь':'Champion Knight','Казак':'Cossack','Чемпион':'Champion','Рекорд':'Record','Финиш':'Finish','Старт':'Start','Нокаут':'Knockout','Апперкот':'Uppercut','Хук':'Hook','Джеб':'Jab','Клинч':'Clinch','Раунд':'Round','Ринг':'Ring','Кулак':'Fist','Щит':'Shield','Тротил':'TNT','Динамит':'Dynamite','Вулкан':'Volcano','Метеор':'Meteor','Комета':'Comet','Галактика':'Galaxy','Орбита':'Orbit','Луна':'Moon','Полюс':'Pole','Тундра':'Tundra','Тайга':'Taiga','Байкал':'Baikal','Урал':'Ural','Волга':'Volga','Енисей':'Yenisei','Камаз':'Kamaz','Жигули':'Zhiguli','Москвич':'Moskvich','Трактор':'Tractor','Комбайн':'Combine','Экскаватор':'Excavator','Бульдозер':'Bulldozer','Кран':'Crane','Домна':'Blast Furnace','Мартен':'Open Hearth','Чугун':'Cast Iron','Сталь':'Steel','Свинец':'Lead','Гранит':'Granite','Асфальт':'Asphalt','Шлакоблок':'Cinder Block','Самовар':'Samovar','Баян':'Bayan','Балалайка':'Balalaika','Матрёшка':'Matryoshka','Валенок':'Felt Boot','Шашлык':'Shashlik','Борщ':'Borscht','Квас':'Kvass','Сгущёнка':'Condensed Milk','Тушёнка':'Canned Stew','Шаурма':'Shawarma','Чебурек':'Cheburek','Беляш':'Belyash','Пирожок':'Pirozhok','Огурец':'Pickle','Хрен':'Horseradish',
 'Рогатка':'Slingshot','Пневматический пистолет':'Air pistol','Спортивный лук':'Sport bow','Наган':'Nagant revolver','Арбалет':'Crossbow','Пистолет Макарова':'Makarov pistol','Маузер':'Mauser','Обрез':'Sawn-off shotgun','Пистолет ТТ':'TT pistol','Двустволка деда':'Grandpa\'s double-barrel','Ракетница':'Flare gun','Блочный лук':'Compound bow','Гвоздомёт':'Nail gun','Стечкин':'Stechkin pistol','Гарпунное ружьё':'Harpoon gun','Револьвер «Семилуки»':'"Semiluki" revolver','Камешек в лоб с десяти метров.':'A pebble to the forehead from ten meters.','Пульки жалят как осы.':'Pellets sting like wasps.','Тетива звенит — кто-то плачет.':'The string twangs — someone cries.','Семь патронов и долгая перезарядка.':'Seven rounds and a slow reload.','Один болт — одна проблема меньше.':'One bolt — one less problem.','Старый, надёжный, бьёт точно.':'Old, reliable, accurate.','Деревянная кобура, комиссарский шик.':'Wooden holster, commissar chic.','Два ствола, два аргумента.':'Two barrels, two arguments.','Пробивает бронежилеты из гаражей.':'Punches through garage-made body armor.','Дед на даче держал против воров.':'Grandpa kept it at the dacha for thieves.','Сигнальная ракета прямо в куртку.':'A signal flare right into the jacket.','Блоки, прицел, ни шанса.':'Pulleys, sight, no chance.','Прибивает к стенке. Буквально.':'Nails you to the wall. Literally.','Очередью — и в сторону.':'A burst — and step aside.','С рыбалки на Нефтебазе.':'From fishing at the Oil Depot.','Шесть патронов. Шесть цифр в отчёте.':'Six rounds. Six figures in the report.','стреляет из рогатки':'fires a slingshot','палит из пневматики':'shoots an air pistol','пускает стрелу':'looses an arrow','стреляет из нагана':'fires a Nagant','выпускает болт':'fires a bolt','стреляет из «Макарова»':'fires a Makarov','палит из маузера':'fires a Mauser','стреляет из обреза':'blasts a sawn-off','стреляет из ТТ':'fires a TT','палит из двустволки':'blasts a double-barrel','стреляет из ракетницы':'fires a flare gun','пускает стрелу из блочного лука':'looses a compound arrow','стреляет гвоздями':'shoots nails','даёт очередь из «Стечкина»':'bursts a Stechkin','стреляет гарпуном':'fires a harpoon gun','стреляет из револьвера':'fires a revolver','стрелковое':'ranged','Стрелковое':'Ranged','ПЕРЕЗАРЯДКА':'RELOADING','перезаряжается':'is reloading','и пропускает удар.':'and skips an attack.','урон от Силы и Точности':'damage from Strength and Accuracy',
@@ -2151,7 +2552,7 @@ function netChanged(){if(!state||!state.created||F)return;if(window.__clockSync)
 function anRewarded(onReward){if(AN.busy)return;AN.busy=true;AN.got=false;AN.cb=onReward;try{window.AndroidAds.showRewarded();}catch(e){anEvent('error');}}
 function anInterstitial(){if(state.noAds||AN.busy)return;AN.busy=true;AN.cb=null;try{window.AndroidAds.showInterstitial();}catch(e){anEvent('error');}}
 // кнопка «Назад»: закрыть окно → вернуться в квартал → true, иначе false (приложение спросит про выход)
-window.__anBack=function(){try{if(F)return true;if(!$('#modal').classList.contains('hidden')){const b=[...document.querySelectorAll('#mbox [data-act]')].filter(x=>/^(close|resultOk)$/.test(x.dataset.act)).pop();if(b){b.click();return true;}return false;}if(state.created&&SCREEN!=='camp'){go('camp');return true;}}catch(e){}return false;};
+window.__anBack=function(){try{if($('#tvSet')){tvExit();return true}if(F)return true;if(!$('#modal').classList.contains('hidden')){const b=[...document.querySelectorAll('#mbox [data-act]')].filter(x=>/^(close|resultOk)$/.test(x.dataset.act)).pop();if(b){b.click();return true;}return false;}if(state.created&&SCREEN!=='camp'){go('camp');return true;}}catch(e){}return false;};
 
 // общие функции рекламы для всех площадок
 // межстраничная реклама: не во время обучения, не раньше конца 4-го боя и не чаще раза в 3 минуты (требование модерации ВК п. 5.1.5.2)
@@ -2205,7 +2606,7 @@ async function yaPending(){
 const shopWait=()=>{if(cloudOk())return false;toast('Облако ещё не ответило. Попробуй чуть позже.');return true;};
 async function yaGrant(purchase,announce){
  const P=PRODUCTS[purchase.productID];if(!P)return;
- if(P.coins)state.coins+=packCoins(purchase.productID);
+ if(P.coins)cash((packCoins(purchase.productID)),0);
  if(P.teeth)state.teeth=32;
  if(P.reset)state.resetTokens=(state.resetTokens||0)+1;
  if(P.noAds){state.noAds=true;yaBannerOff();}
@@ -2242,7 +2643,7 @@ function vkShopInit(){
 }
 function grantProduct(id,announce){
  const P=PRODUCTS[id];if(!P)return;
- if(P.coins)state.coins+=packCoins(id);
+ if(P.coins)cash((packCoins(id)),0);
  if(P.teeth)state.teeth=32;
  if(P.reset)state.resetTokens=(state.resetTokens||0)+1;
  if(P.noAds){state.noAds=true;yaBannerOff();}
@@ -3164,7 +3565,7 @@ function renderDue(obj,now){
 function setLoop(fn){stopLoops();const L={alive:true};LOOP=L;const tick=now=>{if(!L.alive)return;if(renderDue(L,now))fn(now/1000);requestAnimationFrame(tick);};requestAnimationFrame(tick);}
 function stopLoops(){if(LOOP)LOOP.alive=false;LOOP=null;}
 let toastT=null;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
-function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.remove('hidden');}
+function modal(html){const box=$('#mbox');box.innerHTML=html;$('#modal').classList.remove('hidden');box.scrollTop=0;phoneLists(box);}
 function closeModal(){$('#modal').classList.add('hidden');}
 // 14.12.2026: меню = нижняя панель (как в мобильных RPG). Здания квартала ведут в Комнату/Город/Работу, «Бои» — в Районы/Арены/Турнир.
 const NAV=[['camp','🏙️','Квартал'],['fighter','🥊','Боец'],['quests','📋','Задания'],['ach','🎖️','Достижения'],['top','📊','Топ'],['fights','⚔️','Бои']];
@@ -3269,7 +3670,7 @@ function whenFree(fn){const go1=()=>{if(!F&&!ST&&state.created&&$('#modal').clas
 function topReward(){if(!topOn()||TOP_RW)return;TOP_RW=true;
  fetch(TOP_URL+'?a=reward',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(topIds())}).then(r=>r.json()).then(d=>{
   if(!d.ok||!d.place||d.place>3)return;const lg=Math.max(0,Math.min(4,d.league|0));const coins=topPrizeCoins(d.place);
-  state.coins+=coins;const en=energyOn()?topPrizeEnergy(d.place,lg):0;if(en){enSync();state.energy+=en;}save();refresh();sfx('level');
+  cash((coins),1);const en=energyOn()?topPrizeEnergy(d.place,lg):0;if(en){enSync();state.energy+=en;}save();refresh();sfx('level');
   whenFree(()=>modal(`<h2 class="pix">Топ недели!</h2><p style="font-size:42px;text-align:center;margin:6px 0">${['🥇','🥈','🥉'][d.place-1]}</p>
    <p>На прошлой неделе ты занял <b>${d.place} место</b> в топе по победам — <b>${TOP_LEAGUES[lg][0]} лига</b> (${d.wins} ${plural(d.wins,'победа','победы','побед')}).</p>
    <p>Награда: <b>+${coins} 🪙</b>${en?` и <b>+${en} ⚡</b>`:''}</p><div style="margin-top:14px"><button data-act="close">Забрать</button></div>`));
@@ -3300,7 +3701,7 @@ function topRender(d){const el=$('#toplist');if(!el)return;const me=state.uid;co
    <span><b>${esc(r.name)}</b>${r.id===me?' <small class="muted">(ты)</small>':''}<br><small class="muted">${TOP_BY==='lvl'?`${r.wins} ${plural(r.wins,'победа','победы','побед')}`:`${r.lvl} ур.`}</small></span></span><b>${tab[3](r.v)}</b></div>`).join('')
   +(d.me&&!inList?`<p class="note"><span>Твоё место:</span> <b>${d.me.rank}</b> / ${d.total} · <b>${tab[3](d.me.v)}</b></p>`:'')
   +`<p class="muted"><small>Всего в топе: ${d.total}</small></p>`;
- el.querySelectorAll('canvas[data-tp]').forEach(cv=>{const r=d.list[+cv.dataset.tp];try{portrait(cv,topChar(r),1);}catch(e){}});
+ phoneTop(el);el.querySelectorAll('canvas[data-tp]').forEach(cv=>{const r=d.list[+cv.dataset.tp];try{portrait(cv,topChar(r),1);}catch(e){}});
  if(LANG()==='en')trNode(el);
 }
 function topWeekInfo(d){const lg=d.league|0;const PL=d.myLeague===lg?state.lvl:[10,25,50,75,100][lg];const P=TOP_PRIZE.map((p,i)=>`${['🥇','🥈','🥉'][i]} ${d.myLeague===lg?'':'до '}${topPrizeCoins(i+1,PL)} 🪙${energyOn()?` + ${topPrizeEnergy(i+1,lg)} ⚡`:''}`).join(' · ');
@@ -3314,13 +3715,12 @@ function topProfile(id){
   if(!d.ok){modal(`<h2 class="pix">Игрок</h2><p class="muted">Игрок скрыт или не найден.</p><div style="margin-top:14px"><button data-act="close">Закрыть</button></div>`);return;}
   const ch=topChar(d.p);const SL=['head','torso','gloves','pants','shoes','weapon'];const SLN={head:'Голова',torso:'Тело',gloves:'Руки',pants:'Ноги',shoes:'Обувь',weapon:'Оружие'};
   modal(`<h2 class="pix">${esc(ch.name)}</h2><p>${RACES[ch.look.race].name}, ${ch.lvl} уровень · побед: <b>${d.p.wins}</b></p>
-   <canvas id="topRoom" class="pixc" width="800" height="400" style="width:100%;height:auto"></canvas>
+   <div class="row" style="margin-bottom:6px"><b style="color:#ffd688">${streetName(d.p.wins)}</b>${cb('visitBig',clubText('Осмотреть хату','Visit home'))}${friendLink(id)}</div><canvas id="topRoom" class="pixc" width="800" height="400" style="width:100%;height:auto"></canvas>
    <h3 style="margin-top:10px">Надето</h3>${SL.map(sl=>`<div class="srow"><span class="muted">${SLN[sl]}</span><span class="slname">${ch.equip[sl]?icTag(ch.equip[sl],34):''}<span>${ch.equip[sl]?esc(ITEMS[ch.equip[sl]].name):'<span class="muted">—</span>'}</span></span></div>`).join('')}
    ${(d.p.tro||[]).length?`<p>🏆 <span>Трофеи боссов:</span> <b>${d.p.tro.length}</b>/16 <small class="muted">${d.p.tro.filter(id=>ITEMS[id]).map(id=>esc(ITEMS[id].name)).join(', ')}</small></p>`:''}
    <p><small class="muted">Обстановка: ${ch.furniture.length?activeFurn(ch.furniture).map(f=>FURN[f].name).join(', '):'голые стены'}</small></p>
    <div style="margin-top:14px"><button data-act="close">Закрыть</button></div>`);
-  const cv=$('#topRoom');if(!cv)return;const g=hdCv(cv);
-  g.drawImage(getRoomBg(ch.furniture),0,0,800,400);const fx=ART_IMG.bg.room?505:470;g.fillStyle='rgba(0,0,0,.3)';g.fillRect(fx-28,368,64,8);drawFighter(g,ch,fx,374,1,'idle',{t:0});
+  phoneVisit();visitCanvas(ch);
   if(LANG()==='en')trNode($('#mbox'));
  }).catch(()=>modal(`<h2 class="pix">Игрок</h2><p class="muted">Не удалось загрузить. Проверь интернет.</p><div style="margin-top:14px"><button data-act="close">Закрыть</button></div>`));
 }
@@ -3340,7 +3740,7 @@ function showOptions(){const S=state.settings;
  <div class="srow"><span><b>Язык</b> / Language</span><button class="mini ${S.lang==='ru'?'':'ghost'}" data-act="setopt" data-arg="lang:ru">Русский</button><button class="mini ${S.lang==='en'?'':'ghost'}" data-act="setopt" data-arg="lang:en">English</button></div>
  ${state.created&&!F?`<div class="srow"><span><b>Начать заново</b><br><small class="muted">Стереть бойца и весь прогресс</small></span><button class="mini danger" data-act="reset">Стереть</button></div>`:''}
  ${AN.on?`<div class="srow"><span><b>Реклама и данные</b><br><small class="muted">Политика конфиденциальности и согласие</small></span><button class="mini ghost" onclick="AndroidAds.openPrivacy()">Открыть</button></div>`:''}
- <div style="margin-top:14px"><button data-act="close">Закрыть</button></div>`);}
+ <div style="margin-top:14px"><button data-act="close">Закрыть</button></div>`);phoneOptions();}
 function applyLang(){
  for(const k in BG_CACHE)delete BG_CACHE[k];ROOM_CACHE={key:'',c:null};
  document.documentElement.lang=LANG();document.title=window.__FIXED_TITLE||tr('Бетонные кулаки');
@@ -3882,7 +4282,7 @@ function scrCreate(){
   <small class="muted">При поражении</small><input type="text" id="ph_lose" maxlength="40" value="${esc(d.phrases.lose)}">
   
  </div></div>`;
- const cv=$('#prev'),g=hdCv(cv);
+ phoneCreate();const cv=$('#prev'),g=hdCv(cv);
  const ch=()=>({look:draft.look,equip:{torso:'tank',pants:'trackpants',shoes:'slippers'},teeth:32});
  setLoop(t=>{bgBlit(g,getBg('yard'),200,30,400,360,0,0,400,360);g.fillStyle='rgba(0,0,0,.3)';g.fillRect(150,340,100,8);drawFighter(g,ch(),190,346,1,'idle',{s:5,t});});
  $('#cname').oninput=e=>draft.name=e.target.value;
@@ -3903,7 +4303,7 @@ function crAct(arg){
 function isVeteran(){try{if(localStorage.getItem('bk_veteran'))return true;}catch(e){}return !!(state&&state.settings&&state.settings.veteran);}
 function markVeteran(){try{localStorage.setItem('bk_veteran','1');}catch(e){}if(state&&state.settings)state.settings.veteran=true;}
 function createChar(){
- const vet=isVeteran();const name=(draft.name||'').trim();if(!name){toast('Без клички на районе никак.');return;}
+ const vet=isVeteran();const name=(draft.name||'').trim();if(!name){if(phoneLayout.matches){phoneSections.make=0;scrCreate();$('#cname').focus()}toast('Без клички на районе никак.');return;}
  const old=state;state=defState();state.settings=old.settings;for(const k of ['noAds','enBig','resetTokens','uid','utok'])if(old[k])state[k]=old[k];state.created=true;state.name=name.slice(0,18);state.look=Object.assign({},draft.look);state.stats=Object.assign({},draft.stats);state.points=draft.pts;
  state.phrases={start:draft.phrases.start||DEF_PHRASES.start,win:draft.phrases.win||DEF_PHRASES.win,lose:draft.phrases.lose||DEF_PHRASES.lose};
  state.inv=['tank','trackpants','slippers'];state.equip.torso='tank';state.equip.pants='trackpants';state.equip.shoes='slippers';
@@ -3925,7 +4325,7 @@ function scrRoom(){
  if(state.job)tips.push(`<div class="note">${Date.now()>=state.job.end?'Смена закончена, забери деньги в «Работе»!':'Сейчас на смене: '+esc(JOBS.find(j=>j.id===state.job.id).name)}</div>`);
  const set=activeSet(state.equip);
  main.innerHTML=`<div class="grid2"><div class="card"><canvas id="roomc" width="800" height="400" class="pixc"></canvas></div>
- <div class="card"><h2 class="pix">Хата</h2>
+ <div class="card"><h2 class="pix">Хата</h2><div class="row">${tvLinks()}</div>
  <p><b>${esc(state.name)}</b>, ${RACES[state.look.race].name.toLowerCase()}, ${state.lvl} уровень.</p>
  <p>Побед: <b>${state.wins}</b> · Поражений: <b>${state.losses}</b></p>
  <p>Обстановка (${activeFurn(state.furniture).length}/9): ${state.furniture.length?activeFurn(state.furniture).map(f=>`<span>${f.name||FURN[f].name}</span>`).join(', '):'<span class="muted">голые стены. Спишь на бетоне. Загляни в «Всё для хаты».</span>'}</p>
@@ -3935,7 +4335,8 @@ function scrRoom(){
  <div class="row" style="margin-top:10px"><button data-act="go" data-arg="arena">На арену</button><button class="ghost" data-act="go" data-arg="districts">По районам</button></div>
  </div></div>`;
  const cv=$('#roomc'),g=hdCv(cv);
- setLoop(t=>{g.drawImage(getRoomBg(),0,0,800,400);const fx=ART_IMG.bg.room?505:470;g.fillStyle='rgba(0,0,0,.3)';g.fillRect(fx-28,368,64,8);drawFighter(g,playerChar(),fx,374,1,'idle',{t});});
+ cv.onclick=e=>{const b=cv.getBoundingClientRect();if(e.clientX>b.left+b.width*.66&&e.clientY>b.top+b.height*.4)tvOpen();else myCard()};
+ setLoop(t=>drawHome(g,playerChar(),t));
 }
 
 // ================= ЭКРАН: БОЕЦ =================
@@ -4056,7 +4457,7 @@ function scrFighter(){
  <div>
   <div class="card fpc"><canvas id="fprev" width="300" height="300" class="pixc"></canvas>${(()=>{const a=power(playerChar()),b=power(ch);return `<div class="fpow">💪 <span>Мощь</span> <b>${b}</b>${b>a?` <b class="up">+${b-a}</b>`:''}</div>`;})()}</div>
  </div></div>`;
- const cv=$('#fprev'),g=hdCv(cv);
+ phoneFighter();const cv=$('#fprev'),g=hdCv(cv);
  setLoop(t=>{bgBlit(g,getBg('arena'),250,80,300,300,0,0,300,300);g.fillStyle='rgba(0,0,0,.35)';g.fillRect(112,286,72,8);drawFighter(g,playerChar(),140,292,1,'guard',{t});});
 }
 function superDesc(s){const p=[];p.push(`мана ${s.cost}`);if(s.hits>1)p.push(`${s.hits} ${s.hits<5?'удара':'ударов'}`);p.push(`урон ×${s.mul}`);if(s.ranged)p.push('стрельба');if(s.nodge)p.push('не увернуться');if(s.stun)p.push('может оглушить');if(s.teeth)p.push('выбивает зубы');if(s.bleed)p.push('кровотечение');if(s.pct)p.push(`снимает ${Math.round(s.pct*100)}% здоровья врага${s.hits>1?' за удар':''} (мимо брони)`);return p.join(', ');}
@@ -4145,6 +4546,14 @@ function campLife(me){
   if(FG.camp_fgY)g.drawImage(FG.camp_fgY,0,0,1600,900);
   for(const p of peds)if(p.p!==yard)drawPed(p);
   if(FG.camp_fgS)g.drawImage(FG.camp_fgS,0,0,1600,900);
+  if(state.tut>=99&&(t-T0)%22<4){
+   const pal=peds.filter(p=>p.p===yard).sort((a,b)=>Math.abs(a.x-hx)-Math.abs(b.x-hx))[0];
+   if(pal&&pal.x>150&&pal.x<1450){
+    const p=pal.p,x=pal.x,y=p.a[1]+(p.b[1]-p.a[1])*(x-p.a[0])/(p.b[0]-p.a[0])-106;
+    g.save();g.font='bold 23px Arial';g.textAlign='center';const say=yardVoice(state.wins),w=g.measureText(say).width+28;
+    g.fillStyle='#13101eed';g.fillRect(x-w/2,y,w,37);g.fillStyle='#ffe1a0';g.fillText(say,x,y+26);g.restore();
+   }
+  }
   // машины
   for(const c of cars){c.x+=c.dir*c.v*dt;const y=c.L.a[1]+(c.L.b[1]-c.L.a[1])*((c.x-c.L.a[0])/(c.L.b[0]-c.L.a[0]));drawCampCar(g,c,c.x,y,t);}
   for(let i=cars.length-1;i>=0;i--){const c=cars[i];if(c.x<-200||c.x>1800){const li=c.L===G.lanes[0]?0:1;cars.splice(i,1);setTimeout(()=>addCar(li),rnd(800,5000));}}
@@ -4174,9 +4583,11 @@ function fTile(mode,ic,name,txt,foot,o={}){return `<div class="atile${o.locked?'
   ${o.locked?'<span class="at-lock">🔒 <span>Скоро</span></span>':''}${o.badge?`<span class="at-bdg">${o.badge}</span>`:''}<div class="at-txt"><h3 class="pix">${ic} <span>${name}</span></h3><p>${txt}</p><div class="at-foot">${foot}</div></div></div>`;}
 function fightLog(){
  const names={arena:'Арена',shadow:'Арена теней',district:'Районы',tour:'Турнир'};
+ const saved=films();
  const rows=(state.fightsLog||[]).map(([t,mode,name,win])=>{
+  const clip=saved.find(f=>f.t===t);
   const d=new Date(t).toLocaleString(LANG()==='en'?'en-GB':'ru-RU',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-  return `<div class="fightEntry"><b>${esc(name)}</b><b class="${win?'fightWon':'fightLost'}">${win?'Победа':'Поражение'}</b><small class="muted">${names[mode]}</small><small class="muted">${d}</small></div>`;
+  return `<div class="fightEntry"><b>${esc(name)}</b><b class="${win?'fightWon':'fightLost'}">${win?'Победа':'Поражение'}</b><small class="muted">${names[mode]}</small><small class="muted">${d}</small></div>${clip?'<details><summary>'+clubText('Разбор боя','Fight breakdown')+'</summary>'+reportBox(clip)+'</details>':''}`;
  }).join('');
  modal(`<h2 class="pix">История боёв</h2>${rows||'<p class="muted">Здесь появятся результаты новых боёв</p>'}<div><button data-act="close">Закрыть</button></div>`);
  $('#mbox').scrollTop=0;
@@ -4186,7 +4597,7 @@ function scrFights(){
  const open=DISTRICTS.filter(d=>!d.locked),beaten=open.filter(d=>(state.dist[d.id]||0)>=5).length,loot=(state.lootPend||[]).length,tro=Object.keys(state.trophies||{}).length;
  const cur=open.find(d=>distOpen(d)&&(state.dist[d.id]||0)<5)||open[0];
  const T=state.tour;const tourFoot=T?'<span>Идёт турнир — заходи!</span>':state.lvl<TOUR_LVL?`<span>С</span> ${TOUR_LVL} <span>уровня</span>`:'<span>Можно записаться</span>';
- main.innerHTML=`${gearLagNote()}<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><h2 style="margin:0" class="pix">⚔️ <span>Бои</span></h2><button class="mini ghost" data-act="fightLog">История боёв</button></div><p class="muted fsub">Куда идём драться?</p>
+ main.innerHTML=`${gearLagNote()}<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px"><h2 style="margin:0" class="pix">⚔️ <span>Бои</span></h2><div class="row">${cb('clubHub',clubText('Во дворе','Block'))}<button class="mini ghost" data-act="fightLog">История боёв</button></div></div><p class="muted fsub">Куда идём драться?</p>
  <div class="ahub fhub">${fTile('districts','🏚️','Районы','Главы районов, их комплекты и трофеи. Сюжет и первые бои.',`🏆 <span>Трофеи:</span> ${tro}/16 · <span>Районы:</span> ${beaten}/${open.length}`,{badge:loot?'🎁 '+loot:''})}
  ${fTile('arenas','⚔️','Арена','Классическая, Арена теней и Онлайн-арена — выбирай, где драться.',topOn()?`🥊 <span>Побед:</span> ${state.wins||0} · ${arLabel(state.arPts|0,SHADOWS&&SHADOWS.rank)}`:`🥊 <span>Побед:</span> ${state.wins||0}`)}
  ${fTile('tour','🏆','Турнир','Сетка на выбывание: несколько боёв подряд, большой приз победителю.',tourFoot,{badge:T?'!':''})}
@@ -4302,7 +4713,7 @@ function shadowsHtml(){const S=SHADOWS;let body;const me=S&&S.ar!=null?S.ar:(sta
  return `<h2 class="pix">👥 <span>Арена теней</span></h2><p class="muted">Копии настоящих игроков близкого рейтинга — их вещи, прокачка и суперудар. Характеристики не видны, только мощь. Побеждай — набирай очки и поднимайся в лигах.</p>
  ${arHeadHtml()}<p>💪 <span>Твоя мощь:</span> <b>${power(playerChar())}</b></p>${body}
  <div style="margin-top:12px"><button class="ghost" data-act="shadowReroll">🔄 <span>Другие тени</span></button></div>${arLogHtml()}`;}
-function shadowsRender(){const el=$('#shadows');if(!el)return;el.innerHTML=shadowsHtml();el.querySelectorAll('canvas[data-si]').forEach(cv=>portrait(cv,SHADOWS.list[+cv.dataset.si],3));if(LANG()==='en')trNode(el);}
+function shadowsRender(){const el=$('#shadows');if(!el)return;el.innerHTML=shadowsHtml();phoneShadows(el);el.querySelectorAll('canvas[data-si]').forEach(cv=>portrait(cv,SHADOWS.list[+cv.dataset.si],3));if(LANG()==='en')trNode(el);}
 function shadowFight(i){const b=SHADOWS&&SHADOWS.list[+i];if(!b)return;
  preFight(b,'arena',{bg:'arena',hideStats:1,title:`${state.name} — ${b.name}`,onEnd:B=>{const r=finishFightCommon(B,b,{ctx:'arena',shadow:true});state.tutArena=1;
   if(SHADOWS){const k=SHADOWS.list.indexOf(b);if(k>=0)SHADOWS.list.splice(k,1);}
@@ -4319,7 +4730,7 @@ let AR_RW=false;
 function arReward(){if(!topOn()||AR_RW)return;AR_RW=true;
  fetch(TOP_URL+'?a=areward',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(topIds())}).then(r=>r.json()).then(d=>{
   if(!d||!d.ok||d.none)return;const lg=Math.max(0,Math.min(3,d.league|0));const mul=arPlaceMul(d.rank|0,d.n|0);const coins=arPrizeCoins(lg,mul);const en=energyOn()?AR_EN[lg][arPlaceIdx(d.rank|0,d.n|0)]:0;
-  state.coins+=coins;if(en){enSync();state.energy+=en;}save();refresh();sfx('level');
+  cash((coins),2);if(en){enSync();state.energy+=en;}save();refresh();sfx('level');
   whenFree(()=>modal(`<h2 class="pix">Арена теней: итоги недели</h2><p style="font-size:42px;text-align:center;margin:6px 0">${AR_LGS[lg][0]}</p>
    <p><span>Твоя лига прошлой недели:</span> <b>${AR_LGS[lg][1]}</b> · <b>${d.pts|0}</b> <span>очков</span> · <span>место</span> <b>#${d.rank|0}</b>${d.n?` <span>из</span> ${d.n|0}`:''}</p>${mul>1?`<p>🏅 <span>Бонус за место:</span> <b>×${mul}</b></p>`:''}
    <p><span>Награда:</span> <b>+${coins} 🪙</b>${en?` <span>и</span> <b>+${en} ⚡</b>`:''}</p><p class="muted"><small>В новой неделе очки делятся пополам — догоняй!</small></p><div style="margin-top:14px"><button data-act="close">Забрать</button></div>`));
@@ -4330,7 +4741,7 @@ function arPrizesModal(){modal(`<h2 class="pix">🎁 Награды лиг</h2><
  ${[['🥇 1','×3'],['🥈🥉 2–3','×2'],['4–10','×1.5'],['<span>Лучшие 10% игравших</span>','×1.25']].map(r=>`<div class="srow"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}
  ${energyOn()?`<h3 style="margin-top:12px">⚡ <span>Энергия по местам</span></h3><div class="srow"><small class="muted"><span>Лига</span></small><small class="muted"><span>обычн. · 10% · 4–10 · 2–3 · 1</span></small></div>${AR_LGS.map((L,i)=>1?`<div class="srow"><span>${L[0]} ${L[1]}</span><b>${AR_EN[i].join(' · ')}</b></div>`:'').join('')}`:''}
  <p class="muted"><small>Бонус умножает монеты лиги (энергия — по таблице выше). Мест в Платине — 100 или 2% от игравших за неделю, если игроков много.</small></p>
- <p class="muted"><small>Ступени III → II → I внутри лиги показывают, сколько осталось до следующей. Если твою тень побеждают — ты теряешь немного очков, если она отбивается — получаешь.</small></p><div style="margin-top:14px"><button data-act="close">Закрыть</button></div>`);}
+ <p class="muted"><small>Ступени III → II → I внутри лиги показывают, сколько осталось до следующей. Если твою тень побеждают — ты теряешь немного очков, если она отбивается — получаешь.</small></p><div style="margin-top:14px"><button data-act="close">Закрыть</button></div>`);phonePrizes();}
 
 // кнопки «← Все бои» / «← В квартал» сверху у разделов (их экраны перерисовываются сами — оборачиваем)
 {const wrap=(f,btn)=>function(){const r=f.apply(this,arguments);if(!state.job&&!main.querySelector('.backbar')&&!$('#pfA')&&!F)main.insertAdjacentHTML('afterbegin',`<div class="backbar">${btn()}</div>`);return r;};
@@ -4424,7 +4835,7 @@ function scrTour(){
 }
 function tourJoin(){
  if(state.coins<tourFee()||state.lvl<TOUR_LVL||state.teeth<TOUR_TEETH)return;
- state.coins-=tourFee();const L=state.lvl;const ents=[{p:true}];for(let i=0;i<7;i++){let b,n=0;do b=genBot(clamp(L+ri(-1,1),1,MAX_LVL),{pro:1});while(ents.some(e=>e.name===b.name)&&n++<30);ents.push(b);}
+ cash(-(tourFee()),3);const L=state.lvl;const ents=[{p:true}];for(let i=0;i<7;i++){let b,n=0;do b=genBot(clamp(L+ri(-1,1),1,MAX_LVL),{pro:1});while(ents.some(e=>e.name===b.name)&&n++<30);ents.push(b);}
  const order=[0,1,2,3,4,5,6,7].sort(()=>Math.random()-.5);
  state.tour={ents,hist:[order],round:0};save();sfx('coin');go('tour');
 }
@@ -4435,11 +4846,11 @@ function tourFight(){
   if(r.won){
    const next=[];for(let k=0;k<al.length;k+=2){const a=al[k],b=al[k+1];if(a===0||b===0)next.push(0);else next.push(simulate(T.ents[a],T.ents[b]).winner===0?a:b);}
    T.hist.push(next);T.round++;
-   if(next.length===1){const cn=state.cnt||(state.cnt={});cn.tours=(cn.tours||0)+1;const pz=tourPrize(3),tx=tourXp();state.coins+=pz;r.coins+=pz;const ups=addXp(tx);r.xp+=tx;r.ups=r.ups.concat(ups);extra=`<p class="note">🏆 <b>Ты чемпион «Бетонной лиги»!</b> +${pz} 🪙, +${tx} опыта.</p>`;state.tour=null;}
+   if(next.length===1){const cn=state.cnt||(state.cnt={});cn.tours=(cn.tours||0)+1;const pz=tourPrize(3),tx=tourXp();cash((pz),3);r.coins+=pz;const ups=addXp(tx);r.xp+=tx;r.ups=r.ups.concat(ups);extra=`<p class="note">🏆 <b>Ты чемпион «Бетонной лиги»!</b> +${pz} 🪙, +${tx} опыта.</p>`;state.tour=null;}
    else extra=`<p class="note">Проходишь дальше: ${ROUND_NAMES[T.round]}.</p>`;
   } else {
    const prize=tourPrize(T.round);TOUR_RETRY={tour:JSON.parse(JSON.stringify(T)),prize};
-   state.coins+=prize;r.coins+=prize;extra=`<p class="note">Вылет на стадии «${ROUND_NAMES[T.round]}».${prize?` Утешительный приз: ${prize} 🪙.`:''}</p>`+(adsAvailable()?`<p><button class="ghost" id="adRetry" data-act="tourRetry">📺 Ещё шанс: переиграть бой за рекламу</button></p>`:'');state.tour=null;
+   cash((prize),3);r.coins+=prize;extra=`<p class="note">Вылет на стадии «${ROUND_NAMES[T.round]}».${prize?` Утешительный приз: ${prize} 🪙.`:''}</p>`+(adsAvailable()?`<p><button class="ghost" id="adRetry" data-act="tourRetry">📺 Ещё шанс: переиграть бой за рекламу</button></p>`:'');state.tour=null;
   }
   save();showResult(r,extra,'tour');}});
 }
@@ -4571,7 +4982,7 @@ function preFight(opp,back,opts){
  const wn=c=>c.equip&&c.equip.weapon?ITEMS[c.equip.weapon].name:'кулаки';
  const col=(c,S,O,id)=>`<div class="card pf-side${opts.hideStats?' pf-hid':''}"><canvas id="${id}" width="240" height="250" class="pixc"></canvas>
   <h3 style="margin-top:10px">${c.isBoss?'👑 ':''}${esc(c.name)}</h3><small class="muted">${c.lvl} ур. · ${RACES[c.look.race].name} · ${esc(wn(c))}</small>
-  <div class="pf-stats">${opts.hideStats?(()=>{const a=power(c),b=power(c===pc?opp:pc);return `<div class="pfr ${a>b?'better':a<b?'worse':''}"><span>💪 <span>Мощь</span></span><b>${a}</b></div>`;})():S.map((r,i)=>{const cmp=r[2]>O[i][2]+1e-9?'better':r[2]<O[i][2]-1e-9?'worse':'';return `<div class="pfr ${cmp}"><span>${r[0]}</span><b>${r[1]}</b></div>`;}).join('')}</div></div>`;
+  <div class="pf-stats">${opts.hideStats?(()=>{const a=power(c),b=power(c===pc?opp:pc);return `<div class="pfr ${a>b?'better':a<b?'worse':''}"><span>💪 <span>Мощь</span></span><b>${a}</b></div>`;})():S.map((r,i)=>{const cmp=r[2]>O[i][2]+1e-9?'better':r[2]<O[i][2]-1e-9?'worse':'';return `<div class="pfr ${cmp}"><span>${phoneLayout.matches&&i===6?clubText('👊 Урон','👊 Dmg'):r[0]}</span><b>${r[1]}</b></div>`;}).join('')}</div></div>`;
  main.innerHTML=`<div class="ftitle pix">${esc(opts.title||'Бой')}</div><div class="pf">${col(pc,A,B,'pfA')}
   <div class="pf-mid"><div class="pix vs">VS</div><div style="text-align:center">${chanceHtml(ch)}</div>
   <button data-act="preStart" class="pix pf-go" style="font-size:12px;padding:14px 16px">НАЧАТЬ БОЙ${energyOn()&&!enFree()?`<small style="display:block;font-size:10px;opacity:.85;margin-top:6px;font-family:inherit">−${EN_FIGHT} ⚡</small>`:''}</button>  <small class="muted" style="text-align:center">${opts.hideStats?'Характеристики тени скрыты — видна только мощь.':'Зелёным: где ты сильнее. Уворот и крит посчитаны против этого соперника.'}</small></div>
@@ -4594,7 +5005,7 @@ function anim(ms,fn){return new Promise(res=>{if(!F){res();return;}F.timers.push
 const wait=ms=>anim(ms,null);
 function startFight(opp,opts){
  ON_PRE=false;stopLoops();closeModal();setMusic('fight');
- const pc=playerChar();const B=createBattle(pc,opp);
+ const pc=opts.pc||playerChar();const B=createBattle(pc,opp);
  const sp=state.settings.fspeed||1;
  main.innerHTML=`<div class="fightwrap"><div class="ftitle pix">${esc(opts.title||'Бой')}</div>
  <canvas id="fc" width="800" height="400" class="pixc"></canvas>
@@ -4602,16 +5013,22 @@ function startFight(opp,opts){
  <div id="flog" class="flog"></div></div>`;
  $('#nav').classList.add('locked');
  const cv=$('#fc'),ctx=hdCv(cv);
+ setupView(pc,opp,B,cv,ctx,opts.bg,sp);
+ F.scene=opts.bg;F.exhibition=opts.exhibition;F.tape=[];F.style=state.settings.pose||0;
+ F.cast=JSON.parse(JSON.stringify([pc,opp]));
+ renderTop();fitFight();nextFrame();runFight(opts);
+}
+function setupView(pc,opp,B,cv,ctx,scene,sp){
  const mkV=(ch,f,x,facing)=>({ch,f,x,baseX:x,y:GROUND,facing,pose:'guard',flash:0,hp:f.maxHp,hpShow:f.maxHp,mana:0,teeth:f.teeth,wtype:ch.equip&&ch.equip.weapon?ITEMS[ch.equip.weapon].look.type:'fists',bubble:null,stars:0,aura:0,fall:0});
- F={B,cv,ctx,bg:getBg(opts.bg||'arena'),speed:sp,timers:[],parts:[],texts:[],decals:[],shake:0,banner:null,t:0,top:0,log:[],last:performance.now(),alive:true,dark:0,flashScr:0,flashCol:'255,255,255',rings:[],lines:[],slowT:0,crowd:0,
+ F={B,cv,ctx,bg:getBg(scene||'arena'),speed:sp,timers:[],parts:[],texts:[],decals:[],shake:0,banner:null,t:0,top:0,log:[],last:performance.now(),alive:true,dark:0,flashScr:0,flashCol:'255,255,255',rings:[],lines:[],slowT:0,crowd:0,
   fs:[mkV(pc,B.f[0],250,1),mkV(opp,B.f[1],550,-1)],shots:[]};
- renderTop();fitFight();requestAnimationFrame(fightFrame);
- runFight(opts);
+
 }
 // низкий экран (телефон боком): сцена боя вместе с кнопками скорости помещается целиком, без прокрутки
 function fitFight(){const cv=$('#fc');if(!cv)return;cv.style.width='';cv.style.margin='';if(matchMedia('(max-height:500px) and (orientation:landscape)').matches)return;const r=cv.getBoundingClientRect(),c=document.querySelector('.fctrl'),m=main.getBoundingClientRect();if(!r.height)return;
  const free=m.bottom-r.top-(c?c.getBoundingClientRect().height:0)-14;if(innerHeight<=640&&innerWidth>innerHeight&&r.height>free&&free>80){cv.style.width=(100*free/r.height).toFixed(1)+'%';cv.style.margin='0 auto';}}
 addEventListener('resize',()=>{if(F)fitFight();});
+function nextFrame(){const session=F;requestAnimationFrame(t=>{if(F===session)fightFrame(t)})}
 function fightFrame(now){
  if(!F||!F.alive)return;
  const dt=YA.paused?0:clamp((now-F.last)/1000,0,.05);F.last=now;const gdt=dt*F.speed*(F.slowT>0&&F.speed<8?.35:1);F.t+=dt;
@@ -4626,7 +5043,7 @@ function fightFrame(now){
  for(let i=F.texts.length-1;i>=0;i--){const t=F.texts[i];t.life-=gdt;t.y-=40*gdt;if(t.life<=0)F.texts.splice(i,1);}
  if(F.banner){F.banner.life-=gdt;if(F.banner.life<=0)F.banner=null;}
  if(renderDue(F,now))drawFight();
- requestAnimationFrame(fightFrame);
+ nextFrame();
 }
 function drawFight(){
  const c=F.ctx;c.save();if(F.shake>0)c.translate(Math.round(rnd(-F.shake,F.shake)),Math.round(rnd(-F.shake,F.shake)));
@@ -4647,9 +5064,10 @@ function drawFight(){
  drawShots(c);
  for(const r of F.rings){c.strokeStyle=r.c;c.globalAlpha=Math.max(0,Math.min(1,r.life*2.5));c.lineWidth=Math.max(2,10*r.life);c.beginPath();c.ellipse(r.x,r.y,r.r,r.r*.45,0,0,Math.PI*2);c.stroke();c.globalAlpha=1;}
  c.textAlign='center';
- for(const t of F.texts){c.font=`${Math.round(t.size*1.3)}px "Press Start 2P", monospace`;c.globalAlpha=Math.min(1,t.life*2);c.fillStyle='#000';c.fillText(t.txt,t.x+2,t.y+2);c.fillStyle=t.c;c.fillText(t.txt,t.x,t.y);c.globalAlpha=1;}
+ if(!F.replay)for(const t of F.texts){c.font=`${Math.round(t.size*1.3)}px "Press Start 2P", monospace`;c.globalAlpha=Math.min(1,t.life*2);c.fillStyle='#000';c.fillText(t.txt,t.x+2,t.y+2);c.fillStyle=t.c;c.fillText(t.txt,t.x,t.y);c.globalAlpha=1;}
  c.restore();
  if(F.flashScr>0){c.fillStyle=`rgba(${F.flashCol},${Math.min(.85,F.flashScr)})`;c.fillRect(0,0,800,400);}
+ if(F.replay)return;
  drawHud(c);
  for(const V of F.fs)if(V.bubble)drawBubble(c,V);
  if(F.banner){const b=F.banner;const sc=1+Math.max(0,b.life-(b.max-.2))*3;c.save();c.translate(400,200);c.scale(sc,sc);c.textAlign='center';c.font='32px "Press Start 2P", monospace';const bt=tr(b.txt);c.fillStyle='#000';c.fillText(bt,4,4);c.fillStyle=b.c;c.fillText(bt,0,0);c.restore();}
@@ -4684,10 +5102,10 @@ async function runFight(opts){
  sfx('bell');F.banner={txt:'ДЕРИСЬ!',life:1.2,max:1.2,c:'#ffcc33'};
  P.bubble={txt:P.ch.phrases.start,life:1.8};await wait(800);O.bubble={txt:O.ch.phrases.start,life:1.8};await wait(1300);
  addLog('Бой начался!');
- while(!F.B.done){const evs=stepBattle(F.B);for(const ev of evs)await playEvent(ev);}
+ while(!F.B.done){const evs=stepBattle(F.B);F.tape.push(...evs);for(const ev of evs)await playEvent(ev);}
  await wait(200);
  $('#nav').classList.remove('locked');
- opts.onEnd(F.B);
+ archiveFight(F.B);opts.onEnd(F.B);
 }
 async function playEvent(ev){
  if(ev.t==='attack')return playAttack(ev);
@@ -4701,7 +5119,11 @@ async function playEvent(ev){
   addLog(`${nm(V)} ${ev.kind==='laugh'?'не может перестать ржать с курицы':ev.kind==='slip'?'поднимается после рыбы':'приходит в себя'} и пропускает ход.`,'eff');await wait(650);}
  else if(ev.t==='end'){
   const W=F.fs[ev.winner],L=F.fs[1-ev.winner];L.pose='ko';L.fall=0;sfx('ko');F.shake=12;F.banner={txt:'НОКАУТ!',life:1.6,max:1.6,c:'#ff3b2a'};
-  await anim(380,p=>L.fall=p);W.pose='win';W.bubble={txt:W.ch.phrases.win,life:2.4};addLog(`${nm(W)} побеждает!`,'sup');
+  await anim(380,p=>L.fall=p);W.pose='win';if(ev.winner===0&&F.style){const style=F.style;
+ anim(2100,p=>{const beat=Math.sin(p*Math.PI*6);
+ W.dy=style===1?-Math.abs(beat)*22:0;W.x=W.baseX+beat*12;
+ W.pose=p===1?'win':style===1?(beat>0?'win':'step'):(beat>0?'strike':'windup')});}
+ W.bubble={txt:W.ch.phrases.win,life:2.4};addLog(`${nm(W)} побеждает!`,'sup');
   await wait(1000);L.bubble={txt:L.ch.phrases.lose,life:1.8};await wait(1500);
  }
 }
@@ -4807,13 +5229,14 @@ function fightRewards(bot,won){
  const m=RACES[state.look.race].xpMul||1;return {xp:Math.round(xp*m),coins:Math.round(coins*m)};
 }
 function finishFightCommon(B,bot,o={}){
+ oldEnemy(B,bot,o);
  const won=B.winner===0;const pf=B.f[0];let {xp,coins}=fightRewards(bot,won);
  xp=Math.round(xp*(o.xpMul||1));coins=o.noCoins?0:Math.round(coins*(o.coinMul||1));
  const inFight=Math.min(pf.teethLost,state.teeth);let extra=0;if(!won)extra=Math.min(ri(1,2),state.teeth-inFight);
- state.teeth-=inFight+extra;state.coins+=coins;const ups=addXp(xp);if(won)state.wins++;else state.losses++;
- state.fightsLog=[[Date.now(),o.shadow?'shadow':o.ctx,String(bot.name||'').slice(0,40),+won],...(state.fightsLog||[]).slice(0,9)];
+ state.teeth-=inFight+extra;cash((coins),4);const ups=addXp(xp);if(won)state.wins++;else state.losses++;
+ state.fightsLog=[[F?.report?.t||Date.now(),o.shadow?'shadow':o.ctx,String(bot.name||'').slice(0,40),+won],...(state.fightsLog||[]).slice(0,9)];
  // бонус за самую первую победу
- let firstWin=0;if(won&&state.wins===1){firstWin=100;state.coins+=firstWin;}
+ let firstWin=0;if(won&&state.wins===1){firstWin=100;cash((firstWin),5);}
  // синяки: поражение — сильно, тяжёлая победа — чуть-чуть
  const hpLeft=pf.hp/pf.maxHp;if(!won)state.bruises=Math.min(3,(state.bruises||0)+2);else if(hpLeft<.4)state.bruises=Math.min(3,(state.bruises||0)+1);
  if(!won||hpLeft<.4)state.bruiseT=Date.now();
@@ -4838,7 +5261,7 @@ function showResult(r,extra,back){
  let lv='';if(r.ups&&r.ups.length){sfx('level');lv=r.ups.map(L=>{const s=null;return `<p class="note">⬆️ <b>${L} уровень!</b> +${ptsFor(L)-ptsFor(L-1)} очков характеристик.${energyOn()?` +${enLvlBonus(L)} ⚡.`:''}${s?` Открыт супер-удар «${s.name}».`:''}${L===MAX_LVL?' Это максимальный уровень. Ты легенда района!':''}</p>`;}).join('');}
  else if(r.won)sfx('coin');
  if(r.won&&r.coins>0)adPreloadRewarded();
- modal(`<h2 class="pix ${r.won?'win':'lose'}">${r.won?'ПОБЕДА!':'ПОРАЖЕНИЕ'}</h2><div class="resrow"><ul>${lines.join('')}</ul><canvas id="rpor" width="80" height="104"></canvas></div>${lv}${extra||''}${warn}<div class="row">${adsAvailable()&&r.won&&r.coins>0?`<button class="ghost" id="adDouble" data-act="adDouble" data-arg="${r.coins}">📺 Реклама: ×2 монеты (+${r.coins} 🪙)</button>`:''}<button data-act="resultOk" data-arg="${back}">Дальше</button>${!r.won&&state.tut>=99?`<button class="ghost" data-act="resultUp" data-arg="${back}">💪 <span>Стать сильнее</span></button>`:''}</div>`);
+ modal(`<h2 class="pix ${r.won?'win':'lose'}">${r.won?'ПОБЕДА!':'ПОРАЖЕНИЕ'}</h2><div class="resrow"><ul>${lines.join('')}</ul><canvas id="rpor" width="80" height="104"></canvas></div>${lv}${extra||''}${warn}${F?.rival?'<p>⚔ '+clubText('Заклятый враг','Nemesis')+' · '+esc(F.rival.name)+' '+F.rival.w+':'+F.rival.l+'</p>':''}${F?.report?'<details><summary>'+clubText('Разбор боя','Fight breakdown')+'</summary>'+reportBox(F.report)+'</details>':''}<div class="row">${adsAvailable()&&r.won&&r.coins>0?`<button class="ghost" id="adDouble" data-act="adDouble" data-arg="${r.coins}">📺 Реклама: ×2 монеты (+${r.coins} 🪙)</button>`:''}<button data-act="resultOk" data-arg="${back}">Дальше</button>${!r.won&&state.tut>=99?`<button class="ghost" data-act="resultUp" data-arg="${back}">💪 <span>Стать сильнее</span></button>`:''}</div>`);
  portrait($('#rpor'),playerChar(),2);
  refresh();
 }
@@ -4884,8 +5307,8 @@ function showLoginBonus(){const P=loginPending();if(!P)return;
  modal(`<h2 class="pix">Бонус за вход</h2><p>Заходи каждый день подряд — награда растёт. Пропустишь день — начнёшь сначала.</p>${loginCalendar()}
  <p style="margin-top:12px">Сегодня, день ${P.day}: <b>+${P.coins} 🪙</b>${P.day===7?' и случайная вещь':''}</p>
  <div class="row">${adsAvailable()?`<button class="ghost" data-act="loginClaim" data-arg="ad">📺 Забрать ×2 за рекламу</button>`:''}<button data-act="loginClaim" data-arg="1">Забрать</button></div>`);}
-function loginClaim(mul){const P=loginPending();if(!P)return;const coins=P.coins*mul;state.coins+=coins;let item=null;
- if(P.day===7){item=loginItem();if(item)state.inv.push(item);else state.coins+=P.coins;}
+function loginClaim(mul){const P=loginPending();if(!P)return;const coins=P.coins*mul;cash((coins),6);let item=null;
+ if(P.day===7){item=loginItem();if(item)state.inv.push(item);else cash((P.coins),6);}
  state.login={last:todayStr(),streak:P.day,claimedDate:todayStr()};save();sfx('level');refresh();closeModal();
  toast(`Бонус за вход: +${coins} 🪙`+(item?` + ${ITEMS[item].name}`:''));if(SCREEN==='quests'&&!F)scrQuests();}
 
@@ -5068,13 +5491,13 @@ addEventListener('keydown',e=>{if(!ST)return;if(e.key===' '||e.key==='Enter'||e.
 
 // ================= ОБУЧЕНИЕ =================
 // 12.2026: основная цепочка — бой → монеты → магазин → рюкзак (надеть, продать старое) → арена; подсказки по разделам — HINTS ниже
-const tutInv=()=>SCREEN!=='fighter'?'#nav [data-arg="fighter"]':FVIEW!=='inv'?'[data-act="inv"]':null;
+const tutInv=()=>SCREEN!=='fighter'?'#nav [data-arg="fighter"]':FVIEW!=='inv'?'[data-act="ftab"][data-arg="inv"]':null;
 const TUT=[
  {t:'Шаг 1 из 6. Раздай очки характеристик: открой «Бойца», жми «+» и «Сохранить».',target:()=>SCREEN!=='fighter'?'#nav [data-arg="fighter"]':state.points-pendSum()>0?'#main .plus:not(.minus)':'#statSave',done:()=>state.points<=0},
  {t:'Шаг 2 из 6. Первый бой: «Бои» → «Районы» → «Драться» со Студентом Петей. За победу дают монеты.',target:()=>$('#pfA')?'[data-act="preStart"]':SCREEN!=='districts'?(SCREEN!=='fights'?'#nav [data-arg="fights"]':'[data-act="fightsGo"][data-arg="districts"]'):$('[data-act="distFight"][data-arg="0:0"]')?'[data-act="distFight"][data-arg="0:0"]':DIST_SEL!=null?'#backTop':'[data-act="distSel"][data-arg="0"]',done:()=>(state.dist.yard||0)>=1},
  {t:'Шаг 3 из 6. На заработанное купи оружие: «Квартал» → «Оружейка» → «Табуретка». Купленное сразу надевается.',target:()=>SCREEN!=='city'?(SCREEN!=='camp'?'#nav [data-arg="camp"]':'[data-act="bld"][data-arg="weapons"]'):CITY_TAB!=='weapons'?($('[data-act="cityTab"][data-arg="weapons"]')?'[data-act="cityTab"][data-arg="weapons"]':'#backTop'):'[data-act="buy"][data-arg="stool"],[data-act="equip"][data-arg="stool"]',done:()=>!!state.equip.weapon},
  {t:'Шаг 4 из 6. Теперь одежда: «Квартал» → «Вещевой рынок» → «Олимпийка с лампасами».',target:()=>SCREEN!=='city'?(SCREEN!=='camp'?'#nav [data-arg="camp"]':'[data-act="bld"][data-arg="clothes"]'):CITY_TAB!=='clothes'?($('[data-act="cityTab"][data-arg="clothes"]')?'[data-act="cityTab"][data-arg="clothes"]':'#backTop'):'[data-act="buy"][data-arg="g_olymp"],[data-act="equip"][data-arg="g_olymp"]',done:()=>state.equip.torso!=='tank'},
- {t:'Шаг 5 из 6. Снятые вещи попадают в рюкзак. «Боец» → «Открыть рюкзак» → «Продать» у старой «Майки-алкоголички».',target:()=>tutInv()||'[data-act="sell"][data-arg="tank"]',done:()=>!state.inv.includes('tank')||state.equip.torso==='tank'},
+ {t:'Шаг 5 из 6. Снятые вещи попадают в рюкзак. «Боец» → «Рюкзак» → «Продать» у старой «Майки-алкоголички».',target:()=>tutInv()||'[data-act="sell"][data-arg="tank"]',done:()=>!state.inv.includes('tank')||state.equip.torso==='tank'},
  {t:'Шаг 6 из 6. Испытай себя на арене: «Бои» → «Арена» → «Классическая», выбери соперника и жми «Драться».',target:()=>$('#pfA')?'[data-act="preStart"]':SCREEN!=='arena'?(SCREEN==='arenas'?'[data-act="fightsGo"][data-arg="classic"]':SCREEN!=='fights'?'#nav [data-arg="fights"]':'[data-act="fightsGo"][data-arg="arenas"]'):'[data-act="arenaFight"]',done:()=>!!state.tutArena},
 ];
 let TUT_EL=null,TUT_SEL='';
@@ -5085,7 +5508,7 @@ function tutTick(){
  if(state.tut<TUT.length&&storyStepCheck()){if(box)box.style.display='none';return;}
  if(state.tut>=TUT.length){state.tut=99;save();box.style.display='none';if(TUT_EL)TUT_EL.classList.remove('tut-hl');TUT_EL=null;
   storyPlay('finale',()=>modal(`<h2 class="pix">Обучение пройдено!</h2><p>Дальше сам: дерись на Арене и в Районах, работай, обставляй хату. Каждый день заглядывай в «Задания» — там награды за вход и за задания.</p><p class="muted">В каждом разделе при первом входе будет короткая подсказка, что там есть.</p><p>Держи на первое время: <b>+100 🪙</b></p><button data-act="close">Погнали!</button>`));
-  state.coins+=100;save();refresh();return;}
+  cash((100),7);save();refresh();return;}
  const S=TUT[state.tut];box.style.display='flex';const tx=$('#tutText');const want=tr(S.t);if(tx.textContent!==want)tx.textContent=want;
  let sel=S.target();if(/^#nav/.test(sel)&&document.body.classList.contains('menu-side')&&!document.body.classList.contains('nav-open')&&innerWidth<=820)sel='#top .burger';let el=document.querySelector(sel);if(el&&/^#nav/.test(sel)&&!el.offsetParent)el=$('#backTop');
  if(el!==TUT_EL){if(TUT_EL)TUT_EL.classList.remove('tut-hl');TUT_EL=el;if(el){el.classList.add('tut-hl');try{el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});}catch(e){}}}
@@ -5235,8 +5658,8 @@ function achCheck(){
  if(!state.ach)state.ach={};
  const got=[];let coins=0;
  for(const a of ACH){if(state.ach[a.id])continue;const [c,g]=a.p();if(c<g)continue;state.ach[a.id]=Date.now();
-  if(a.slot){if(legHas(a.slot)){state.coins+=a.coins;coins+=a.coins;a._paid=1;}else{(state.legPend||(state.legPend=[])).includes(a.slot)||state.legPend.push(a.slot);LEG_LATER=false;}}
-  else{state.coins+=a.coins;coins+=a.coins;}
+  if(a.slot){if(legHas(a.slot)){cash((a.coins),8);coins+=a.coins;a._paid=1;}else{(state.legPend||(state.legPend=[])).includes(a.slot)||state.legPend.push(a.slot);LEG_LATER=false;}}
+  else{cash((a.coins),8);coins+=a.coins;}
   got.push(a);}
  if(got.length){save();refresh();
   if(got.length===1&&!got[0].slot){sfx('coin');toast(`🏆 Достижение «${got[0].t}»: +${got[0].coins} 🪙`);}
@@ -5282,19 +5705,413 @@ function scrAch(){
 }
 
 // ================= ДЕЙСТВИЯ =================
+
+// Двор. Записи хранятся на устройстве отдельно от облачного сохранения.
+const clubText=(ru,en)=>LANG()==='en'?en:ru;
+const cb=(act,label,arg='')=>`<button class="mini ghost" data-act="${act}" data-arg="${esc(String(arg))}">${label}</button>`;
+const clubClose=()=>`<div style="margin-top:12px">${cb('close',tr('Закрыть'))}</div>`;
+function clubPage(title,body){
+ modal('<h2 class="pix">'+title+'</h2><section class="clubBody">'+body+'</section>'+clubClose());$('#mbox').scrollTop=0;
+}
+function filmKey(){return 'bk_film_'+topIds().id}
+function films(){try{const q=JSON.parse(localStorage.getItem(filmKey())||'[]');return Array.isArray(q)?q.filter(x=>x?.cast?.length===2&&Array.isArray(x.events)&&x.stats):[]}catch{return []}}
+function archiveFight(B){
+ const events=F.tape;if(!events)return;
+ const t=Date.now(),stats={damage:0,peak:0,hits:0,miss:0,dodge:0,crit:0,sup:0};
+ for(const e of events){
+  if(e.t!=='attack')continue;
+  if(!e.who&&e.sup)stats.sup++;
+  for(const h of e.hits){
+   if(e.who){if(h.dodge)stats.dodge++;continue;}
+   if(h.dodge){stats.miss++;continue;}
+   stats.damage+=h.dmg;stats.hits++;stats.peak=Math.max(stats.peak,h.dmg);if(h.crit)stats.crit++;
+  }
+ }
+ const record=state.records||(state.records={});
+ if(!F.exhibition){
+  record.peak=Math.max(stats.peak,record.peak||0);
+  if(B.winner===0)record.fast=Math.min(record.fast||Infinity,B.turns);
+ }
+ const film={t,stats,events,bg:F.scene,cast:F.cast,win:B.winner===0,style:F.style};
+ F.report=film;if(!state.uid){topIds();save()}
+ const list=[film,...films().slice(0,9)];
+ while(list.length){try{localStorage.setItem(filmKey(),JSON.stringify(list));return}catch{list.pop()}}
+ toast(clubText('Не удалось сохранить повтор','Could not save replay'));
+}
+function reportBox(r){
+ const a=r.stats;
+ return '<div class="clubGrid">'+[[clubText('Урон ударами','Strike damage'),a.damage],[clubText('Сильнейший удар','Best hit'),a.peak],[clubText('Попадания','Hits'),a.hits],[clubText('Промахи','Misses'),a.miss],[clubText('Уклонения','Dodges'),a.dodge],[clubText('Критические','Critical hits'),a.crit],[clubText('Суперудары','Specials'),a.sup]].map(([k,v])=>'<div>'+k+' <b>'+v+'</b></div>').join('')+'</div>';
+}
+function filmMenu(){
+ const list=films();
+ const box=$('#videoGlass');
+ box.innerHTML='<div class="tapeList"><strong>▸ '+clubText('ВИДЕОТЕКА','VIDEO LIBRARY')+'</strong>'+list.map((v,i)=>`<button data-act="film" data-arg="${i}"><span>${esc(v.cast[1].name)}</span><small>${new Date(v.t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})} · ${v.win?tr('Победа'):tr('Поражение')}</small></button>`).join('')+(!list.length?'<p>'+clubText('Здесь появятся новые бои с этого устройства','New fights on this device will appear here')+'</p>':'')+'</div>';
+}
+function tvOpen(){
+ if(F||$('#tvSet'))return;
+ closeModal();const cv=$('#roomc'),rect=cv?.getBoundingClientRect();
+ const tv=document.createElement('div');tv.id='tvSet';
+ tv.innerHTML='<div class="cabinet"><div id="videoGlass"></div><div class="speaker"><i></i><i></i><em></em></div></div>';
+ document.body.append(tv);filmMenu();
+ const cabinet=tv.firstChild;
+ if(rect&&cabinet.animate)cabinet.animate([{transform:'translate('+(rect.left+rect.width*.77-innerWidth/2)+'px,'+(rect.top+rect.height*.66-innerHeight/2)+'px) scale(.1)'},{transform:'none'}],{duration:540,easing:'ease-out'});
+ tv.addEventListener('click',e=>{if(!e.target.closest('[data-act]'))tvExit()});
+}
+function tvExit(){
+ if(F?.replay){endFight();filmMenu();return;}
+ $('#tvSet')?.remove();
+}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#tvSet'))tvExit()});
+async function playFilm(i){
+ const film=films()[i];if(!film||F||!$('#videoGlass'))return;
+ $('#videoGlass').innerHTML='<canvas width="800" height="400" class="videoCanvas"></canvas>';
+ const cv=$('.videoCanvas'),[pc,opp]=film.cast;
+ const B=createBattle(pc,opp);
+ setupView(pc,opp,B,cv,hdCv(cv),film.bg,1);
+ const session=F;session.replay=true;session.style=film.style;
+ nextFrame();sfx('bell');
+ for(const ev of film.events){if(F!==session)return;await playEvent(ev)}
+ if(F===session){endFight();filmMenu()}
+}
+function drawHome(g,ch,t,pet){
+ const all=ch.furniture||[],id=pet&&all.includes(pet)?pet:activeFurn(all).find(k=>FURN[k]?.cat==='pet');
+ const a=id&&ART_IMG.furn[id];
+ g.drawImage(getRoomBg(a?all.filter(k=>FURN[k]?.cat!=='pet'):all),0,0,800,400);
+ const x=ART_IMG.bg.room?505:470;
+ g.fillStyle='#0005';g.fillRect(x-28,368,64,8);drawFighter(g,ch,x,374,1,'idle',{t});
+ if(a){const move=['cat','bulldog','raccoon','roach'].includes(id),u=move?Math.sin(t*.52):0;
+ g.save();g.translate(a.x+a.w/2+u*52,a.y+a.h);g.scale(move&&Math.cos(t*.52)<0?-1:1,1+.023*Math.sin(t*4));g.drawImage(a.c,-a.w/2,-a.h,a.w,a.h);g.restore()}
+}
+function visitCanvas(ch){
+ const cv=$('#topRoom');if(!cv)return;const g=hdCv(cv);
+ const tick=now=>{if(!cv.isConnected||$('#modal').classList.contains('hidden'))return;
+ if(renderDue(cv,now))drawHome(g,ch,now/1000);requestAnimationFrame(tick)};tick(performance.now());
+}
+function tvLinks(){
+ return cb('tvOpen','📺 '+clubText('Видеотека','Replays'))+cb('myCard',clubText('Моя карточка','My card'))+cb('wall','🏆 '+clubText('Трофеи','Trophies'))+cb('wallet',clubText('Кошелёк','Wallet'));
+}
+
+const cashNames=[['Покупка монет','Coin pack'],['Топ','Ranking'],['Арена теней','Shadows'],['Турнир','Tournament'],['Бой','Fight'],['Первая победа','First victory'],['Вход','Login'],['Обучение','Tutorial'],['Достижение','Achievement'],['Задание','Quest'],['Лечение','Treatment'],['Работа','Work'],['Сброс','Reset'],['Продажа','Sale'],['Экипировка','Equipment'],['Хата','Home'],['Внешность','Appearance'],['Стоматолог','Dentist'],['Реклама','Ad'],['Испытание','Challenge']];
+function cash(delta,k){
+ state.coins+=delta;if(!delta)return;
+ state.ledger=[[Date.now(),delta,k],...(state.ledger||[]).slice(0,29)];
+}
+function wallet(){
+ const rows=state.ledger||[],sum=s=>rows.reduce((a,r)=>a+(r[1]*s>0?r[1]:0),0);
+ clubPage(clubText('Кошелёк','Wallet'),'<p>🪙 '+state.coins+' · '+clubText('Последние операции','Recent transactions')+'　<span class="fightWon">+'+sum(1)+'</span> / <span class="fightLost">'+sum(-1)+'</span></p>'+rows.map(([t,n,k])=>`<div class="srow"><small class="muted">${new Date(t).toLocaleString(LANG(),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</small><span>${clubText(...cashNames[k])}</span><b class="${n>0?'fightWon':'fightLost'}">${n>0?'+':''}${n}</b></div>`).join(''));
+}
+function yardVoice(w){
+ return w>=100?clubText('Легенда! Дай автограф!','Legend! Sign my shirt!'):w>=10?clubText('Чемпион идёт!','Here comes the champ!'):w?clubText('Видел твою драку!','I saw your fight!'):clubText('Ты с какого двора?','Which block are you from?');
+}
+function streetName(w){
+ return [clubText('Новенький','New face'),clubText('Свой во дворе','Local regular'),clubText('Гроза двора','Block bruiser'),clubText('Легенда улиц','Street legend')][w===0?0:w<10?1:w<100?2:3];
+}
+function myCard(){
+ const r=state.records||{};
+ clubPage(esc(state.name),`<div class="row"><canvas id="selfPic" width="120" height="150"></canvas><div><b style="color:#ffc462">${streetName(state.wins)}</b><p>${clubText('Уровень','Level')} ${state.lvl}　 🏆 ${state.wins} / ${state.losses}</p>${cb('wall','🏆 '+clubText('Трофеи','Trophies'))} ${cb('wallet','🪙 '+state.coins)}</div></div>
+ <h3>${clubText('Личные рекорды','Personal bests')}</h3><div class="clubGrid">${[[clubText('Сильнейший удар','Best hit'),r.peak],[clubText('Меньше всего ходов','Fewest turns to win'),r.fast],[clubText('Серия побед','Win streak'),state.cnt?.bestStreak],[clubText('Бесконечная драка','Endless brawl'),r.endless]].map(([k,v])=>'<div>'+k+' <b>'+(v||'—')+'</b></div>').join('')}</div>
+ <h3>${clubText('После победы','Victory move')}</h3><div class="row">${[clubText('Руки вверх','Hands up'),clubText('Танец','Dance'),clubText('Бой с тенью','Shadowboxing')].map((x,i)=>cb('posePick',(i===(state.settings.pose||0)?'✓ ':'')+x,i)).join('')}</div>`);
+ portrait($('#selfPic'),playerChar(),3);
+}
+function wall(){
+ const rows=DISTRICTS.filter(d=>!d.locked&&d.foes?.some(f=>f.boss));
+ clubPage(clubText('Стена трофеев','Trophy wall'),'<div class="clubGrid">'+rows.map(d=>{
+ const win=(state.dist[d.id]||0)>=d.foes.length,it=state.trophies?.[d.id];
+ return `<div style="border-top:2px solid ${win?'#fea949':'#454959'}">${win?'🏆':'🔒'} ${esc(d.name)}<br><small class="muted">${esc(d.foes.find(f=>f.boss).name)}</small>${it&&ITEMS[it]?'<br>'+itemName(it):''}</div>`}).join('')+'</div>');
+}
+function oldEnemy(B,bot,o){
+ const key=bot.uid?'u'+bot.uid:bot.fixed?'d'+bot.name:null;if(!key)return;
+ const book=state.feuds||(state.feuds={}),r=book[key]||(book[key]={w:0,l:0});
+ r.name=bot.name;r[B.winner===0?'w':'l']++;r.t=Date.now();
+ if(r.l>=2)F.rival=r;
+ const ids=Object.keys(book).sort((a,b)=>book[b].t-book[a].t);
+ for(const k of ids.slice(40))delete book[k];
+}
+function rivalList(){
+ const list=Object.values(state.feuds||{}).filter(x=>x.l>=2).sort((a,b)=>b.l-a.l);
+ clubPage(clubText('Заклятые враги','Nemeses'),'<p>'+clubText('Здесь появятся бойцы районов и тени, которым ты проиграл повторно.','District fighters and shadows who beat you more than once appear here.')+'</p>'+list.map(r=>'<div class="srow"><span>'+esc(r.name)+'</span><b>'+r.w+' : '+r.l+'</b></div>').join(''));
+}
+function clubHub(){
+ clubPage(clubText('Во дворе','On the block'),'<p>'+esc(state.name)+' · '+streetName(state.wins)+'</p><div class="clubGrid">'+[
+ ['myCard','🥊 '+clubText('Карточка и рекорды','Profile & records')],['rivalList','⚔ '+clubText('Заклятые враги','Nemeses')],['wallet','🪙 '+clubText('Кошелёк','Wallet')],['wall','🏆 '+clubText('Стена трофеев','Trophy wall')],['tvOpen','📺 '+clubText('Видеотека','Replays')],['social','👥 '+clubText('Друзья и банды','Friends & gangs')]].map(a=>cb(...a)).join('')+'</div>'+eventLinks());
+}
+
+function streetEvent(){
+ const i=Math.floor(Date.now()/14400000)%3;
+ return [[clubText('Разборка у ларька','Corner shop scuffle'),'arena','Витя Сдача'],[clubText('Вызов от авторитета','The kingpin calls'),'arena','Дядя Шура'],[clubText('Дворовый чемпионат','Backyard cup'),'arena','Костя Кубок']][i];
+}
+function eventLinks(){
+ const daily=state.challenge===todayStr(),ev=streetEvent();
+ return '<h3>'+clubText('Без затрат энергии и потери зубов','No energy or teeth lost')+'</h3><div class="row">'+cb('extraFight',(daily?'🏅 ':'')+clubText('Испытание дня','Daily challenge'),'daily')+cb('extraFight','∞ '+clubText('Бесконечная драка','Endless brawl'),'endless')+cb('extraFight',(state.eventWin===Math.floor(Date.now()/14400000)?'🏅 ':'')+ev[0],'event')+'</div>';
+}
+
+let clubBusy=false,clubTicket='',clubRevision=0;
+function friendLink(id){return id!==state.uid?cb('friendAsk',clubText('В друзья','Add friend'),id):''}
+async function clubRequest(op,data={}){
+ const ids=topIds(),ac=new AbortController(),timer=setTimeout(()=>ac.abort(),6500);
+ try{
+  const res=await fetch(TOP_URL+'?a=club',{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...ids,op,...data}),signal:ac.signal});
+  const d=await res.json();if(!d?.ok)throw Error(d?.err||'offline');return d
+ }finally{clearTimeout(timer)}
+}
+function clubError(e){
+ return e.message==='limit'?clubText('Сегодня победа уже засчитана','Your win counted today'):
+ e.message==='title'?clubText('Выбери другое название','Choose another name'):
+ e.message==='defeated'?clubText('Босс уже побеждён','Boss defeated'):
+ e.message==='changed'||e.message==='expired'?clubText('Данные изменились. Обнови список.','Refresh the list.'):
+ clubText('Сетевые режимы пока недоступны. Попробуй позже.','Online modes unavailable. Try again later.')
+}
+async function socialMenu(op='view',target='',zone=0){
+ if(clubBusy||F)return;
+ const title=$('#gangTitle')?.value||'';
+ const rev=++clubRevision;clubBusy=true;
+ clubPage(clubText('Во дворе','Block'),'<p id="clubWait">…</p>');
+ const marker=$('#clubWait');
+ try{
+  const d=await clubRequest(op,{target,title,zone});
+  if(!marker.isConnected||$('#modal').classList.contains('hidden')||F||rev!==clubRevision)return;
+  if(d.ticket||d.player){
+   if(state.job){toast(clubText('Сначала закончи смену','Finish your shift first'));return}
+   clubTicket=d.ticket||'';
+   const foe=d.player?rivalChar(d.player):withSeed(7852,()=>genBot(state.lvl,{boss:true,name:clubText('Бетонный Барон','Concrete Baron')}));
+   clubBusy=false;extraFight(op,foe);return
+  }
+  if(!Array.isArray(d.groups))throw Error('offline');
+  const ranks=rows=>rows.map(([name,value],i)=>'<div class="srow"><span>'+(i+1)+'. '+esc(name)+'</span><b>'+value+'</b></div>').join('')||'<span>—</span>';
+  const friends=d.friends.map(f=>'<div class="row">'+cb('profileVisit',esc(f.name),f.id)+(f.sent&&f.received?cb('duel',clubText('Спарринг','Spar'),f.id):f.sent?clubText('Заявка отправлена','Pending'):cb('friendAsk',clubText('Принять','Accept'),f.id))+cb('unfriend','✕',f.id)+'</div>').join('');
+  const team=d.groups.find(g=>g.id===d.team);
+  const zones=DISTRICTS.slice(0,3).map((z,i)=>{
+   const sorted=d.groups.filter(g=>g.zones[i]).sort((a,b)=>b.zones[i]-a.zones[i]);
+   const lead=sorted[0],leader=lead?sorted.filter(g=>g.zones[i]===lead.zones[i]).map(g=>esc(g.name)).join(' / ')+' · '+lead.zones[i]:'—';
+   const enemy=d.groups.filter(g=>g.id!==d.team);
+   return '<div class="warLine"><p><b>'+esc(z.name)+'</b> · '+leader+'</p>'+(team&&!d.scored&&enemy.length?'<div class="row">'+enemy.map(g=>cb('warStart','⚔ '+esc(g.name),i+':'+g.id)).join('')+'</div>':'')+'</div>'
+  }).join('');
+  clubPage(clubText('Сезон до ','Season ends ')+new Date(d.end).toLocaleDateString(LANG()),
+  '<h3>'+clubText('Друзья','Friends')+'</h3>'+friends+cb('allPlayers',clubText('Найти в топе','Browse top'))+
+  '<h3>'+clubText('Банды','Gangs')+'</h3>'+(team?'<div class="row">'+esc(team.name)+' · '+team.count+' '+cb('leaveGang',team.id===state.uid?clubText('Распустить','Disband'):clubText('Выйти','Leave'))+'</div>':
+  '<div class="row"><input id="gangTitle" maxlength="18" placeholder="'+clubText('Название банды','Gang name')+'">'+cb('createGang',clubText('Создать','Create'))+'</div><div class="row">'+d.groups.map(g=>cb('joinGang','+ '+esc(g.name)+' · '+g.count,g.id)).join('')+'</div>')+
+  '<h3>'+clubText('Война районов','Turf war')+'</h3><small>'+clubText('За день засчитывается одна победа. Лидирует банда с наибольшим числом побед в районе.','One win per day. Most wins take the district.')+'</small>'+zones+
+  '<h3>'+clubText('Бетонный Барон','Concrete Baron')+' · '+d.boss+' / 10 000</h3><progress max="10000" value="'+d.boss+'"></progress><p>'+clubText('Твой вклад','Your damage')+' · '+d.damage+'</p>'+(d.boss?cb('bossStart',clubText('Бить босса','Fight boss')):clubText('Босс побеждён','Boss defeated'))+
+  '<details><summary>'+clubText('Лучшие удары по боссу','Boss damage')+'</summary>'+ranks(d.leaders)+'</details><h3>'+clubText('Чемпионат · лучшая серия','Championship · longest streak')+'</h3>'+ranks(d.runs));phoneSocial();
+ }catch(e){if(marker.isConnected)marker.textContent=clubError(e)}finally{clubBusy=false}
+}
+async function sendScore(ticket,value,won){
+ if(!ticket)return;
+ try{await clubRequest('score',{ticket,value,won});toast(clubText('Результат принят','Score saved'))}catch(e){toast(clubError(e))}
+}
+async function runSeries(){
+ if(F||clubBusy)return;
+ clubTicket='';clubBusy=true;
+ const anchor=$('[data-act=extraFight]');
+ try{const d=await clubRequest('run');clubTicket=d.ticket||''}catch{}
+ finally{clubBusy=false}
+ if(!F&&anchor?.isConnected&&!$('#modal').classList.contains('hidden'))extraFight('endless');
+}
+
+let series=0;
+function extraFight(mode,other=null){
+ if(F||state.job||clubBusy)return;
+ if(mode!=='next')series=0;else mode='endless';
+ const daily=mode==='daily',ev=streetEvent(),day=Number(todayStr().replace(/-/g,''));
+ const rule=daily?day%3:-1;
+ const pc=playerChar();pc.equip={...pc.equip};
+ const rival=other||withSeed(daily?day:mode==='event'?Math.floor(Date.now()/14400000):day+series+123,()=>botSuper(genBot(state.lvl,mode==='event'?{name:ev[2]}:{})));
+ const ruleName=[clubText('Голые кулаки','Bare fists'),clubText('Без брони','No armour'),clubText('Без суперударов','No specials')];
+ for(const c of [pc,rival]){
+  if(rule===0)c.equip.weapon=null;
+  if(rule===1)c.equip={weapon:c.equip.weapon};
+  if(rule===2)c.noSuper=true;
+ }
+ const title=daily?ruleName[rule]:mode==='event'?ev[0]:mode==='endless'?clubText('Серия','Streak')+' · '+(series+1):rival.name;
+ startFight(rival,{pc,exhibition:true,bg:mode==='event'?DISTRICTS[Math.floor(Date.now()/14400000)%3].bg:'arena',title:title===rival.name?title:title+' · '+rival.name,onEnd:B=>{
+  const won=B.winner===0,r=state.records||(state.records={});
+  if(won&&daily)state.challenge=todayStr();
+  if(won&&mode==='event')state.eventWin=Math.floor(Date.now()/14400000);
+  if(mode==='endless'&&won){series++;r.endless=Math.max(r.endless||0,series)}
+  if(mode==='endless')F.seriesTicket=clubTicket;
+  let msg=mode==='endless'?clubText('Серия','Streak')+': '+series+' · '+clubText('Рекорд','Record')+': '+(r.endless||0):won&&daily?'🏅 '+clubText('Испытание пройдено','Challenge complete'):title;
+  if(mode==='endless'&&!clubTicket)msg+=clubText(' · местный рекорд',' · local only');
+  if(mode==='boss')msg+=' · '+clubText('Урон','Damage')+' '+F.report.stats.damage;
+  if(mode==='boss'||mode==='war'){sendScore(clubTicket,F.report.stats.damage,won);clubTicket=''}
+  save();
+  modal('<h2 class="pix">'+tr(won?'Победа':'Поражение')+'</h2><p>'+esc(msg)+'</p>'+reportBox(F.report)+'<div class="row">'+(mode==='endless'&&won?cb('seriesNext',clubText('Следующий','Next')):'')+cb('extraEnd',clubText('Во двор','Back'))+'</div>');
+ }});
+}
+
+
+// Горизонтальные экраны. На большом экране группы остаются в общем потоке.
+const phoneLayout=matchMedia('(orientation:landscape) and (max-height:500px)');
+const phoneSections={};
+function phoneTabs(host,key,groups,labels){
+ const bar=document.createElement('div');bar.className='phoneTabs';
+ const all=groups.flat(),first=all[0];if(!first)return;
+ host.insertBefore(bar,first.parentElement===host?first:host.firstElementChild);
+ const select=i=>{
+  phoneSections[key]=i;
+  groups.forEach((group,j)=>{
+   group.forEach(e=>e.classList.toggle('phoneOff',j!==i));
+   bar.children[j].setAttribute('aria-pressed',String(j===i));
+  });
+  (host.closest('#mbox')||main).scrollTop=0;
+ };
+ labels.forEach((label,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='mini ghost';b.textContent=label;b.onclick=()=>select(i);b.hidden=!groups[i].length;bar.append(b);
+ });
+ select(groups[phoneSections[key]]?.length?phoneSections[key]:0);
+}
+function phoneCreate(){
+ const host=$('#cname').parentElement,groups=[[],[],[],[]];let n=-1;
+ for(const el of [...host.children]){
+  if(el.tagName==='H3')n++;
+  groups[n<3?0:n<6?1:n===6?2:3].push(el);
+ }
+ phoneTabs(host,'make',groups,[clubText('Боец','Fighter'),clubText('Вид','Looks'),clubText('Очки','Stats'),clubText('Фразы','Lines')]);
+}
+function phoneFighter(){
+ const host=$('#fprev').closest('.grid2').firstElementChild;
+ const [stats,gear]=host.children;
+ const details=[...stats.children].slice([...stats.children].indexOf(stats.querySelector('.grid3')));
+ const info=document.createElement('div');info.className='phoneInfo';
+ stats.append(info);info.append(...details);
+ stats.classList.add('phoneStats');phoneTabs(host,'stats',[[...[...stats.children].filter(e=>e!==info)],[info],[gear]],[clubText('Очки','Stats'),clubText('Сводка','Details'),clubText('Экипировка','Gear')]);
+}
+function phoneOptions(){
+ const box=$('#mbox'),rows=[...box.querySelectorAll(':scope > .srow')];
+ const lang=rows.find(r=>r.querySelector('[data-arg="lang:ru"]'));const more=rows.slice(7).filter(x=>x!==lang);phoneTabs(box,'opts',[rows.slice(0,5),rows.slice(5,7).concat(lang),more],[clubText('Игра','Game'),clubText('Экран','Display'),clubText('Ещё','More')]);
+}
+function phonePrizes(){
+ const box=$('#mbox'),items=[...box.children].slice(1,-1),cut=items.findIndex(x=>x.tagName==='H3'),energy=items.findIndex((x,i)=>i>cut&&x.tagName==='H3');
+ const groups=[items.slice(0,cut),items.slice(cut,energy<0?-2:energy)];
+ const names=[clubText('Лиги','Leagues'),clubText('Места','Places')];
+ if(energy>0){groups.push(items.slice(energy,-2));names.push(clubText('Энергия','Energy'))}
+ groups.push(items.slice(-2));names.push(clubText('Правила','Rules'));
+ phoneTabs(box,'prizes',groups,names);
+}
+
+const phonePositions=new Map();
+function phonePages(container,rows,per,key){
+ if(rows.length<=per||!container||container.querySelector(':scope > .phonePage'))return;
+ const bar=document.createElement('div');bar.className='phonePage';
+ const total=Math.ceil(rows.length/per);
+ bar.innerHTML='<button type="button" class="mini ghost" aria-label="'+clubText('Назад','Previous')+'">‹</button><select aria-label="'+clubText('Страница','Page')+'">'+Array.from({length:total},(_,i)=>'<option value="'+i+'">'+(i+1)+' / '+total+'</option>').join('')+'</select><button type="button" class="mini ghost" aria-label="'+clubText('Дальше','Next')+'">›</button>';
+ container.insertBefore(bar,rows[0][0]);
+ const [prev,sel,next]=bar.children;
+ function show(n,user){
+  const page=Math.min(Math.max(n,0),total-1);
+  rows.forEach((group,i)=>group.forEach(el=>el.classList.toggle('pageOff',Math.floor(i/per)!==page)));
+  prev.disabled=!page;next.disabled=page===total-1;sel.value=page;
+  if(key)phonePositions.set(key,page);
+  if(user)(container.closest('#mbox')||main).scrollTop=0;
+ }
+ prev.onclick=()=>show(+sel.value-1,true);next.onclick=()=>show(+sel.value+1,true);sel.onchange=()=>show(+sel.value,true);
+ show(phonePositions.get(key)||0);
+}
+function bagFilter(){
+ const src=main.querySelector('.invgrid .cfwrap');if(!src||main.querySelector('.bagFilter'))return;
+ const bar=document.createElement('div');bar.className='bagFilter';
+ for(const k of ['invf','invs']){
+  const list=[...src.querySelectorAll('[data-act='+k+']')];
+  const sel=document.createElement('select');sel.setAttribute('aria-label',k==='invf'?clubText('Слот','Slot'):clubText('Сортировка','Order'));
+  for(const b of list)sel.add(new Option(tr(b.textContent),b.dataset.arg,false,b.dataset.arg===(k==='invf'?INVF.slot:INVF.sort)));
+  sel.onchange=()=>ACTS[k](sel.value);bar.append(sel);
+ }
+ src.before(bar);
+}
+
+// В топе на телефоне фильтры остаются над текущей страницей.
+function phoneTop(el){
+ const entries=[...el.querySelectorAll('.toprow')];
+ if(!entries.length)return;
+ const panel=document.createElement('div');panel.className='phoneRanks';
+ const filters=el.previousElementSibling;
+ function selectFrom(root,key,label){
+  const buttons=[...root.querySelectorAll('[data-act='+key+']')];
+  if(!buttons.length)return;
+  const select=document.createElement('select');select.setAttribute('aria-label',label);
+  for(const b of buttons)select.add(new Option(tr(b.textContent),b.dataset.arg,false,!b.classList.contains('ghost')));
+  select.onchange=()=>ACTS[key](select.value);panel.append(select);
+ }
+ selectFrom(filters,'topBy',clubText('Топ','Rankings'));
+ selectFrom(el,'topLg',clubText('Лига','League'));
+ const info=document.createElement('button');info.className='mini ghost';info.textContent=clubText('Подробнее','Details');
+ info.onclick=()=>clubPage(clubText('Топ игроков','Rankings'),[...el.querySelectorAll(':scope > .note,:scope > p'),el.nextElementSibling].map(n=>n.outerHTML).join(''));
+ panel.append(info);el.prepend(panel);
+ if(phoneLayout.matches){
+  phonePages(el,entries.map(e=>[e]),innerHeight<350?3:4,'top'+TOP_BY+TOP_LEAGUE);
+  const nav=el.querySelector('.phonePage');if(nav)panel.append(nav);
+ }
+}
+function phoneShadows(el){
+ const a=[...el.children],i=a.findIndex(e=>e.tagName==='H3'),split=i<0?a.length:i;
+ if(!el.querySelector('.ar-head'))return;
+ phoneTabs(el,'shadow',[a.slice(3,split),a.slice(0,3),a.slice(split)],[clubText('Соперники','Rivals'),clubText('Лига','League'),clubText('Защита','Defence')]);
+}
+function phoneVisit(){
+ const box=$('#mbox'),list=[...box.children],pic=$('#topRoom'),i=list.indexOf(pic),eq=list.filter(e=>e.classList.contains('srow'));
+ if(i<0||!eq.length)return;
+ phoneSections.visit=0;
+ phoneTabs(box,'visit',[list.slice(1,i+1),[list[i+1],...eq],list.slice(list.indexOf(eq[eq.length-1])+1,-1)],[clubText('Хата','Home'),clubText('Надето','Outfit'),clubText('Обстановка','Furniture')]);
+}
+
+function phoneSocial(){
+ const host=$('#mbox .clubBody'),groups=[[],[],[],[],[]];let i=-1;
+ for(const e of host.children){if(e.tagName==='H3')i++;if(i>=0)groups[i].push(e)}
+ phoneTabs(host,'club',groups,[clubText('Друзья','Friends'),clubText('Банды','Gangs'),clubText('Война','War'),clubText('Босс','Boss'),clubText('Сезон','Season')]);
+}
+function phoneLists(root){
+ if(root===main)bagFilter();
+ if(!phoneLayout.matches||state.tut<99)return;
+ const short=innerHeight<365, tiny=innerHeight<310;
+ const group=(selector,count,key)=>{
+  const all=[...root.querySelectorAll(selector)];
+  if(!all.length)return;
+  const host=all[0].parentElement;
+  phonePages(host,all.filter(el=>el.parentElement===host).map(el=>[el]),count,key);
+ };
+ if(root===main){
+  group('.suprow',short?2:3,'supers');group('.trogrid>.slot',short?4:6,'trophies');group('.furngrid>.item',innerHeight<450?2:4,'furn'+FCAT);
+  group('.shopgrid>.item',tiny?2:innerHeight<460?3:6,'shop'+CITY_TAB+JSON.stringify(CF));
+  group('.invlist>.invc',innerHeight<470?2:4,'inv'+INVF.slot+INVF.sort);
+  if(['work','ach','fighter','city'].includes(SCREEN)){
+   const elem=root.querySelector('.foe');
+   if(elem){
+    const cols=getComputedStyle(elem.parentElement).gridTemplateColumns.split(' ').length;
+    group('.foe',Math.max(1,cols)*(innerHeight<440?1:2),SCREEN+FVIEW+CITY_TAB);
+   }
+  }
+ }else{
+  group('.setrow',tiny?3:4);
+  group('.clubGrid:has(>div[style*="border-top"])>div',tiny?4:6);
+  group('.clubBody>.srow',tiny?4:6);
+  const log=[...root.querySelectorAll('.fightEntry')];
+  phonePages(root,log.map(e=>e.nextElementSibling?.tagName==='DETAILS'?[e,e.nextElementSibling]:[e]),tiny?2:3);
+ }
+}
+new MutationObserver(()=>phoneLists(main)).observe(main,{childList:true});
+
 const ACTS={
+ clubHub,tvOpen,film:playFilm,myCard,wall,wallet,rivalList,extraFight:m=>m==='endless'?runSeries():extraFight(m),
+ friendAsk:id=>socialMenu('invite',id),unfriend:id=>socialMenu('remove',id),duel:id=>socialMenu('friendly',id),
+ allPlayers:()=>go('top'),profileVisit:id=>topProfile(id),createGang:()=>socialMenu('create'),
+ joinGang:id=>socialMenu('join',id),leaveGang:()=>clubPage(clubText('Покинуть банду?','Leave gang?'),cb('leaveYes',clubText('Подтвердить','Confirm'))),leaveYes:()=>socialMenu('leave'),
+ warStart:s=>{const [z,id]=s.split(':');socialMenu('war',id,+z)},bossStart:()=>socialMenu('boss'),
+ seriesNext:()=>{endFight();extraFight('next')},extraEnd:()=>{if(F?.seriesTicket&&series)sendScore(F.seriesTicket,series,true);clubTicket='';endFight();go('fights');clubHub()},
+ posePick:i=>{state.settings.pose=+i;save();myCard()},
+ social:()=>socialMenu(),
+ visitBig:(_,el)=>{const big=$('#topRoom')?.classList.toggle('largeVisit');el.textContent=big?clubText('К профилю','Profile'):clubText('Осмотреть хату','Visit home');$('#mbox').scrollTop=0},
+
  loginOpen:()=>showLoginBonus(),
  loginClaim:a=>{if(a==='ad'){adRewarded(()=>loginClaim(2));}else loginClaim(1);},
- qClaim:i=>{dailyEnsure();const q=state.daily.qs[+i];const d=q&&QUESTS.find(x=>x.id===q.id);if(!q||q.claimed||q.prog<d.n)return;q.claimed=true;state.coins+=questReward();(state.cnt||(state.cnt={})).quests=(state.cnt.quests||0)+1;sfx('coin');save();refresh();scrQuests();},
- qAll:()=>{const D=state.daily;if(!D||D.allClaimed||!D.qs.every(q=>q.claimed))return;D.allClaimed=true;state.coins+=questReward()*2;sfx('level');save();refresh();scrQuests();},
+ qClaim:i=>{dailyEnsure();const q=state.daily.qs[+i];const d=q&&QUESTS.find(x=>x.id===q.id);if(!q||q.claimed||q.prog<d.n)return;q.claimed=true;cash((questReward()),9);(state.cnt||(state.cnt={})).quests=(state.cnt.quests||0)+1;sfx('coin');save();refresh();scrQuests();},
+ qAll:()=>{const D=state.daily;if(!D||D.allClaimed||!D.qs.every(q=>q.claimed))return;D.allClaimed=true;cash((questReward()*2),9);sfx('level');save();refresh();scrQuests();},
  storySkip:()=>storyEnd(),
  storyReplay:()=>{closeModal();storyPlay('prologue');},
  tutSkip:()=>{state.tut=99;save();tutTick();},
- heal:()=>{const p=healPrice();if(!state.bruises||state.coins<p)return;state.coins-=p;state.bruises=0;sfx('heal');save();refresh();scrCity();toast('Синяки сведены');},
+ heal:()=>{const p=healPrice();if(!state.bruises||state.coins<p)return;cash(-(p),10);state.bruises=0;sfx('heal');save();refresh();scrCity();toast('Синяки сведены');},
  healAd:()=>adRewarded(()=>{state.bruises=0;save();refresh();if(SCREEN==='city')scrCity();toast('Синяки сведены');}),
  dentAd:()=>adRewarded(()=>{if(state.teeth<32){state.teeth++;qEvent('dent');(state.cnt||(state.cnt={})).dent=(state.cnt.dent||0)+1;save();refresh();if(SCREEN==='city')scrCity();toast('Вставлено зубов: 1');}}),
- jobCollectAd:()=>{const J=state.job;if(!J||Date.now()<J.end)return;adRewarded(()=>{if(!state.job)return;state.coins+=J.pay*2;state.job=null;qEvent('shift');(state.cnt||(state.cnt={})).shifts=(state.cnt.shifts||0)+1;sfx('coin');save();refresh();scrWork();toast(`+${J.pay*2} 🪙`);});},
- tourRetry:()=>{const R=TOUR_RETRY;if(!R)return;const b=$('#adRetry');if(b)b.disabled=true;adRewarded(()=>{state.coins=Math.max(0,state.coins-R.prize);state.tour=R.tour;TOUR_RETRY=null;save();closeModal();endFight();go('tour');});},
+ jobCollectAd:()=>{const J=state.job;if(!J||Date.now()<J.end)return;adRewarded(()=>{if(!state.job)return;cash((J.pay*2),11);state.job=null;qEvent('shift');(state.cnt||(state.cnt={})).shifts=(state.cnt.shifts||0)+1;sfx('coin');save();refresh();scrWork();toast(`+${J.pay*2} 🪙`);});},
+ tourRetry:()=>{const R=TOUR_RETRY;if(!R)return;const b=$('#adRetry');if(b)b.disabled=true;adRewarded(()=>{cash(-Math.min(state.coins,R.prize),3);state.tour=R.tour;TOUR_RETRY=null;save();closeModal();endFight();go('tour');});},
  go:a=>go(a),close:()=>closeModal(),
  opts:()=>showOptions(),
  topBy:k=>{TOP_BY=k;scrTop();},topLg:i=>{TOP_LEAGUE=+i;scrTop();},topP:id=>topProfile(id),
@@ -5306,7 +6123,7 @@ const ACTS={
   else if(a.startsWith('lang:')){const l=a.slice(5);S.langManual=true;if(l!==S.lang){S.lang=l;save();applyLang();}}
   save();showOptions();},
  resetStats:()=>{const p=resetPrice();modal(`<h2 class="pix">Сброс характеристик</h2><p>Все очки вернутся, и ты распределишь их заново. ${p?`Стоимость: ${p} 🪙.`:'<b>Сейчас бесплатно</b>'} ${resetFreeFirst()&&!state.freeReset?'Первый сброс до 15 уровня — подарок.':!state.freeReset&&state.resetTokens>0?`Используется купленный сброс (осталось: ${state.resetTokens}).`:state.lvl<=10?'До 10 уровня сброс стоит недорого.':''} Дальше цена растёт с уровнем, так что думай заранее.</p><div class="row"><button class="danger" data-act="resetStatsYes" ${state.coins<p?'disabled':''}>${p?`Сбросить за ${p} 🪙`:'Сбросить бесплатно'}</button><button class="ghost" data-act="close">Отмена</button></div>`);},
- resetStatsYes:()=>{const p=resetPrice();if(state.coins<p){toast('Не хватает монет');return;}state.coins-=p;if(state.freeReset)state.freeReset=false;else if(resetFreeFirst()||!(state.resetTokens>0))state.resetsUsed=(state.resetsUsed||0)+1;else state.resetTokens--;PEND={};state.stats=STATS0();state.points=ptsFor(state.lvl);save();closeModal();sfx('level');refresh();scrFighter();toast('Характеристики сброшены');},
+ resetStatsYes:()=>{const p=resetPrice();if(state.coins<p){toast('Не хватает монет');return;}cash(-(p),12);if(state.freeReset)state.freeReset=false;else if(resetFreeFirst()||!(state.resetTokens>0))state.resetsUsed=(state.resetsUsed||0)+1;else state.resetTokens--;PEND={};state.stats=STATS0();state.points=ptsFor(state.lvl);save();closeModal();sfx('level');refresh();scrFighter();toast('Характеристики сброшены');},
  cr:a=>crAct(a),create:()=>createChar(),
  // «k:+n» / «k:-n»: только разметка; «−» снимает лишь то, что размечено сейчас (сохранённое не трогаем)
  stat:a=>{const [k,n]=a.split(':');let v=+n||1;v=v>0?Math.min(v,state.points-pendSum()):Math.max(v,-(PEND[k]||0));if(!v)return;PEND[k]=(PEND[k]||0)+v;sfx('click');scrFighter();},
@@ -5332,9 +6149,9 @@ const ACTS={
    <div>${ks.map(k=>`<div class="srow setrow"><span>${act===k?'✅ ':''}<span class="setic">${SETS[k].items.filter(id=>ITEMS[id]).map(id=>icTag(id,34)).join('')}</span><b>${SETS[k].name}</b> <small class="muted">${SETS[k].lvl} ур.${BOSS_SETS.includes(k)?' · только с босса':''} · ${bonusText(SETS[k].bonus)}</small></span><b>${wear[k]||0}/5${own[k]?` <small class="muted">(есть ${own[k]})</small>`:''}</b></div>`).join('')}</div>
    <div style="margin-top:12px"><button data-act="close">Закрыть</button></div>`);},invBack:()=>{FVIEW='main';scrFighter();main.scrollTop=0;},
  invf:a=>{INVF.slot=a;scrFighter();},invs:a=>{INVF.sort=a;scrFighter();},invOpen:id=>{INVF.open=INVF.open===id?null:id;scrFighter();},
- sell:id=>{const i=state.inv.indexOf(id);if(i<0||ITEMS[id].legend||Object.values(state.equip).includes(id))return;state.inv.splice(i,1);state.coins+=sellPrice(ITEMS[id]);sfx('coin');save();refresh();scrFighter();},
- buy:id=>{const it=ITEMS[id];if(state.coins<it.price||it.lvl>state.lvl||state.inv.includes(id))return;state.coins-=it.price;state.inv.push(id);if(!state.equip[it.slot]||confirmEquip(it))state.equip[it.slot]=id;qEvent('buy');sfx('coin');save();refresh();scrCity();toast(`Куплено: ${it.name}`);},
- buyFurn:k=>{const f=FURN[k];const cur=activeFurn(state.furniture).map(id=>FURN[id]).find(x=>x.cat===f.cat);if(state.coins<f.price||state.furniture.includes(k)||f.lvl>state.lvl||(cur&&cur.tier>=f.tier))return;state.coins-=f.price;state.furniture.push(k);qEvent('buy');sfx('coin');save();refresh();scrCity();toast(`${f.name} теперь дома: ${bonusText(f.bonus)}`);},
+ sell:id=>{const i=state.inv.indexOf(id);if(i<0||ITEMS[id].legend||Object.values(state.equip).includes(id))return;state.inv.splice(i,1);cash((sellPrice(ITEMS[id])),13);sfx('coin');save();refresh();scrFighter();},
+ buy:id=>{const it=ITEMS[id];if(state.coins<it.price||it.lvl>state.lvl||state.inv.includes(id))return;cash(-(it.price),14);state.inv.push(id);if(!state.equip[it.slot]||confirmEquip(it))state.equip[it.slot]=id;qEvent('buy');sfx('coin');save();refresh();scrCity();toast(`Куплено: ${it.name}`);},
+ buyFurn:k=>{const f=FURN[k];const cur=activeFurn(state.furniture).map(id=>FURN[id]).find(x=>x.cat===f.cat);if(state.coins<f.price||state.furniture.includes(k)||f.lvl>state.lvl||(cur&&cur.tier>=f.tier))return;cash(-(f.price),15);state.furniture.push(k);qEvent('buy');sfx('coin');save();refresh();scrCity();toast(`${f.name} теперь дома: ${bonusText(f.bonus)}`);},
  cityTab:k=>{CITY_TAB=k;lookDraft=null;scrCity();},
  fcat:k=>{FCAT=k;scrCity();},
  achTab:k=>{ACH_TAB=k;scrAch();main.scrollTop=0;},
@@ -5342,8 +6159,8 @@ const ACTS={
  cf:a=>{const [k,v]=a.split(':');if(k==='avail')CF.avail=!CF.avail;else if(k==='old')CF.old=!CF.old;else CF[k]=v;scrCity();},
  ld:a=>{const [k,v]=a.split(':');if(k==='skin')lookDraft.skin=+v;else if(k==='race'){lookDraft.race=v;lookDraft.skin=0;}else lookDraft[k]=v;scrCity();},
  ldReset:()=>{lookDraft=null;scrCity();},
- ldApply:t=>{const cost=t==='barber'?20:surgCost();if(!cost||state.coins<cost)return;state.coins-=cost;if(t==='barber'){state.look.hair=lookDraft.hair;state.look.hairColor=lookDraft.hairColor;}else{state.look.gender=lookDraft.gender;state.look.race=lookDraft.race;state.look.skin=lookDraft.skin;}save();sfx('coin');refresh();lookDraft=null;scrCity();toast(t==='barber'?'Красавчик!':'Операция прошла успешно. Почти.');},
- dent:a=>{const p=toothPrice();let n=a==='all'?32-state.teeth:1;n=Math.min(n,32-state.teeth,Math.floor(state.coins/p));if(n<=0)return;state.teeth+=n;state.coins-=n*p;qEvent('dent');(state.cnt||(state.cnt={})).dent=(state.cnt.dent||0)+1;sfx('tooth');save();refresh();scrCity();toast(`Вставлено зубов: ${n}`);},
+ ldApply:t=>{const cost=t==='barber'?20:surgCost();if(!cost||state.coins<cost)return;cash(-(cost),16);if(t==='barber'){state.look.hair=lookDraft.hair;state.look.hairColor=lookDraft.hairColor;}else{state.look.gender=lookDraft.gender;state.look.race=lookDraft.race;state.look.skin=lookDraft.skin;}save();sfx('coin');refresh();lookDraft=null;scrCity();toast(t==='barber'?'Красавчик!':'Операция прошла успешно. Почти.');},
+ dent:a=>{const p=toothPrice();let n=a==='all'?32-state.teeth:1;n=Math.min(n,32-state.teeth,Math.floor(state.coins/p));if(n<=0)return;state.teeth+=n;cash(-(n*p),17);qEvent('dent');(state.cnt||(state.cnt={})).dent=(state.cnt.dent||0)+1;sfx('tooth');save();refresh();scrCity();toast(`Вставлено зубов: ${n}`);},
  preStart:()=>{if(PRE&&offl()&&state.tut>=99&&!(PRE.back==='arena'&&ARENA_MODE!=='shadows')){noNet();return;}if(PRE&&enSpend(EN_FIGHT,1))startFight(PRE.opp,PRE.opts);},
  enFightAd:()=>{if(!PRE)return;const P=PRE;adRewarded(()=>{closeModal();PRE=P;startFight(P.opp,P.opts);});},   // кончилась энергия: один бой — одна реклама
  bossRevenge:di=>{adRewarded(()=>{const d=DISTRICTS[+di];if(!d)return;const c=state.bossCd&&state.bossCd[d.id];if(c){c.until=0;c.lost=Math.max(0,c.lost-1);}save();closeModal();endFight();go('districts');distFight(di+':'+(state.dist[d.id]||0));if(PRE)startFight(PRE.opp,PRE.opts);});},   // второй шанс против главы района (без энергии и отдыха)
@@ -5362,18 +6179,18 @@ const ACTS={
   state.lootPend=state.lootPend.filter(x=>x!==d.id);state.inv.push(id);(state.trophies||(state.trophies={}))[d.id]=id;sfx('level');save();refresh();LOOT_BACK=LOOT_BACK.replace(/<p><button data-act="bossLootOpen"[^]*?<\/p>/,'');lootDone();toast(`Трофей: ${ITEMS[id].name}. Надень его в «Бойце».`);if(SCREEN==='districts')scrDistricts();},
  tourJoin:()=>tourJoin(),tourFight:()=>tourFight(),
  jobStart:id=>{if(offl()&&state.tut>=99){noNet();return;}const j=JOBS.find(x=>x.id===id);if(state.job||state.lvl<j.lvl||state.teeth<j.teeth)return;if(!enSpend(jobEnergy(j)))return;const now=Date.now();state.job={id,start:now,end:now+j.min*60000,pay:jobPay(j)};save();refresh();scrWork();toast('Смена началась');},
- jobCollect:()=>{const J=state.job;if(!J||Date.now()<J.end)return;state.coins+=J.pay;state.job=null;qEvent('shift');(state.cnt||(state.cnt={})).shifts=(state.cnt.shifts||0)+1;sfx('coin');save();refresh();scrWork();},
+ jobCollect:()=>{const J=state.job;if(!J||Date.now()<J.end)return;cash((J.pay),11);state.job=null;qEvent('shift');(state.cnt||(state.cnt={})).shifts=(state.cnt.shifts||0)+1;sfx('coin');save();refresh();scrWork();},
  jobQuit:()=>{state.job=null;save();refresh();scrWork();},
  fspeed:v=>{if(!F)return;F.speed=+v;state.settings.fspeed=+v;save();document.querySelectorAll('.fctrl .sp').forEach(b=>b.classList.toggle('on',b.dataset.arg===v));},
  fskip:()=>{if(F)F.speed=60;},
  resultOk:b=>{closeModal();endFight();go(b);adInterstitial();},
  resultUp:b=>{ACTS.resultOk(b);FVIEW='main';go('fighter');},
- adDouble:n=>{const el=$('#adDouble');if(el)el.disabled=true;adRewarded(()=>{state.coins+=(+n);save();refresh();sfx('coin');toast(`Награда получена: +${n} 🪙`);if(el)el.remove();});},
+ adDouble:n=>{const el=$('#adDouble');if(el)el.disabled=true;adRewarded(()=>{cash(((+n)),18);save();refresh();sfx('coin');toast(`Награда получена: +${n} 🪙`);if(el)el.remove();});},
  cloudRetry:async(_,el)=>{el.disabled=true;el.textContent=tr('Загружаем…');await cloudLate();},
  cloudNew:()=>{CLOUD.skip=true;if(CLOUD.st==='bad'){clearTimeout(CLOUD.t);CLOUD.st='ok';}scrCreate();},
  cloudPick:w=>cloudPick(w),
  reset:()=>modal(`<h2 class="pix">Начать заново?</h2><p>Весь прогресс будет удалён, а боец — убран из всех топов.</p><div class="row"><button class="danger" data-act="resetYes">Да, стереть</button><button class="ghost" data-act="close">Отмена</button></div>`),
- resetYes:()=>{topDelete();markVeteran();const old=state;state=defState();if(old.settings)state.settings=old.settings;for(const k of ['noAds','enBig','resetTokens'])if(old[k])state[k]=old[k];state.wiped=true;save();yaCloudSave(true);vkCloudSave(true);closeModal();ARENA=null;draft=null;stopLoops();renderTop();scrCreate();},
+ resetYes:()=>{try{localStorage.removeItem(filmKey())}catch{}topDelete();markVeteran();const old=state;state=defState();if(old.settings)state.settings=old.settings;for(const k of ['noAds','enBig','resetTokens'])if(old[k])state[k]=old[k];state.wiped=true;save();yaCloudSave(true);vkCloudSave(true);closeModal();ARENA=null;draft=null;stopLoops();renderTop();scrCreate();},
 };
 function confirmEquip(it){return true;}
 document.addEventListener('click',e=>{
